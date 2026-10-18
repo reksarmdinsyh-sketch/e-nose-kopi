@@ -1,0 +1,17 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Node / dashboard build
+node_modules/
+dashboard/dist/
+
+# Rahasia lokal (JANGAN di-commit)
+.env
+*.pem
+*.key
+
+# Sampah OS/IDE
+.DS_Store
+Thumbs.db
+.vscode/

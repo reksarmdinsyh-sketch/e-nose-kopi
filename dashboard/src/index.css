@@ -1,0 +1,58 @@
+/* Tailwind v4: cukup satu baris import ini (tidak pakai tailwind.config.js) */
+@import "tailwindcss";
+
+/* ==================================================================
+ * DESIGN SYSTEM — E-Nose Kopi (UI refresh "tema kopi", Tahap-3)
+ * ------------------------------------------------------------------
+ * Strategi: REDEFINISI skala warna Tailwind yang SUDAH dipakai proyek
+ * (amber-* aksen & stone-* netral), bukan menyebarkan class baru ke
+ * semua file. Satu titik di sini → seluruh halaman ikut tema kopi,
+ * nul fungsi/ikon/struktur tersentuh. Nilai hex di bawah membentuk
+ * tangga espresso → caramel → beige → cream yang kontras antar anak
+ * tangga (syarat khusus admin: cokelat jangan selevel kecerahannya):
+ *
+ *   cream  (#FAF4EC … #F6F1EA) → latar halaman & panel lembut
+ *   beige  (#F3E7D7 … #E8D5BD) → chip / lencana soft (amber-50..200)
+ *   caramel(#B97F4C … #A3693A) → aksi interaktif (amber-500, 600)
+ *   coffee (#835230 … #5E3A21) → teks aksen / tombol primer (700, 800)
+ *   espresso(#3A2114)          → penyihir tertinggi (amber-900, sidebar)
+ *
+ * Neutral stone dikeraskan ke arah "latte hangat" supaya border &
+ * teks sekunder satu keluarga dengan aksen. Skala shade yang tidak
+ * dipakai proyek tidak dipaksa (ghost-token left default).
+ * ================================================================== */
+@theme {
+  /* aksen: amber — diganti keluarga kopi */
+  --color-amber-50:  #FAF4EC;
+  --color-amber-100: #F3E7D7;
+  --color-amber-200: #E8D5BD;
+  --color-amber-300: #DCBF9E;
+  --color-amber-400: #CDA578;
+  --color-amber-500: #B97F4C;
+  --color-amber-600: #A3693A;
+  --color-amber-700: #835230;
+  --color-amber-800: #5E3A21;
+  --color-amber-900: #3A2114;
+  --color-amber-950: #2A160D;
+
+  /* netral: stone — arahkan ke latte hangat */
+  --color-stone-50:  #FBF8F3;
+  --color-stone-100: #F6F1EA;
+  --color-stone-200: #EAE0D2;
+  --color-stone-300: #DACDBA;
+  --color-stone-400: #B3A18D;
+  --color-stone-500: #8C7A66;
+  --color-stone-600: #6E5E4E;
+  --color-stone-700: #58493B;
+  --color-stone-800: #43352A;
+  --color-stone-900: #2E231B;
+}
+
+/* Base style — latar cream, teks dark coffee, font sans bisnis */
+body {
+  background-color: var(--color-stone-100);
+  color: var(--color-stone-900);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+}

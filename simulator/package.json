@@ -1,0 +1,13 @@
+{
+  "name": "enose-publisher-dummy",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Publisher dummy v2 — simulasi alat DAQ Kelas A (Kontrak v2.1) untuk pengembangan cloud Kelas C",
+  "main": "publisher.js",
+  "scripts": {
+    "start": "node publisher.js"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.1"
+  }
+}
