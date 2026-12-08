@@ -125,7 +125,7 @@ impl OtaServer {
         }
 
         let fw = sqlx::query(
-            "SELECT id, fw_version, fw_version_code, kanal, sha256, ukuran_byte, catatan_perubahan
+            "SELECT id, fw_version, fw_version_code, kanal, sha256, ukuran_byte, catatan_perubahan, nama_berkas
              FROM firmware WHERE id = ?",
         )
         .bind(req.firmware_id)
@@ -140,6 +140,16 @@ impl OtaServer {
         let sha: String = fw.try_get("sha256")?;
         let ukuran: u64 = fw.try_get("ukuran_byte")?;
         let catatan: Option<String> = fw.try_get("catatan_perubahan")?;
+        let nama_berkas: String = fw.try_get("nama_berkas")?;
+        // Baca biner sekali: pastikan berkas di disk masih identik dengan registri,
+        // dan hitung CRC32 pelengkap untuk manifes.
+        let biner = tokio::fs::read(std::path::Path::new(&self.cfg.fw_dir).join(&nama_berkas))
+            .await
+            .map_err(|e| GalatOta::Server(anyhow::anyhow!("berkas firmware {nama_berkas} tidak terbaca: {e}")))?;
+        if manifes::sha256_hex(&biner) != sha {
+            return Err(GalatOta::Server(anyhow::anyhow!("SHA-256 berkas {nama_berkas} tidak cocok dengan registri")));
+        }
+        let crc = crc32fast::hash(&biner);
         if kanal == "uji" && !req.kampanye_uji {
             return klien(format!(
                 "firmware {fw_version} berkanal 'uji' (mis. -failtest) dan tidak boleh dipakai kampanye biasa"
@@ -247,6 +257,7 @@ impl OtaServer {
                 fw_version_code: fw_code,
                 fw_sha256: &fw_sha_manifes,
                 fw_size_byte: ukuran,
+                fw_crc32: crc,
                 chunk_size_byte: chunk,
                 min_fw_version_code: min_code,
                 allow_downgrade: req.allow_downgrade,

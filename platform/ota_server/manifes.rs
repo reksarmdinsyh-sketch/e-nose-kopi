@@ -22,6 +22,9 @@ pub struct ParamManifes<'a> {
     pub fw_version_code: u32,
     pub fw_sha256: &'a str,
     pub fw_size_byte: u64,
+    /// CRC32 (IEEE) seluruh biner — PELENGKAP untuk pustaka seperti esp-hal-ota
+    /// yang meminta CRC di awal. Pemeriksaan wajib tetap fw_sha256.
+    pub fw_crc32: u32,
     pub chunk_size_byte: u32,
     pub min_fw_version_code: u32,
     pub allow_downgrade: bool,
@@ -40,6 +43,7 @@ pub fn manifes(p: &ParamManifes) -> Value {
         "fw_version_code": p.fw_version_code,
         "fw_sha256": p.fw_sha256,
         "fw_size_byte": p.fw_size_byte,
+        "fw_crc32": p.fw_crc32,
         "chunk_size_byte": p.chunk_size_byte,
         "chunk_count": jumlah_potongan(p.fw_size_byte, p.chunk_size_byte),
         "chunk_encoding": "base64",
@@ -139,6 +143,7 @@ mod uji {
             fw_version_code: 10100,
             fw_sha256: &"a".repeat(64),
             fw_size_byte: 2049,
+            fw_crc32: 0,
             chunk_size_byte: 1024,
             min_fw_version_code: 0,
             allow_downgrade: false,
@@ -148,7 +153,7 @@ mod uji {
         });
         for k in [
             "schema_version", "campaign_id", "device_id", "ts", "fw_version", "fw_version_code",
-            "fw_sha256", "fw_size_byte", "chunk_size_byte", "chunk_count", "chunk_encoding",
+            "fw_sha256", "fw_size_byte", "fw_crc32", "chunk_size_byte", "chunk_count", "chunk_encoding",
             "min_fw_version_code", "allow_downgrade", "timeout_unduh_s", "timeout_self_test_s",
         ] {
             assert!(m.get(k).is_some(), "medan {k} hilang");
