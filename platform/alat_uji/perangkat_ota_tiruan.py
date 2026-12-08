@@ -17,7 +17,7 @@ Skenario:
   (hash salah dan turun versi ditolak otomatis bila server mengirim manifes demikian)
 
 Contoh:
-  python3 alat_uji/perangkat_ota_tiruan.py --device t01-ota --fw 1.0.0 --skenario normal --sekali
+  python3 alat_uji/perangkat_ota_tiruan.py --device t07-ota --fw 1.0.0 --skenario normal --sekali
 """
 import argparse
 import base64
@@ -208,7 +208,7 @@ class Simulator:
 
 def main():
     p = argumen_mqtt(argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
-    p.add_argument("--device", default="t01-ota")
+    p.add_argument("--device", default="t07-ota")
     p.add_argument("--fw", default="1.0.0")
     p.add_argument("--skenario", choices=["normal", "gagal_selftest", "gagal_boot", "putus_unduh"], default="normal")
     p.add_argument("--sekali", action="store_true", help="keluar setelah satu kampanye")

@@ -10,7 +10,7 @@ Perangkat yang dipakai harus terdaftar di tabel `perangkat` dengan jenis
 'tiruan' (lihat basisdata/contoh_perangkat.sql).
 
 Contoh:
-  python3 alat_uji/penerbit_tiruan.py --perangkat t01-b01 t01-b02 --durasi 120
+  python3 alat_uji/penerbit_tiruan.py --perangkat t07-b01 t07-b02 --durasi 120
   python3 alat_uji/penerbit_tiruan.py --tugas regresi --durasi 60
   python3 alat_uji/penerbit_tiruan.py --putus-di 30   # hilang kontak (pesan wasiat)
 """
@@ -112,7 +112,7 @@ class Perangkat:
 
 def main():
     p = argumen_mqtt(argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
-    p.add_argument("--perangkat", nargs="+", default=["t01-b01"])
+    p.add_argument("--perangkat", nargs="+", default=["t07-b01"])
     p.add_argument("--fw", default="1.0.0")
     p.add_argument("--mode", choices=["replay", "live"], default="replay")
     p.add_argument("--tugas", choices=["klasifikasi", "regresi"], default="klasifikasi")

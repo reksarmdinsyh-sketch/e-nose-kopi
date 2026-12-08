@@ -32,7 +32,7 @@ Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
 {
   "schema_version": "1.0",
   "campaign_id": "ota-20270115-01",
-  "device_id": "g01-b01",
+  "device_id": "g07-b02",
   "ts": "2027-01-15T08:30:00Z",
   "fw_version": "1.2.0",
   "fw_version_code": 10200,
@@ -64,8 +64,9 @@ Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
 
 **Nilai usulan 5C:** `chunk_size_byte = 1024` (base64 ≈ 1,4 KB per pesan),
 laju 20 potongan/detik per perangkat, `timeout_unduh_s = 300`,
-`timeout_self_test_s = 60`. Perlu dicek 5A terhadap ukuran penyangga klien MQTT
-di firmware.
+`timeout_self_test_s = 60`. Firmware 5A Kelompok 7 memakai penyangga MQTT
+12288 byte (`MQTT_BUF_SIZE`, `firmware/src/main.rs` repo Coffee-Enose-IoT-Project),
+jadi satu pesan potongan (±1,5 KB) diperkirakan muat; belum diuji di papan.
 
 ## 3. Potongan (`ota/chunk`, diterbitkan 5C, QoS 1)
 
@@ -73,7 +74,7 @@ di firmware.
 {
   "schema_version": "1.0",
   "campaign_id": "ota-20270115-01",
-  "device_id": "g01-b01",
+  "device_id": "g07-b02",
   "seq": 0,
   "total": 1024,
   "data": "<base64>",
@@ -91,8 +92,8 @@ di firmware.
 ```json
 {
   "schema_version": "1.0",
-  "device_id": "g01-b01",
-  "msg_id": "g01-b01-ack-000123",
+  "device_id": "g07-b02",
+  "msg_id": "g07-b02-ack-000123",
   "ts": "2027-01-15T08:30:01Z",
   "ts_sync": true,
   "uptime_ms": 123456,
@@ -113,8 +114,8 @@ yang belum di-ack atau yang `chunk_hash_cocok = false`, maksimum **3 putaran**
 ```json
 {
   "schema_version": "1.0",
-  "device_id": "g01-b01",
-  "msg_id": "g01-b01-ota-000000001",
+  "device_id": "g07-b02",
+  "msg_id": "g07-b02-ota-000000001",
   "ts": "2027-01-15T08:30:00Z",
   "ts_sync": true,
   "uptime_ms": 0,

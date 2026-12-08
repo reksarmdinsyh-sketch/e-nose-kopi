@@ -15,9 +15,9 @@ dan laporan PDF otomatis dengan gnuplot + LaTeX.
 
 | Butir | Isi |
 |---|---|
-| Kelas / kelompok | 5C / [ISI NOMOR KELOMPOK] |
-| Pasangan 5A | [ISI, ditetapkan dosen] |
-| Tenant | [ISI, ditetapkan dosen pada M1] |
+| Kelas / kelompok | 5C / Kelompok 7 |
+| Pasangan 5A | Kelompok 7 — repo `Coffee-Enose-IoT-Project` |
+| Tenant / perangkat | `kel-07` / `g07-b02` (device 2, batch 2) — menunggu persetujuan 5A di M2 |
 | Anggota dan pembagian kerja **yang sebenarnya** | [ISI: nama — bagian yang dikerjakan] |
 
 ## 2. Perintah tunggal
@@ -71,7 +71,8 @@ Hash kueri dicatat di `dat/kueri_manifes.json`.
 ## 5. Butir yang belum selesai (status terbuka)
 
 - [ ] Kontrak MQTT/OTA v1.0 baru berupa **draf usulan 5C**; belum disepakati 5A (M2).
-- [ ] Tenant, `device_id`, tenggat milestone, dan server/broker resmi belum ditetapkan dosen.
+- [x] Tenggat laporan: **18 Desember 2026**. Tenant `kel-07`, perangkat `g07-b02`; broker = Mosquitto di VM Azure kelompok (boleh dipakai ulang, dikonfirmasi dosen).
+- [ ] Firmware 5A masih memakai topik/OTA ThingsBoard dan belum memuat model; perlu disesuaikan ke kontrak v1.0.
 - [ ] Belum ada data dari papan ESP32-S3 5A. Semua bukti di `hasil/contoh_sandbox/`
       berasal dari **penerbit tiruan dan simulator (data sintetis)**, dijalankan di
       lingkungan uji lokal, bukan di server produksi.
@@ -85,7 +86,7 @@ Hash kueri dicatat di `dat/kueri_manifes.json`.
 
 | Pernyataan | Mengapa belum dapat diverifikasi |
 |---|---|
-| Ukuran potongan OTA 1024 byte (≈1,4 KB base64) muat di penyangga klien MQTT firmware 5A | Bergantung pada pustaka MQTT dan konfigurasi firmware Rust 5A yang belum ada |
+| Ukuran potongan OTA 1024 byte (≈1,4 KB base64) muat di penyangga klien MQTT firmware 5A | Dari kode 5A (`MQTT_BUF_SIZE` 12288 byte) diperkirakan muat, tetapi belum diuji di papan |
 | Laju 20 potongan/detik tidak membebani broker produksi | Baru diuji di broker lokal sandbox |
 | Pola ACL `iot5/+/%u/...` berlaku seperti diharapkan pada versi Mosquitto server | Belum diterapkan di server |
 
@@ -95,11 +96,14 @@ Arsip ini tidak memuat kata sandi, token, maupun kunci privat. Konfigurasi rahas
 dibaca dari variabel lingkungan; contohnya ada di `platform/.env.contoh` dengan
 nilai kosong.
 
-**Kejadian yang wajib dicatat (Bagian 17.1):** riwayat git proyek lama memuat
-(a) token perangkat ThingsBoard di `ota-poc/esp32_ota_poc/esp32_ota_poc.ino` dan
-(b) kata sandi basis data contoh di `backend/.env.example`, dan repositori ini
-publik. Rahasia tersebut dianggap bocor dan **wajib diganti**: token ThingsBoard
-dicabut, kata sandi MySQL/MQTT di VM diganti. Status: [ISI tanggal penggantian].
+**Kejadian yang wajib dicatat (Bagian 17.1):** repositori ini publik, dan riwayat
+git proyek lama memuat:
+
+| Temuan | Status |
+|---|---|
+| Kata sandi basis data contoh di `backend/.env.example` (akun `enose`) | Kata sandi MySQL `enose` dan MQTT `enose` di VM **diganti 8 Des 2026** (dua kali; nilai baru hanya tersimpan di `.env` VM berizin 600) |
+| Token perangkat ThingsBoard (`esp32-ota-poc`, thingsboard.cloud) di `ota-poc/esp32_ota_poc/esp32_ota_poc.ino` | Pemilik repo tidak memakai ThingsBoard; sedang dikonfirmasi ke 5A apakah device itu milik akun mereka. Bila ya, device dihapus/kredensial diganti |
+| Nilai `WIFI_PASSWORD` di berkas yang sama | Hanya teks contoh (`PASSWORD_WIFI`), bukan rahasia — tidak perlu tindakan |
 
 ---
 
@@ -129,5 +133,5 @@ cd platform/alat_uji
 python3 uji_penolakan.py                           # T-ING-01..05, T-SEC-01/02
 DATABASE_URL=... python3 uji_dedup.py              # T-MQTT-04
 ADMIN_TOKEN=... python3 uji_ota_simulasi.py        # skenario server OTA dengan simulator klien
-python3 penerbit_tiruan.py --perangkat t01-b01 t01-b02 --durasi 300
+python3 penerbit_tiruan.py --perangkat t07-b01 t07-b02 --durasi 300
 ```
