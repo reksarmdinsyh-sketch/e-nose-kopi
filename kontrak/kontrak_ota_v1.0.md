@@ -38,6 +38,7 @@ Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
   "fw_version_code": 10200,
   "fw_sha256": "<64 heksadesimal>",
   "fw_size_byte": 1048576,
+  "fw_crc32": 3735928559,
   "chunk_size_byte": 1024,
   "chunk_count": 1024,
   "chunk_encoding": "base64",
@@ -54,6 +55,7 @@ Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
 | `campaign_id` | Disimpan dan diulang di setiap `ota/status` dan `ota/ack`. | — |
 | `fw_version_code` | Harus > versi berjalan, kecuali `allow_downgrade = true`. | `versi_turun` |
 | `fw_sha256` | Dicocokkan setelah seluruh potongan tertulis, sebelum slot ditandai dapat di-boot. | `hash_tidak_cocok` |
+| `fw_crc32` | **Pelengkap, bukan pengganti SHA-256.** CRC32 IEEE seluruh biner (bilangan bulat), untuk pustaka yang meminta CRC di awal, mis. `esp-hal-ota` (`ota_begin(size, crc)`). Pemeriksaan yang menentukan tetap `fw_sha256`. | — |
 | `fw_size_byte` | Harus muat di slot pasif; slot pasif tidak dihapus bila tidak muat. | `ukuran_melebihi_slot` |
 | `chunk_count` | Jumlah potongan diterima harus tepat sama sebelum tenggat. | `unduh_tidak_lengkap` |
 | `min_fw_version_code` | Versi berjalan tidak boleh lebih rendah. | `manifes_tidak_sah` |
@@ -83,9 +85,15 @@ jadi satu pesan potongan (±1,5 KB) diperkirakan muat; belum diuji di papan.
 ```
 
 - `seq` mulai dari 0. Potongan terakhir boleh lebih pendek dari `chunk_size_byte`.
-- **Perangkat wajib menulis ke offset `seq × chunk_size_byte`**, bukan ke posisi
-  tulis berjalan. Potongan ganda menimpa dirinya sendiri (idempoten); potongan
-  boleh datang tidak berurutan. Diuji pada T-OTA-07.
+- Penulisan **wajib idempoten** (diuji pada T-OTA-07). Dua cara yang sah:
+  1. **Tulis ke offset `seq × chunk_size_byte`**: potongan ganda menimpa dirinya
+     sendiri, potongan boleh tidak berurutan.
+  2. **Terima berurutan** (untuk pustaka penulis berurutan seperti `esp-hal-ota`):
+     perangkat menyimpan `seq_berikut`. `seq == seq_berikut` → tulis, perbarui
+     SHA-256 berjalan, ack `diterima: true`. `seq < seq_berikut` → duplikat,
+     **tidak ditulis ulang**, ack `diterima: true`. `seq > seq_berikut` → belum
+     waktunya, tidak ditulis, ack `diterima: false`; server mengirim ulang
+     potongan yang belum diterima secara berurutan pada putaran berikutnya.
 
 ## 4. Konfirmasi potongan (`ota/ack`, diterbitkan 5A, QoS 1)
 
