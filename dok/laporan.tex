@@ -1,0 +1,68 @@
+% laporan.tex -- KERANGKA laporan akhir Kelas 5C (Lampiran D.1 panduan).
+% Angka hasil TIDAK diketik di sini; ambil dari nilai.tex hasil rantai laporan
+% (salin laporan_otomatis/nilai.tex ke dok/ setelah periode final dijalankan).
+% Kompilasi: pdflatex laporan && bibtex laporan && pdflatex laporan && pdflatex laporan
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}\usepackage[scaled=0.90]{helvet}\usepackage{courier}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx,longtable}
+\usepackage[table]{xcolor}\usepackage{caption}\usepackage{enumitem}
+\usepackage{listings}\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}\usepackage{url}
+\renewcommand{\figurename}{Gambar}\renewcommand{\tablename}{Tabel}
+\renewcommand{\refname}{Daftar Pustaka}
+
+\IfFileExists{nilai.tex}{\input{nilai}}{\input{../laporan_otomatis/templat/nilai_contoh}}
+
+\title{Laporan Penugasan Teknologi IoT\\
+\large Kelas 5C -- Kelompok [ISI NOMOR]: Platform Cloud, OTA, dan Pelaporan}
+\author{[ISI NAMA ANGGOTA]}
+\date{[ISI TANGGAL]}
+
+\begin{document}
+\maketitle
+
+\section{Ringkasan}
+% Apa yang dikerjakan, apa yang berhasil, apa yang belum.
+
+\section{Arsitektur Platform}
+% Gambar alur ingestion -> validasi -> surat mati / basis data -> dasbor,
+% server OTA, rantai laporan. Rujuk kontrak/kontrak_mqtt_v1.0.md dan
+% kontrak/kontrak_ota_v1.0.md.
+
+\section{Penerimaan Data dan Penyimpanan}
+% Skema validasi (platform/skema/muatan_v1.0.json), aturan V0--V8, surat mati,
+% deduplikasi di basis data, skema dan indeks (platform/basisdata/skema.sql).
+
+\section{Dasbor}
+% D1--D6; tangkapan layar HANYA di lampiran sebagai bukti antarmuka.
+
+\section{Server OTA}
+% Registri, manifes, pemotongan, pengendalian laju, kirim ulang, deteksi mandek.
+
+\section{Statistik dan Laporan Otomatis}
+% Rantai jalankan.sh, enam kelompok statistik, aturan uji hipotesis,
+% pencegahan penyuntikan templat, reproduktibilitas (hash stat.json).
+
+\section{Pengujian dan Bukti}
+% Rujuk dok/matriks_pengujian_5C.md; sebut nama berkas bukti setiap angka.
+
+\section{Keterbatasan dan Butir Belum Selesai}
+% Wajib ada, termasuk daftar [PERLU VERIFIKASI] beserta alasannya.
+
+\section{Pernyataan Integritas}
+\begin{enumerate}[leftmargin=*]
+\item Pembagian kerja yang sebenarnya: [ISI].
+\item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat; berkas sumbernya dicantumkan.
+\item Pekerjaan yang belum selesai: [ISI].
+\item Pernyataan bertanda [PERLU VERIFIKASI] dan alasannya: [ISI].
+\item Arsip tidak memuat kredensial maupun kunci privat. Rahasia yang pernah ter-commit di riwayat proyek lama telah diganti pada [ISI TANGGAL].
+\end{enumerate}
+\medskip
+Tanda tangan seluruh anggota: \rule{0.6\textwidth}{0.4pt}
+
+\nocite{*}
+\bibliographystyle{plainnat}
+\bibliography{referensi}
+\end{document}

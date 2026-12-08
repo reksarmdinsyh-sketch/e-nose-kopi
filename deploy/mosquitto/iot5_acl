@@ -1,0 +1,30 @@
+# /etc/mosquitto/iot5_acl — daftar hak akses (Bagian 9.5 dan 17.2 panduan).
+# Kata sandi TIDAK ada di berkas ini; dibuat dengan buat_pengguna_mqtt.sh.
+
+# --- identitas platform ---
+user iot5-platform-ingest
+topic read iot5/+/+/telemetry/#
+topic read iot5/+/+/event/#
+topic read iot5/+/+/state/#
+topic read iot5/+/+/ota/status
+topic read iot5/+/+/ota/ack
+
+# Satu-satunya identitas yang boleh menerbitkan manifes dan potongan OTA.
+user iot5-platform-ota
+topic write iot5/+/+/ota/offer
+topic write iot5/+/+/ota/chunk
+
+# Pelanggan pencatat untuk sesi integrasi (hanya baca).
+user iot5-pencatat
+topic read iot5/#
+
+# --- perangkat: username = device_id ---
+# %u diganti username. Tenant pada pola dibiarkan '+'; platform menolak
+# pesan yang tenant topiknya berbeda dari tenant terdaftar (V5b).
+pattern write iot5/+/%u/telemetry/#
+pattern write iot5/+/%u/event/#
+pattern write iot5/+/%u/state/online
+pattern write iot5/+/%u/ota/status
+pattern write iot5/+/%u/ota/ack
+pattern read  iot5/+/%u/ota/offer
+pattern read  iot5/+/%u/ota/chunk

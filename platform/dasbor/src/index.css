@@ -1,0 +1,41 @@
+/* Tailwind v4: cukup satu baris import ini (tidak pakai tailwind.config.js) */
+@import "tailwindcss";
+
+/* ==================================================================
+ * Tema platform 5C (ungu, mengikuti warna Kelas 5C pada Gambar 1.1
+ * panduan). Strategi: definisikan ulang skala amber (aksen) dan stone
+ * (netral) yang dipakai komponen, sehingga satu titik mengubah semuanya.
+ * ================================================================== */
+@theme {
+  --color-amber-50:  #F4F2FE;
+  --color-amber-100: #E7E3FC;
+  --color-amber-200: #D1C9F8;
+  --color-amber-300: #B3A6F2;
+  --color-amber-400: #9483EA;
+  --color-amber-500: #7C6CF0;
+  --color-amber-600: #6553D6;
+  --color-amber-700: #5141B5;
+  --color-amber-800: #3E3290;
+  --color-amber-900: #2A2266;
+  --color-amber-950: #1E1B3A;
+
+  --color-stone-50:  #F9FAFB;
+  --color-stone-100: #F3F4F6;
+  --color-stone-200: #E5E7EB;
+  --color-stone-300: #D1D5DB;
+  --color-stone-400: #9CA3AF;
+  --color-stone-500: #6B7280;
+  --color-stone-600: #4B5563;
+  --color-stone-700: #374151;
+  --color-stone-800: #1F2937;
+  --color-stone-900: #111827;
+}
+
+/* Gaya dasar */
+body {
+  background-color: var(--color-stone-100);
+  color: var(--color-stone-900);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+}

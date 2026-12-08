@@ -1,0 +1,168 @@
+% DIBANGKITKAN OLEH tools/bangkit_nilai.py -- JANGAN DIEDIT MANUAL.
+% sumber  : hasil/stat.json
+% periode : 2026-12-08T00:00:00Z .. 2026-12-09T00:00:00Z
+% sha256  : 088f1f8ef363fb412db33bf86db5f0305bb4808069e2247e0645516537fa28aa
+\newcommand{\periodeAwal}{2026-12-08T00:00:00Z}
+\newcommand{\periodeAkhir}{2026-12-09T00:00:00Z}
+\newcommand{\periodeAkhirEfektif}{2026-12-08T07:33:21Z}
+\newcommand{\periodeBelumSelesai}{1}
+\newcommand{\waktuBangkit}{2026-12-08T07:33:22Z}
+\newcommand{\versiPembangkit}{statistik.py 1.0.0; Python 3.13.18; NumPy 2.5.3; SciPy 1.18.1}
+\newcommand{\versiBasisData}{10.11.14-MariaDB-0ubuntu0.24.04.1}
+\newcommand{\versiGnuplot}{gnuplot 6.0 patchlevel 0}
+\newcommand{\versiTex}{pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)}
+\newcommand{\hashStat}{088f1f8ef363fb412db33bf86db5f0305bb4808069e2247e0645516537fa28aa}
+\newcommand{\sertakanSintetis}{1}
+\newcommand{\jumlahPerangkat}{5}
+\newcommand{\barisDipakai}{848}
+\newcommand{\barisDikecualikanSintetis}{0}
+\newcommand{\barisDikecualikanRentang}{0}
+\newcommand{\barisTotal}{848}
+\newcommand{\barisKueri}{%
+\texttt{01\_penerimaan\_per\_jam.sql} & 0 & \texttt{ed2b0bb315c6c2d2} \\
+\texttt{02\_penerimaan\_per\_perangkat.sql} & 0 & \texttt{99062889fce5219a} \\
+\texttt{03\_alasan\_penolakan.sql} & 9 & \texttt{b8ace33a854d93a4} \\
+\texttt{04\_kejadian\_online.sql} & 30 & \texttt{fd9c953d425287ff} \\
+\texttt{05\_inferensi\_klasifikasi.sql} & 758 & \texttt{a21eebc800ab147a} \\
+\texttt{06\_inferensi\_regresi.sql} & 90 & \texttt{2f15bff8a4b36e17} \\
+\texttt{07\_latensi.sql} & 848 & \texttt{2f315ea4f205bc40} \\
+\texttt{08\_ota\_kampanye.sql} & 8 & \texttt{e6c9bc5f3114aa4a} \\
+\texttt{09\_ota\_status.sql} & 110 & \texttt{eb16609bce7c237b} \\
+\texttt{10\_jumlah\_baris.sql} & 1 & \texttt{2c5665f880d51aec} \\
+\texttt{11\_alarm\_terbaru.sql} & 10 & \texttt{db1821e71964e89b} \\
+\texttt{12\_perangkat.sql} & 5 & \texttt{813d43ce4bb5627e} \\%
+}
+\newcommand{\barisPetaPerangkat}{%
+P1 & \texttt{g01-b01} & kel-01 & fisik \\
+P2 & \texttt{t01-b01} & kel-01 & tiruan \\
+P3 & \texttt{t01-b02} & kel-01 & tiruan \\
+P4 & \texttt{t01-b03} & kel-01 & tiruan \\
+P5 & \texttt{t01-ota} & kel-01 & tiruan \\%
+}
+\newcommand{\pesanMasuk}{0}
+\newcommand{\pesanDiterima}{0}
+\newcommand{\pesanDitolak}{0}
+\newcommand{\pesanDuplikat}{0}
+\newcommand{\lajuPenolakan}{--}
+\newcommand{\lajuDuplikat}{--}
+\newcommand{\adaGbrPenerimaan}{0}
+\newcommand{\barisPenerimaanPerangkat}{%
+\multicolumn{7}{c}{\emph{tidak ada data pada periode ini}} \\%
+}
+\newcommand{\barisAlasanTolak}{%
+\texttt{nilai\_tidak\_diizinkan} & 4 \\
+\texttt{id\_tidak\_cocok} & 2 \\
+\texttt{json\_tidak\_sah} & 2 \\
+\texttt{medan\_hilang} & 2 \\
+\texttt{perangkat\_tidak\_terdaftar} & 2 \\
+\texttt{terlalu\_besar} & 2 \\
+\texttt{tipe\_salah} & 2 \\
+\texttt{topik\_tidak\_dikenal} & 2 \\
+\texttt{versi\_tidak\_dikenal} & 2 \\%
+}
+\newcommand{\adaGbrKetersediaan}{1}
+\newcommand{\barisKetersediaan}{%
+P1 & -- & 0,0 & 0 & 0 & -- & -- \\
+P2 & 100,0 & 0,8 & 0 & 0 & -- & -- \\
+P3 & 100,0 & 0,8 & 0 & 0 & -- & -- \\
+P4 & 39,4 & 0,8 & 1 & 1 & 138,6 & 138,6\textsuperscript{*} \\
+P5 & 31,8 & 1,7 & 13 & 0 & 24,7 & 303,6\textsuperscript{*} \\%
+}
+\newcommand{\adaGbrKlasifikasi}{1}
+\newcommand{\adaGbrRegresi}{1}
+\newcommand{\barisPetaLabel}{%
+L1 & \texttt{amonia} \\
+L2 & \texttt{asetaldehida} \\
+L3 & \texttt{aseton} \\
+L4 & \texttt{etanol} \\
+L5 & \texttt{etilena} \\
+L6 & \texttt{toluena} \\%
+}
+\newcommand{\barisPetaGas}{%
+G1 & \texttt{co} \\
+G2 & \texttt{etilena} \\%
+}
+\newcommand{\barisSebaranKlasifikasi}{%
+\texttt{t01-b01} & L1 (\texttt{amonia}) & 48 & 21,0 \\
+\texttt{t01-b01} & L2 (\texttt{asetaldehida}) & 33 & 14,4 \\
+\texttt{t01-b01} & L3 (\texttt{aseton}) & 39 & 17,0 \\
+\texttt{t01-b01} & L4 (\texttt{etanol}) & 36 & 15,7 \\
+\texttt{t01-b01} & L5 (\texttt{etilena}) & 35 & 15,3 \\
+\texttt{t01-b01} & L6 (\texttt{toluena}) & 38 & 16,6 \\
+\texttt{t01-b02} & L1 (\texttt{amonia}) & 38 & 7,2 \\
+\texttt{t01-b02} & L2 (\texttt{asetaldehida}) & 35 & 6,6 \\
+\texttt{t01-b02} & L3 (\texttt{aseton}) & 28 & 5,3 \\
+\texttt{t01-b02} & L4 (\texttt{etanol}) & 352 & 66,5 \\
+\texttt{t01-b02} & L5 (\texttt{etilena}) & 34 & 6,4 \\
+\texttt{t01-b02} & L6 (\texttt{toluena}) & 42 & 7,9 \\%
+}
+\newcommand{\barisSebaranRegresi}{%
+\texttt{t01-b03} & \texttt{co} & 90 & 5,58 & 33,83 & 51,76 & 65,38 & 97,06 \\
+\texttt{t01-b03} & \texttt{etilena} & 90 & 10,64 & 37,71 & 50,44 & 62,41 & 108,58 \\%
+}
+\newcommand{\latensiN}{848}
+\newcommand{\latensiMedian}{1,00}
+\newcommand{\latensiPsembilanlima}{43,00}
+\newcommand{\latensiMaks}{1.001,00}
+\newcommand{\latensiNegatif}{0}
+\newcommand{\adaGbrLatensi}{1}
+\newcommand{\jumlahKampanye}{8}
+\newcommand{\otaTarget}{8}
+\newcommand{\otaBerhasil}{2}
+\newcommand{\otaGagal}{4}
+\newcommand{\otaRollback}{2}
+\newcommand{\otaBerjalan}{0}
+\newcommand{\otaMandek}{0}
+\newcommand{\adaGbrOta}{1}
+\newcommand{\barisKampanye}{%
+\texttt{ota-20261208-01} & 1.1.0 & -- & 1 & 1 & 0 & 0 & 0 & -- \\
+\texttt{ota-20261208-02} & 1.2.0 & hash\_salah & 1 & 0 & 1 & 0 & 0 & hash\_tidak\_cocok \\
+\texttt{ota-20261208-03} & 1.2.0 & -- & 1 & 0 & 1 & 0 & 0 & unduh\_tidak\_lengkap \\
+\texttt{ota-20261208-04} & 1.2.1-failtest & -- & 1 & 0 & 0 & 1 & 0 & self\_test\_gagal \\
+\texttt{ota-20261208-05} & 1.2.2-failtest & -- & 1 & 0 & 0 & 1 & 0 & boot\_gagal\_watchdog \\
+\texttt{ota-20261208-06} & 1.0.5 & turun\_versi & 1 & 0 & 1 & 0 & 0 & versi\_turun \\
+\texttt{ota-20261208-07} & 1.2.0 & potongan\_ganda & 1 & 1 & 0 & 0 & 0 & -- \\
+\texttt{ota-20261208-08} & 1.3.0 & -- & 1 & 0 & 1 & 0 & 0 & unduh\_tidak\_lengkap \\%
+}
+\newcommand{\barisLamaKeadaan}{%
+\texttt{DOWNLOADING} & 1,83 & 68 \\
+\texttt{OFFERED} & 0,34 & 8 \\
+\texttt{READY\_TO\_BOOT} & 0,00 & 4 \\
+\texttt{REBOOTING} & 3,25 & 4 \\
+\texttt{ROLLED\_BACK} & 0,50 & 2 \\
+\texttt{SELF\_TEST} & 1,04 & 3 \\
+\texttt{VERIFYING} & 0,38 & 5 \\%
+}
+\newcommand{\barisPetaOta}{%
+1 & \texttt{ota-20261208-01} & \texttt{t01-ota} \\
+2 & \texttt{ota-20261208-02} & \texttt{t01-ota} \\
+3 & \texttt{ota-20261208-03} & \texttt{t01-ota} \\
+4 & \texttt{ota-20261208-04} & \texttt{t01-ota} \\
+5 & \texttt{ota-20261208-05} & \texttt{t01-ota} \\
+6 & \texttt{ota-20261208-06} & \texttt{t01-ota} \\
+7 & \texttt{ota-20261208-07} & \texttt{t01-ota} \\
+8 & \texttt{ota-20261208-08} & \texttt{t01-ota} \\%
+}
+\newcommand{\jumlahPembandingan}{1}
+\newcommand{\alphaUji}{0,05}
+\newcommand{\penjaranganTiap}{10}
+\newcommand{\panjangBlok}{10}
+\newcommand{\ulanganBootstrap}{1.000}
+\newcommand{\minimalN}{20}
+\newcommand{\teksPembandingan}{\paragraph{Uji 1: klasifikasi, firmware \texttt{1.0.0}, mode \texttt{replay}.} \textbf{H$_0$}: Sebaran label hasil inferensi sama pada semua perangkat yang menjalankan firmware 1.0.0 dalam mode replay. \textbf{H$_1$}: Sebaran label berbeda pada sekurang-kurangnya satu perangkat. Uji: chi-kuadrat independensi (perangkat $\times$ label); statistik 19,004, derajat bebas 5, $n = 76$ (\texttt{t01-b01}: 23, \texttt{t01-b02}: 53); $p = 0{,}0019$, $p$ terkoreksi Bonferroni $= 0{,}0019$. Ukuran efek Cramer V $= 0,500$, selang kepercayaan 95\% (bootstrap blok) [0,361; 0,836]. Asumsi kemandirian: tidak terpenuhi pada deret asli (deret waktu berkorelasi); dikurangi dengan penjarangan tiap 10 pengamatan dan CI bootstrap blok panjang 10; ketergantungan sisa tetap mungkin. Sel dengan frekuensi harapan $<5$: 58,3\% (aturan Cochran TIDAK terpenuhi; hasil uji kurang dapat diandalkan). \emph{Data menunjukkan perbedaan sebaran antarperangkat (p terkoreksi 0.001919 \textless{} 0.05). Besarnya perbedaan dinilai dari ukuran efek, bukan dari nilai p.}
+
+\paragraph{Uji 2: regresi, gas \texttt{co}, firmware \texttt{1.0.0}, mode \texttt{replay}.} tidak diuji: kurang dari 2 perangkat dengan $\geq$ 20 pengamatan setelah penjarangan. Jumlah pengamatan setelah penjarangan: \texttt{t01-b03}: 9.
+
+\paragraph{Uji 3: regresi, gas \texttt{etilena}, firmware \texttt{1.0.0}, mode \texttt{replay}.} tidak diuji: kurang dari 2 perangkat dengan $\geq$ 20 pengamatan setelah penjarangan. Jumlah pengamatan setelah penjarangan: \texttt{t01-b03}: 9.}
+\newcommand{\barisAlarm}{%
+\texttt{t01-b02} & 2026-12-08 07:32:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t01-b01} & 2026-12-08 07:32:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t01-b02} & 2026-12-08 07:31:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t01-b01} & 2026-12-08 07:31:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t01-b01} & 2026-12-08 07:30:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t01-b02} & 2026-12-08 07:30:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t01-b03} & 2026-12-08 07:30:17 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t01-b01} & 2026-12-08 07:24:35 & \texttt{ambang\_gas} & info & UJI1796714675-T-SEC-02 ?(touch /tmp/iot5\_pwned) ?touch /tmp/iot5\_pwned2? ; rm -rf / ? cat /etc/shadow \\
+\texttt{t01-b01} & 2026-12-08 07:24:35 & \texttt{ambang\_gas} & info & UJI1796714675-T-SEC-01 ?input?/etc/passwd? ?write18?id? ? \% ? ? \_ ? ? ? ? ?? \\
+\texttt{t01-b01} & 2026-12-08 07:24:12 & \texttt{ambang\_gas} & info & UJI1796714652 ?(touch /tmp/iot5\_pwned) ?touch /tmp/iot5\_pwned2? ; rm -rf / ? cat /etc/shadow \\%
+}

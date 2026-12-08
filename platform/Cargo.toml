@@ -1,0 +1,30 @@
+[package]
+name = "iot5-platform"
+version = "1.0.0"
+edition = "2021"
+description = "Platform IoT5 Kelas 5C: ingestion MQTT, validasi skema, surat mati, server OTA, REST untuk dasbor"
+
+# Sumber dibagi mengikuti struktur arsip Bagian 15 panduan:
+#   ingestion/   -> layanan langganan + penguraian + validasi
+#   ota_server/  -> registri, pembangkit manifes, pemotong biner
+#   src/         -> titik masuk, konfigurasi, REST API
+[[bin]]
+name = "iot5-platform"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+axum = { version = "0.8.9", features = ["multipart"] }
+base64 = "0.23.1"
+chrono = { version = "0.4.45", features = ["serde"] }
+dotenvy = "0.15.7"
+env_logger = "0.11.12"
+jsonschema = "0.65.0"
+log = "0.4.35"
+rumqttc = "0.24"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "mysql", "chrono", "macros"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "time", "sync", "fs", "signal"] }
+tower-http = { version = "0.7.1", features = ["fs"] }

@@ -1,0 +1,9 @@
+campaign_id	fw_version	skenario_uji	status	device_id	hasil	alasan	mandek	dibuat_epoch
+ota-20261208-01	1.1.0		selesai	t01-ota	berhasil		0	1796714731.635
+ota-20261208-02	1.2.0	hash_salah	selesai	t01-ota	gagal	hash_tidak_cocok	0	1796714738.703
+ota-20261208-03	1.2.0		selesai	t01-ota	gagal	unduh_tidak_lengkap	0	1796714742.711
+ota-20261208-04	1.2.1-failtest		selesai	t01-ota	rollback	self_test_gagal	0	1796714766.831
+ota-20261208-05	1.2.2-failtest		selesai	t01-ota	rollback	boot_gagal_watchdog	0	1796714774.899
+ota-20261208-06	1.0.5	turun_versi	selesai	t01-ota	gagal	versi_turun	0	1796714785.974
+ota-20261208-07	1.2.0	potongan_ganda	selesai	t01-ota	berhasil		0	1796714788.981
+ota-20261208-08	1.3.0		selesai	t01-ota	gagal	unduh_tidak_lengkap	0	1796714796.064

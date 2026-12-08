@@ -1,0 +1,22 @@
+# /etc/systemd/system/iot5-platform.service
+# Rahasia dibaca dari EnvironmentFile (izin 600, di luar repo).
+[Unit]
+Description=Platform IoT5 Kelas 5C (ingestion, server OTA, REST, dasbor)
+After=network-online.target mysql.service mariadb.service mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=iot5
+WorkingDirectory=/opt/iot5/platform
+EnvironmentFile=/etc/iot5/platform.env
+ExecStart=/opt/iot5/platform/target/release/iot5-platform
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/iot5/platform/data_firmware
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

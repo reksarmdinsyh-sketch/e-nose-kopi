@@ -1,0 +1,11 @@
+# T-MQTT-04 bukti deduplikasi — 2026-12-08T07:24:53.111Z
+perangkat            : t01-b02 (tiruan, synthetic=true)
+penanda uji          : dedup1796714681
+pesan unik terbit    : 300
+duplikat aplikasi    : 40 (msg_id sama diterbitkan ulang)
+pemutusan paksa      : 1 kali di pesan ke-150; on_disconnect terpanggil 2 kali
+baris tersimpan      : 300 (msg_id unik 300)
+penghitung diterima  : +300
+penghitung duplikat  : +40 (≥ 40 diharapkan; lebihnya = kirim ulang DUP setelah putus)
+kesimpulan           : LULUS — baris tersimpan = pesan unik terbit
+batasan keunikan     : UNIQUE KEY uq_inf_dev_msg (device_id, msg_id) di basisdata/skema.sql

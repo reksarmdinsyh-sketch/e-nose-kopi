@@ -1,0 +1,11 @@
+device_id	t_epoch	jenis	tingkat	pesan_bersih
+t01-b02	1796715152.499	ambang_gas	peringatan	Ambang gas terlampaui (tiruan)
+t01-b01	1796715152.499	ambang_gas	peringatan	Ambang gas terlampaui (tiruan)
+t01-b02	1796715092.457	ambang_gas	peringatan	Ambang gas terlampaui (tiruan)
+t01-b01	1796715092.457	ambang_gas	peringatan	Ambang gas terlampaui (tiruan)
+t01-b01	1796715032.421	ambang_gas	peringatan	Ambang gas terlampaui (tiruan)
+t01-b02	1796715032.42	ambang_gas	peringatan	Ambang gas terlampaui (tiruan)
+t01-b03	1796715017.412	ambang_gas	peringatan	Ambang gas terlampaui (tiruan)
+t01-b01	1796714675.87	ambang_gas	info	UJI1796714675-T-SEC-02 ?(touch /tmp/iot5_pwned) ?touch /tmp/iot5_pwned2? ; rm -rf / ? cat /etc/shadow
+t01-b01	1796714675.87	ambang_gas	info	UJI1796714675-T-SEC-01 ?input?/etc/passwd? ?write18?id? ? % ? ? _ ? ? ? ? ??
+t01-b01	1796714652.812	ambang_gas	info	UJI1796714652 ?(touch /tmp/iot5_pwned) ?touch /tmp/iot5_pwned2? ; rm -rf / ? cat /etc/shadow

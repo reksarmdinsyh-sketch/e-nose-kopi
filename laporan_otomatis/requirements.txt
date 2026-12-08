@@ -1,0 +1,5 @@
+# Dependensi Python rantai laporan dan alat uji (versi yang dipakai saat pengujian).
+numpy==2.5.3
+scipy==1.18.1
+PyMySQL==1.2.4
+paho-mqtt==2.2.0
