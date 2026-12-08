@@ -1,0 +1,10 @@
+nohup: ignoring input
+('01-normal', 'ota-20261208-01', 'LULUS', 'hasil=berhasil alasan=None fw 1.0.0→1.1.0 potongan 59/59 terkirim=59 putaran=1')
+('02-hash-salah', 'ota-20261208-02', 'LULUS', 'hasil=gagal alasan=hash_tidak_cocok fw 1.1.0→1.1.0 potongan 59/59 terkirim=59 putaran=1')
+('03-putus-unduh', 'ota-20261208-03', 'LULUS', 'hasil=gagal alasan=unduh_tidak_lengkap fw 1.1.0→1.1.0 potongan 17/59 terkirim=143 putaran=3')
+('04-gagal-selftest', 'ota-20261208-04', 'LULUS', 'hasil=rollback alasan=self_test_gagal fw 1.1.0→1.1.0 potongan 59/59 terkirim=59 putaran=1')
+('05-gagal-boot', 'ota-20261208-05', 'LULUS', 'hasil=rollback alasan=boot_gagal_watchdog fw 1.1.0→1.1.0 potongan 59/59 terkirim=59 putaran=1')
+('06-turun-versi', 'ota-20261208-06', 'LULUS', 'hasil=gagal alasan=versi_turun fw 1.1.0→1.1.0 potongan 0/59 terkirim=0 putaran=0')
+('07-potongan-ganda', 'ota-20261208-07', 'LULUS', 'hasil=berhasil alasan=None fw 1.1.0→1.2.0 potongan 59/59 terkirim=101 putaran=1')
+('08-mandek', 'ota-20261208-08', 'LULUS', 'hasil=gagal alasan=unduh_tidak_lengkap fw 1.2.0→1.2.0 potongan 17/59 terkirim=143 putaran=3 mandek_terdeteksi=True')
+8/8 LULUS

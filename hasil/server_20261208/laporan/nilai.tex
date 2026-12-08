@@ -1,0 +1,165 @@
+% DIBANGKITKAN OLEH tools/bangkit_nilai.py -- JANGAN DIEDIT MANUAL.
+% sumber  : hasil/stat.json
+% periode : 2026-12-08T09:00:00Z .. 2026-12-08T10:00:00Z
+% sha256  : 9128a880a3b372e38ed675a55806ed808f203c5103fb647768a1fa6ab0ce3e7c
+\newcommand{\periodeAwal}{2026-12-08T09:00:00Z}
+\newcommand{\periodeAkhir}{2026-12-08T10:00:00Z}
+\newcommand{\periodeAkhirEfektif}{2026-12-08T10:00:00Z}
+\newcommand{\periodeBelumSelesai}{0}
+\newcommand{\waktuBangkit}{2026-12-08T10:01:27Z}
+\newcommand{\versiPembangkit}{statistik.py 1.0.0; Python 3.12.3; NumPy 2.5.3; SciPy 1.18.1}
+\newcommand{\versiBasisData}{8.0.46-0ubuntu0.24.04.6}
+\newcommand{\versiGnuplot}{gnuplot 6.0 patchlevel 0}
+\newcommand{\versiTex}{pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)}
+\newcommand{\hashStat}{9128a880a3b372e38ed675a55806ed808f203c5103fb647768a1fa6ab0ce3e7c}
+\newcommand{\sertakanSintetis}{1}
+\newcommand{\jumlahPerangkat}{5}
+\newcommand{\barisDipakai}{2.100}
+\newcommand{\barisDikecualikanSintetis}{0}
+\newcommand{\barisDikecualikanRentang}{0}
+\newcommand{\barisTotal}{2.100}
+\newcommand{\barisKueri}{%
+\texttt{01\_penerimaan\_per\_jam.sql} & 1 & \texttt{ed2b0bb315c6c2d2} \\
+\texttt{02\_penerimaan\_per\_perangkat.sql} & 4 & \texttt{99062889fce5219a} \\
+\texttt{03\_alasan\_penolakan.sql} & 9 & \texttt{b8ace33a854d93a4} \\
+\texttt{04\_kejadian\_online.sql} & 30 & \texttt{fd9c953d425287ff} \\
+\texttt{05\_inferensi\_klasifikasi.sql} & 2.100 & \texttt{a21eebc800ab147a} \\
+\texttt{06\_inferensi\_regresi.sql} & 0 & \texttt{2f15bff8a4b36e17} \\
+\texttt{07\_latensi.sql} & 2.100 & \texttt{2f315ea4f205bc40} \\
+\texttt{08\_ota\_kampanye.sql} & 8 & \texttt{e6c9bc5f3114aa4a} \\
+\texttt{09\_ota\_status.sql} & 110 & \texttt{eb16609bce7c237b} \\
+\texttt{10\_jumlah\_baris.sql} & 1 & \texttt{2c5665f880d51aec} \\
+\texttt{11\_alarm\_terbaru.sql} & 10 & \texttt{db1821e71964e89b} \\
+\texttt{12\_perangkat.sql} & 5 & \texttt{813d43ce4bb5627e} \\%
+}
+\newcommand{\barisPetaPerangkat}{%
+P1 & \texttt{g07-b02} & kel-07 & fisik \\
+P2 & \texttt{t07-b01} & kel-07 & tiruan \\
+P3 & \texttt{t07-b02} & kel-07 & tiruan \\
+P4 & \texttt{t07-b03} & kel-07 & tiruan \\
+P5 & \texttt{t07-ota} & kel-07 & tiruan \\%
+}
+\newcommand{\pesanMasuk}{4.568}
+\newcommand{\pesanDiterima}{4.518}
+\newcommand{\pesanDitolak}{10}
+\newcommand{\pesanDuplikat}{40}
+\newcommand{\lajuPenolakan}{0,22}
+\newcommand{\lajuDuplikat}{0,88}
+\newcommand{\adaGbrPenerimaan}{1}
+\newcommand{\barisPenerimaanPerangkat}{%
+\texttt{t07-b01} & tiruan & 1.862 & 1.853 & 9 & 0 & 0,48 \\
+\texttt{t07-b02} & tiruan & 2.191 & 2.151 & 0 & 40 & 0,00 \\
+\texttt{t07-ota} & tiruan & 514 & 514 & 0 & 0 & 0,00 \\
+\texttt{zz-asing} & tak\_terdaftar & 1 & 0 & 1 & 0 & 100,00 \\%
+}
+\newcommand{\barisAlasanTolak}{%
+\texttt{nilai\_tidak\_diizinkan} & 2 \\
+\texttt{id\_tidak\_cocok} & 1 \\
+\texttt{json\_tidak\_sah} & 1 \\
+\texttt{medan\_hilang} & 1 \\
+\texttt{perangkat\_tidak\_terdaftar} & 1 \\
+\texttt{terlalu\_besar} & 1 \\
+\texttt{tipe\_salah} & 1 \\
+\texttt{topik\_tidak\_dikenal} & 1 \\
+\texttt{versi\_tidak\_dikenal} & 1 \\%
+}
+\newcommand{\adaGbrKetersediaan}{1}
+\newcommand{\barisKetersediaan}{%
+P1 & -- & 0,0 & 0 & 0 & -- & -- \\
+P2 & 80,1 & 31,2 & 1 & 0 & 222,9 & 222,9\textsuperscript{*} \\
+P3 & 80,1 & 31,2 & 1 & 0 & 222,9 & 222,9\textsuperscript{*} \\
+P4 & -- & 0,0 & 0 & 0 & -- & -- \\
+P5 & 14,4 & 31,2 & 13 & 0 & 73,9 & 943,2\textsuperscript{*} \\%
+}
+\newcommand{\adaGbrKlasifikasi}{1}
+\newcommand{\adaGbrRegresi}{0}
+\newcommand{\barisPetaLabel}{%
+L1 & \texttt{amonia} \\
+L2 & \texttt{asetaldehida} \\
+L3 & \texttt{aseton} \\
+L4 & \texttt{etanol} \\
+L5 & \texttt{etilena} \\
+L6 & \texttt{toluena} \\%
+}
+\newcommand{\barisPetaGas}{%
+\multicolumn{2}{c}{\emph{tidak ada data pada periode ini}} \\%
+}
+\newcommand{\barisSebaranKlasifikasi}{%
+\texttt{t07-b01} & L1 (\texttt{amonia}) & 178 & 19,8 \\
+\texttt{t07-b01} & L2 (\texttt{asetaldehida}) & 138 & 15,3 \\
+\texttt{t07-b01} & L3 (\texttt{aseton}) & 157 & 17,4 \\
+\texttt{t07-b01} & L4 (\texttt{etanol}) & 129 & 14,3 \\
+\texttt{t07-b01} & L5 (\texttt{etilena}) & 149 & 16,6 \\
+\texttt{t07-b01} & L6 (\texttt{toluena}) & 149 & 16,6 \\
+\texttt{t07-b02} & L1 (\texttt{amonia}) & 140 & 11,7 \\
+\texttt{t07-b02} & L2 (\texttt{asetaldehida}) & 150 & 12,5 \\
+\texttt{t07-b02} & L3 (\texttt{aseton}) & 141 & 11,8 \\
+\texttt{t07-b02} & L4 (\texttt{etanol}) & 467 & 38,9 \\
+\texttt{t07-b02} & L5 (\texttt{etilena}) & 147 & 12,2 \\
+\texttt{t07-b02} & L6 (\texttt{toluena}) & 155 & 12,9 \\%
+}
+\newcommand{\barisSebaranRegresi}{%
+\multicolumn{8}{c}{\emph{tidak ada data pada periode ini}} \\%
+}
+\newcommand{\latensiN}{2.100}
+\newcommand{\latensiMedian}{41,00}
+\newcommand{\latensiPsembilanlima}{3.454,15}
+\newcommand{\latensiMaks}{5.339,00}
+\newcommand{\latensiNegatif}{0}
+\newcommand{\adaGbrLatensi}{1}
+\newcommand{\jumlahKampanye}{8}
+\newcommand{\otaTarget}{8}
+\newcommand{\otaBerhasil}{2}
+\newcommand{\otaGagal}{4}
+\newcommand{\otaRollback}{2}
+\newcommand{\otaBerjalan}{0}
+\newcommand{\otaMandek}{0}
+\newcommand{\adaGbrOta}{1}
+\newcommand{\barisKampanye}{%
+\texttt{ota-20261208-01} & 1.1.0 & -- & 1 & 1 & 0 & 0 & 0 & -- \\
+\texttt{ota-20261208-02} & 1.2.0 & hash\_salah & 1 & 0 & 1 & 0 & 0 & hash\_tidak\_cocok \\
+\texttt{ota-20261208-03} & 1.2.0 & -- & 1 & 0 & 1 & 0 & 0 & unduh\_tidak\_lengkap \\
+\texttt{ota-20261208-04} & 1.2.1-failtest & -- & 1 & 0 & 0 & 1 & 0 & self\_test\_gagal \\
+\texttt{ota-20261208-05} & 1.2.2-failtest & -- & 1 & 0 & 0 & 1 & 0 & boot\_gagal\_watchdog \\
+\texttt{ota-20261208-06} & 1.0.5 & turun\_versi & 1 & 0 & 1 & 0 & 0 & versi\_turun \\
+\texttt{ota-20261208-07} & 1.2.0 & potongan\_ganda & 1 & 1 & 0 & 0 & 0 & -- \\
+\texttt{ota-20261208-08} & 1.3.0 & -- & 1 & 0 & 1 & 0 & 0 & unduh\_tidak\_lengkap \\%
+}
+\newcommand{\barisLamaKeadaan}{%
+\texttt{DOWNLOADING} & 2,01 & 68 \\
+\texttt{OFFERED} & 0,34 & 8 \\
+\texttt{READY\_TO\_BOOT} & 0,00 & 4 \\
+\texttt{REBOOTING} & 3,25 & 4 \\
+\texttt{ROLLED\_BACK} & 0,50 & 2 \\
+\texttt{SELF\_TEST} & 1,01 & 3 \\
+\texttt{VERIFYING} & 0,38 & 5 \\%
+}
+\newcommand{\barisPetaOta}{%
+1 & \texttt{ota-20261208-01} & \texttt{t07-ota} \\
+2 & \texttt{ota-20261208-02} & \texttt{t07-ota} \\
+3 & \texttt{ota-20261208-03} & \texttt{t07-ota} \\
+4 & \texttt{ota-20261208-04} & \texttt{t07-ota} \\
+5 & \texttt{ota-20261208-05} & \texttt{t07-ota} \\
+6 & \texttt{ota-20261208-06} & \texttt{t07-ota} \\
+7 & \texttt{ota-20261208-07} & \texttt{t07-ota} \\
+8 & \texttt{ota-20261208-08} & \texttt{t07-ota} \\%
+}
+\newcommand{\jumlahPembandingan}{1}
+\newcommand{\alphaUji}{0,05}
+\newcommand{\penjaranganTiap}{10}
+\newcommand{\panjangBlok}{10}
+\newcommand{\ulanganBootstrap}{1.000}
+\newcommand{\minimalN}{20}
+\newcommand{\teksPembandingan}{\paragraph{Uji 1: klasifikasi, firmware \texttt{1.0.0}, mode \texttt{replay}.} \textbf{H$_0$}: Sebaran label hasil inferensi sama pada semua perangkat yang menjalankan firmware 1.0.0 dalam mode replay. \textbf{H$_1$}: Sebaran label berbeda pada sekurang-kurangnya satu perangkat. Uji: chi-kuadrat independensi (perangkat $\times$ label); statistik 12,355, derajat bebas 5, $n = 210$ (\texttt{t07-b01}: 90, \texttt{t07-b02}: 120); $p = 0{,}0302$, $p$ terkoreksi Bonferroni $= 0{,}0302$. Ukuran efek Cramer V $= 0,243$, selang kepercayaan 95\% (bootstrap blok) [0,113; 0,441]. Asumsi kemandirian: tidak terpenuhi pada deret asli (deret waktu berkorelasi); dikurangi dengan penjarangan tiap 10 pengamatan dan CI bootstrap blok panjang 10; ketergantungan sisa tetap mungkin. Sel dengan frekuensi harapan $<5$: 0,0\% (aturan Cochran terpenuhi). \emph{Data menunjukkan perbedaan sebaran antarperangkat (p terkoreksi 0.03023 \textless{} 0.05). Besarnya perbedaan dinilai dari ukuran efek, bukan dari nilai p.}}
+\newcommand{\barisAlarm}{%
+\texttt{t07-b02} & 2026-12-08 09:55:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t07-b01} & 2026-12-08 09:55:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t07-b02} & 2026-12-08 09:54:47 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t07-b01} & 2026-12-08 09:54:47 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t07-b02} & 2026-12-08 09:54:02 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t07-b01} & 2026-12-08 09:54:02 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t07-b01} & 2026-12-08 09:53:17 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t07-b02} & 2026-12-08 09:53:17 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t07-b01} & 2026-12-08 09:52:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\
+\texttt{t07-b02} & 2026-12-08 09:52:32 & \texttt{ambang\_gas} & peringatan & Ambang gas terlampaui (tiruan) \\%
+}

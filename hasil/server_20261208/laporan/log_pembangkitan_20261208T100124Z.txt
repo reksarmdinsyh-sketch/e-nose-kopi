@@ -1,0 +1,32 @@
+== rantai laporan 20261208T100124Z: periode 2026-12-08T09:00:00Z .. 2026-12-08T10:00:00Z --sertakan-sintetis
+-- 1-2. kueri + agregasi
+01_penerimaan_per_jam                  1 baris
+02_penerimaan_per_perangkat            4 baris
+03_alasan_penolakan                    9 baris
+04_kejadian_online                    30 baris
+05_inferensi_klasifikasi            2100 baris
+06_inferensi_regresi                   0 baris
+07_latensi                          2100 baris
+08_ota_kampanye                        8 baris
+09_ota_status                        110 baris
+10_jumlah_baris                        1 baris
+11_alarm_terbaru                      10 baris
+12_perangkat                           5 baris
+-- 3. statistik
+stat.json: {'dipakai': 2100, 'dikecualikan_sintetis': 0, 'dikecualikan_rentang': 0, 'total': 2100}, 1 uji
+9128a880a3b372e38ed675a55806ed808f203c5103fb647768a1fa6ab0ce3e7c  hasil/stat.json
+-- 4. gnuplot
+   gnuplot/ketersediaan.gp -> gbr/ketersediaan.pdf
+   gnuplot/latensi_cdf.gp -> gbr/latensi_cdf.pdf
+   gnuplot/ota_timeline.gp -> gbr/ota_timeline.pdf
+   gnuplot/penerimaan_jam.gp -> gbr/penerimaan_jam.pdf
+Warning:  Errors of slope and intercept are zero. There are as many data points as there are parameters.
+   gnuplot/sebaran_klasifikasi.gp -> gbr/sebaran_klasifikasi.pdf
+   lewati gnuplot/sebaran_regresi.gp (tidak ada data di dat/sebaran_regresi.dat)
+-- 5. nilai.tex
+-- 6. pdflatex (tanpa shell escape, dengan batas waktu, akses berkas paranoid)
+   error=0 rujukan_tak_terdefinisi=0
+-- 7. hash + arsip
+487e9dbcd90a40a88d1645ecca018979505d1eb689eea24e3acb5c4aae068e67  hasil/laporan_20261208.pdf
+   T-SEC-02: tidak ada berkas penanda perintah tercipta
+== selesai. Berkas perantara: dat/ hasil/ nilai.tex (disimpan, tidak dibuang). Log: hasil/log_pembangkitan_20261208T100124Z.txt

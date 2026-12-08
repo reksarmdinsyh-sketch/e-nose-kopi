@@ -73,9 +73,9 @@ Hash kueri dicatat di `dat/kueri_manifes.json`.
 - [ ] Kontrak MQTT/OTA v1.0 baru berupa **draf usulan 5C**; belum disepakati 5A (M2).
 - [x] Tenggat laporan: **18 Desember 2026**. Tenant `kel-07`, perangkat `g07-b02`; broker = Mosquitto di VM Azure kelompok (boleh dipakai ulang, dikonfirmasi dosen).
 - [ ] Firmware 5A masih memakai topik/OTA ThingsBoard dan belum memuat model; perlu disesuaikan ke kontrak v1.0.
-- [ ] Belum ada data dari papan ESP32-S3 5A. Semua bukti di `hasil/contoh_sandbox/`
-      berasal dari **penerbit tiruan dan simulator (data sintetis)**, dijalankan di
-      lingkungan uji lokal, bukan di server produksi.
+- [x] Platform berjalan di VM Azure (port 8081, layanan `iot5-platform`) sejak 8 Des 2026.
+      Bukti uji server (data sintetis): `hasil/server_20261208/`.
+- [ ] Belum ada data dari papan ESP32-S3 5A (`g07-b02` belum mengirim).
 - [ ] T-OTA-01..07 yang dinilai harus dibuktikan pada papan 5A (sisi 5C sudah diuji
       dengan simulator klien, lihat `hasil/contoh_sandbox/sim_ota_*.log`).
 - [ ] Uji integrasi I1–I6 dan berita acara belum dilaksanakan.

@@ -1,0 +1,701 @@
+{
+ "alarm_terbaru": [
+  {
+   "device_id": "t07-b02",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723732.466",
+   "tingkat": "peringatan"
+  },
+  {
+   "device_id": "t07-b01",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723732.465",
+   "tingkat": "peringatan"
+  },
+  {
+   "device_id": "t07-b02",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723687.446",
+   "tingkat": "peringatan"
+  },
+  {
+   "device_id": "t07-b01",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723687.445",
+   "tingkat": "peringatan"
+  },
+  {
+   "device_id": "t07-b02",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723642.426",
+   "tingkat": "peringatan"
+  },
+  {
+   "device_id": "t07-b01",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723642.425",
+   "tingkat": "peringatan"
+  },
+  {
+   "device_id": "t07-b01",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723597.403",
+   "tingkat": "peringatan"
+  },
+  {
+   "device_id": "t07-b02",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723597.402",
+   "tingkat": "peringatan"
+  },
+  {
+   "device_id": "t07-b01",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723552.383",
+   "tingkat": "peringatan"
+  },
+  {
+   "device_id": "t07-b02",
+   "jenis": "ambang_gas",
+   "pesan_bersih": "Ambang gas terlampaui (tiruan)",
+   "t_epoch": "1796723552.382",
+   "tingkat": "peringatan"
+  }
+ ],
+ "kelatenan": {
+  "catatan": "hanya baris ts_sync = true; nilai negatif menandakan selisih jam perangkat-platform",
+  "gambar_ada": true,
+  "jumlah_negatif": 0,
+  "maks_ms": 5339.0,
+  "median_ms": 41.0,
+  "min_ms": 0.0,
+  "n": 2100,
+  "p95_ms": 3454.15
+ },
+ "kesehatan_penerimaan": {
+  "alasan_penolakan": [
+   {
+    "alasan": "nilai_tidak_diizinkan",
+    "jumlah": 2
+   },
+   {
+    "alasan": "id_tidak_cocok",
+    "jumlah": 1
+   },
+   {
+    "alasan": "json_tidak_sah",
+    "jumlah": 1
+   },
+   {
+    "alasan": "medan_hilang",
+    "jumlah": 1
+   },
+   {
+    "alasan": "perangkat_tidak_terdaftar",
+    "jumlah": 1
+   },
+   {
+    "alasan": "terlalu_besar",
+    "jumlah": 1
+   },
+   {
+    "alasan": "tipe_salah",
+    "jumlah": 1
+   },
+   {
+    "alasan": "topik_tidak_dikenal",
+    "jumlah": 1
+   },
+   {
+    "alasan": "versi_tidak_dikenal",
+    "jumlah": 1
+   }
+  ],
+  "gambar_ada": true,
+  "jumlah_jam": 1,
+  "per_perangkat": [
+   {
+    "device_id": "t07-b01",
+    "diterima": 1853,
+    "ditolak": 9,
+    "duplikat": 0,
+    "jenis": "tiruan",
+    "laju_penolakan": 0.004834,
+    "masuk": 1862
+   },
+   {
+    "device_id": "t07-b02",
+    "diterima": 2151,
+    "ditolak": 0,
+    "duplikat": 40,
+    "jenis": "tiruan",
+    "laju_penolakan": 0.0,
+    "masuk": 2191
+   },
+   {
+    "device_id": "t07-ota",
+    "diterima": 514,
+    "ditolak": 0,
+    "duplikat": 0,
+    "jenis": "tiruan",
+    "laju_penolakan": 0.0,
+    "masuk": 514
+   },
+   {
+    "device_id": "zz-asing",
+    "diterima": 0,
+    "ditolak": 1,
+    "duplikat": 0,
+    "jenis": "tak_terdaftar",
+    "laju_penolakan": 1.0,
+    "masuk": 1
+   }
+  ],
+  "total": {
+   "diterima": 4518,
+   "ditolak": 10,
+   "duplikat": 40,
+   "laju_duplikat": 0.008757,
+   "laju_penolakan": 0.002189,
+   "masuk": 4568
+  }
+ },
+ "ketersediaan": {
+  "gambar_ada": true,
+  "per_perangkat": [
+   {
+    "cakupan_pengamatan": 0.0,
+    "detik_daring": 0.0,
+    "detik_hilang_kontak": 0.0,
+    "detik_luring_terberitahu": 0.0,
+    "detik_tidak_diketahui": 3600.0,
+    "device_id": "g07-b02",
+    "episode_hilang_kontak": 0,
+    "episode_luring": 0,
+    "episode_terakhir_terpotong_periode": false,
+    "indeks": 1,
+    "lama_luring_maks_s": null,
+    "lama_luring_rerata_s": null,
+    "proporsi_daring": null
+   },
+   {
+    "cakupan_pengamatan": 0.311927,
+    "detik_daring": 900.0,
+    "detik_hilang_kontak": 0.0,
+    "detik_luring_terberitahu": 222.9,
+    "detik_tidak_diketahui": 2477.1,
+    "device_id": "t07-b01",
+    "episode_hilang_kontak": 0,
+    "episode_luring": 1,
+    "episode_terakhir_terpotong_periode": true,
+    "indeks": 2,
+    "lama_luring_maks_s": 222.9,
+    "lama_luring_rerata_s": 222.9,
+    "proporsi_daring": 0.801467
+   },
+   {
+    "cakupan_pengamatan": 0.311927,
+    "detik_daring": 900.0,
+    "detik_hilang_kontak": 0.0,
+    "detik_luring_terberitahu": 222.9,
+    "detik_tidak_diketahui": 2477.1,
+    "device_id": "t07-b02",
+    "episode_hilang_kontak": 0,
+    "episode_luring": 1,
+    "episode_terakhir_terpotong_periode": true,
+    "indeks": 3,
+    "lama_luring_maks_s": 222.9,
+    "lama_luring_rerata_s": 222.9,
+    "proporsi_daring": 0.801467
+   },
+   {
+    "cakupan_pengamatan": 0.0,
+    "detik_daring": 0.0,
+    "detik_hilang_kontak": 0.0,
+    "detik_luring_terberitahu": 0.0,
+    "detik_tidak_diketahui": 3600.0,
+    "device_id": "t07-b03",
+    "episode_hilang_kontak": 0,
+    "episode_luring": 0,
+    "episode_terakhir_terpotong_periode": false,
+    "indeks": 4,
+    "lama_luring_maks_s": null,
+    "lama_luring_rerata_s": null,
+    "proporsi_daring": null
+   },
+   {
+    "cakupan_pengamatan": 0.311868,
+    "detik_daring": 162.2,
+    "detik_hilang_kontak": 0.0,
+    "detik_luring_terberitahu": 960.5,
+    "detik_tidak_diketahui": 2477.3,
+    "device_id": "t07-ota",
+    "episode_hilang_kontak": 0,
+    "episode_luring": 13,
+    "episode_terakhir_terpotong_periode": true,
+    "indeks": 5,
+    "lama_luring_maks_s": 943.2,
+    "lama_luring_rerata_s": 73.9,
+    "proporsi_daring": 0.144483
+   }
+  ]
+ },
+ "metadata": {
+  "baris_inferensi": {
+   "dikecualikan_rentang": 0,
+   "dikecualikan_sintetis": 0,
+   "dipakai": 2100,
+   "total": 2100
+  },
+  "kueri": [
+   {
+    "berkas": "query/01_penerimaan_per_jam.sql",
+    "jumlah_baris": 1,
+    "keluaran": "dat/kueri_01_penerimaan_per_jam.tsv",
+    "sha256": "ed2b0bb315c6c2d23ee3eec1967c52539fddfb229cfc9fc26c0a559ea2e17baa"
+   },
+   {
+    "berkas": "query/02_penerimaan_per_perangkat.sql",
+    "jumlah_baris": 4,
+    "keluaran": "dat/kueri_02_penerimaan_per_perangkat.tsv",
+    "sha256": "99062889fce5219aea264bb0476d4e4ce0d57184422fe0ca74e59db33ac11033"
+   },
+   {
+    "berkas": "query/03_alasan_penolakan.sql",
+    "jumlah_baris": 9,
+    "keluaran": "dat/kueri_03_alasan_penolakan.tsv",
+    "sha256": "b8ace33a854d93a44bb4dd9e05ea22f21fc2c46a7c56f80aa869e8a6d2a6df26"
+   },
+   {
+    "berkas": "query/04_kejadian_online.sql",
+    "jumlah_baris": 30,
+    "keluaran": "dat/kueri_04_kejadian_online.tsv",
+    "sha256": "fd9c953d425287ffd01860099af93f3310c15ca5a2e064992cee6422757cdf4d"
+   },
+   {
+    "berkas": "query/05_inferensi_klasifikasi.sql",
+    "jumlah_baris": 2100,
+    "keluaran": "dat/kueri_05_inferensi_klasifikasi.tsv",
+    "sha256": "a21eebc800ab147a1579a2d5ec546d3a30c6cd7fae8db38b807b3ed3e818e482"
+   },
+   {
+    "berkas": "query/06_inferensi_regresi.sql",
+    "jumlah_baris": 0,
+    "keluaran": "dat/kueri_06_inferensi_regresi.tsv",
+    "sha256": "2f15bff8a4b36e1746e3f126541f147713633121c9ec4f98db19e7c8daaa453e"
+   },
+   {
+    "berkas": "query/07_latensi.sql",
+    "jumlah_baris": 2100,
+    "keluaran": "dat/kueri_07_latensi.tsv",
+    "sha256": "2f315ea4f205bc40c2c2beba2c4cebfe0e89779ef4530dd7c776a118195d8413"
+   },
+   {
+    "berkas": "query/08_ota_kampanye.sql",
+    "jumlah_baris": 8,
+    "keluaran": "dat/kueri_08_ota_kampanye.tsv",
+    "sha256": "e6c9bc5f3114aa4ab3509751fbecc12ba1286928256e45aab0170e82792e1e0e"
+   },
+   {
+    "berkas": "query/09_ota_status.sql",
+    "jumlah_baris": 110,
+    "keluaran": "dat/kueri_09_ota_status.tsv",
+    "sha256": "eb16609bce7c237bdc513ed2af878f05e8aa9559a68054c65bf9c073b46412f2"
+   },
+   {
+    "berkas": "query/10_jumlah_baris.sql",
+    "jumlah_baris": 1,
+    "keluaran": "dat/kueri_10_jumlah_baris.tsv",
+    "sha256": "2c5665f880d51aec92821720d8ab971b6d3ad54375c77c4cd2eef4041adb1e23"
+   },
+   {
+    "berkas": "query/11_alarm_terbaru.sql",
+    "jumlah_baris": 10,
+    "keluaran": "dat/kueri_11_alarm_terbaru.tsv",
+    "sha256": "db1821e71964e89b6ecd4bfaacd5291f102b635a0c2d2e347a5f6fdbe31ad731"
+   },
+   {
+    "berkas": "query/12_perangkat.sql",
+    "jumlah_baris": 5,
+    "keluaran": "dat/kueri_12_perangkat.tsv",
+    "sha256": "813d43ce4bb5627e5f1af0d2f0fe4a57beb403d51873219e0376398fe58ae227"
+   }
+  ],
+  "numpy": "2.5.3",
+  "perangkat": [
+   {
+    "device_id": "g07-b02",
+    "indeks": 1,
+    "jenis": "fisik",
+    "tenant": "kel-07"
+   },
+   {
+    "device_id": "t07-b01",
+    "indeks": 2,
+    "jenis": "tiruan",
+    "tenant": "kel-07"
+   },
+   {
+    "device_id": "t07-b02",
+    "indeks": 3,
+    "jenis": "tiruan",
+    "tenant": "kel-07"
+   },
+   {
+    "device_id": "t07-b03",
+    "indeks": 4,
+    "jenis": "tiruan",
+    "tenant": "kel-07"
+   },
+   {
+    "device_id": "t07-ota",
+    "indeks": 5,
+    "jenis": "tiruan",
+    "tenant": "kel-07"
+   }
+  ],
+  "periode_akhir": "2026-12-08T10:00:00Z",
+  "periode_akhir_efektif": "2026-12-08T10:00:00Z",
+  "periode_awal": "2026-12-08T09:00:00Z",
+  "periode_belum_selesai": false,
+  "python": "3.12.3",
+  "scipy": "1.18.1",
+  "sertakan_sintetis": true,
+  "versi_basis_data": "8.0.46-0ubuntu0.24.04.6",
+  "versi_statistik": "1.0.0"
+ },
+ "ota": {
+  "baris_diagram": [
+   {
+    "baris": 1,
+    "campaign_id": "ota-20261208-01",
+    "device_id": "t07-ota"
+   },
+   {
+    "baris": 2,
+    "campaign_id": "ota-20261208-02",
+    "device_id": "t07-ota"
+   },
+   {
+    "baris": 3,
+    "campaign_id": "ota-20261208-03",
+    "device_id": "t07-ota"
+   },
+   {
+    "baris": 4,
+    "campaign_id": "ota-20261208-04",
+    "device_id": "t07-ota"
+   },
+   {
+    "baris": 5,
+    "campaign_id": "ota-20261208-05",
+    "device_id": "t07-ota"
+   },
+   {
+    "baris": 6,
+    "campaign_id": "ota-20261208-06",
+    "device_id": "t07-ota"
+   },
+   {
+    "baris": 7,
+    "campaign_id": "ota-20261208-07",
+    "device_id": "t07-ota"
+   },
+   {
+    "baris": 8,
+    "campaign_id": "ota-20261208-08",
+    "device_id": "t07-ota"
+   }
+  ],
+  "gambar_ada": true,
+  "jumlah_kampanye": 8,
+  "kampanye": [
+   {
+    "alasan": {},
+    "berhasil": 1,
+    "berjalan": 0,
+    "campaign_id": "ota-20261208-01",
+    "fw_version": "1.1.0",
+    "gagal": 0,
+    "mandek": 0,
+    "rollback": 0,
+    "skenario_uji": null,
+    "status": "selesai",
+    "target": 1
+   },
+   {
+    "alasan": {
+     "hash_tidak_cocok": 1
+    },
+    "berhasil": 0,
+    "berjalan": 0,
+    "campaign_id": "ota-20261208-02",
+    "fw_version": "1.2.0",
+    "gagal": 1,
+    "mandek": 0,
+    "rollback": 0,
+    "skenario_uji": "hash_salah",
+    "status": "selesai",
+    "target": 1
+   },
+   {
+    "alasan": {
+     "unduh_tidak_lengkap": 1
+    },
+    "berhasil": 0,
+    "berjalan": 0,
+    "campaign_id": "ota-20261208-03",
+    "fw_version": "1.2.0",
+    "gagal": 1,
+    "mandek": 0,
+    "rollback": 0,
+    "skenario_uji": null,
+    "status": "selesai",
+    "target": 1
+   },
+   {
+    "alasan": {
+     "self_test_gagal": 1
+    },
+    "berhasil": 0,
+    "berjalan": 0,
+    "campaign_id": "ota-20261208-04",
+    "fw_version": "1.2.1-failtest",
+    "gagal": 0,
+    "mandek": 0,
+    "rollback": 1,
+    "skenario_uji": null,
+    "status": "selesai",
+    "target": 1
+   },
+   {
+    "alasan": {
+     "boot_gagal_watchdog": 1
+    },
+    "berhasil": 0,
+    "berjalan": 0,
+    "campaign_id": "ota-20261208-05",
+    "fw_version": "1.2.2-failtest",
+    "gagal": 0,
+    "mandek": 0,
+    "rollback": 1,
+    "skenario_uji": null,
+    "status": "selesai",
+    "target": 1
+   },
+   {
+    "alasan": {
+     "versi_turun": 1
+    },
+    "berhasil": 0,
+    "berjalan": 0,
+    "campaign_id": "ota-20261208-06",
+    "fw_version": "1.0.5",
+    "gagal": 1,
+    "mandek": 0,
+    "rollback": 0,
+    "skenario_uji": "turun_versi",
+    "status": "selesai",
+    "target": 1
+   },
+   {
+    "alasan": {},
+    "berhasil": 1,
+    "berjalan": 0,
+    "campaign_id": "ota-20261208-07",
+    "fw_version": "1.2.0",
+    "gagal": 0,
+    "mandek": 0,
+    "rollback": 0,
+    "skenario_uji": "potongan_ganda",
+    "status": "selesai",
+    "target": 1
+   },
+   {
+    "alasan": {
+     "unduh_tidak_lengkap": 1
+    },
+    "berhasil": 0,
+    "berjalan": 0,
+    "campaign_id": "ota-20261208-08",
+    "fw_version": "1.3.0",
+    "gagal": 1,
+    "mandek": 0,
+    "rollback": 0,
+    "skenario_uji": null,
+    "status": "selesai",
+    "target": 1
+   }
+  ],
+  "lama_rerata_per_keadaan_s": {
+   "DOWNLOADING": 2.01,
+   "OFFERED": 0.34,
+   "READY_TO_BOOT": 0.0,
+   "REBOOTING": 3.25,
+   "ROLLED_BACK": 0.5,
+   "SELF_TEST": 1.01,
+   "VERIFYING": 0.38
+  },
+  "n_per_keadaan": {
+   "DOWNLOADING": 68,
+   "OFFERED": 8,
+   "READY_TO_BOOT": 4,
+   "REBOOTING": 4,
+   "ROLLED_BACK": 2,
+   "SELF_TEST": 3,
+   "VERIFYING": 5
+  },
+  "total": {
+   "berhasil": 2,
+   "berjalan": 0,
+   "gagal": 4,
+   "mandek": 0,
+   "rollback": 2,
+   "target": 8
+  }
+ },
+ "pembandingan": {
+  "alpha": 0.05,
+  "benih": 20262027,
+  "jumlah_pembandingan": 1,
+  "koreksi": "Bonferroni",
+  "minimal_n_per_perangkat": 20,
+  "panjang_blok_bootstrap": 10,
+  "penjarangan_tiap": 10,
+  "uji": [
+   {
+    "alpha": 0.05,
+    "asumsi": {
+     "aturan_cochran_terpenuhi": true,
+     "diagnostik_ketergantungan": {
+      "t07-b01": {
+       "berturutan_sama_asli": 0.1591,
+       "berturutan_sama_setelah_jarang": 0.1573,
+       "harapan_bila_bebas": 0.1684
+      },
+      "t07-b02": {
+       "berturutan_sama_asli": 0.3895,
+       "berturutan_sama_setelah_jarang": 0.3613,
+       "harapan_bila_bebas": 0.2262
+      }
+     },
+     "frekuensi_harapan_kurang_5_persen_sel": 0.0,
+     "kemandirian": "tidak terpenuhi pada deret asli (deret waktu berkorelasi); dikurangi dengan penjarangan tiap 10 pengamatan dan CI bootstrap blok panjang 10; ketergantungan sisa tetap mungkin"
+    },
+    "derajat_bebas": 5,
+    "fw_version": "1.0.0",
+    "h0": "Sebaran label hasil inferensi sama pada semua perangkat yang menjalankan firmware 1.0.0 dalam mode replay.",
+    "h1": "Sebaran label berbeda pada sekurang-kurangnya satu perangkat.",
+    "jenis": "klasifikasi",
+    "kesimpulan": "Data menunjukkan perbedaan sebaran antarperangkat (p terkoreksi 0.03023 < 0.05). Besarnya perbedaan dinilai dari ukuran efek, bukan dari nilai p.",
+    "mode": "replay",
+    "n": 210,
+    "n_per_perangkat": {
+     "t07-b01": 90,
+     "t07-b02": 120
+    },
+    "p": 0.03023,
+    "p_bonferroni": 0.03023,
+    "perangkat": [
+     "t07-b01",
+     "t07-b02"
+    ],
+    "statistik": 12.3552,
+    "status": "diuji",
+    "uji": "chi-kuadrat independensi (perangkat × label)",
+    "ukuran_efek": {
+     "ci95_bootstrap_blok": [
+      0.113149,
+      0.441481
+     ],
+     "nama": "Cramer V",
+     "nilai": 0.2426
+    }
+   }
+  ],
+  "ulangan_bootstrap": 1000
+ },
+ "sebaran_inferensi": {
+  "gambar_klasifikasi_ada": true,
+  "gambar_regresi_ada": false,
+  "gas": [],
+  "klasifikasi": {
+   "t07-b01": {
+    "frekuensi": {
+     "amonia": 178,
+     "asetaldehida": 138,
+     "aseton": 157,
+     "etanol": 129,
+     "etilena": 149,
+     "toluena": 149
+    },
+    "indeks": 2,
+    "n": 900,
+    "proporsi": {
+     "amonia": 0.1978,
+     "asetaldehida": 0.1533,
+     "aseton": 0.1744,
+     "etanol": 0.1433,
+     "etilena": 0.1656,
+     "toluena": 0.1656
+    }
+   },
+   "t07-b02": {
+    "frekuensi": {
+     "amonia": 140,
+     "asetaldehida": 150,
+     "aseton": 141,
+     "etanol": 467,
+     "etilena": 147,
+     "toluena": 155
+    },
+    "indeks": 3,
+    "n": 1200,
+    "proporsi": {
+     "amonia": 0.1167,
+     "asetaldehida": 0.125,
+     "aseton": 0.1175,
+     "etanol": 0.3892,
+     "etilena": 0.1225,
+     "toluena": 0.1292
+    }
+   }
+  },
+  "label": [
+   {
+    "kode": "L1",
+    "label": "amonia"
+   },
+   {
+    "kode": "L2",
+    "label": "asetaldehida"
+   },
+   {
+    "kode": "L3",
+    "label": "aseton"
+   },
+   {
+    "kode": "L4",
+    "label": "etanol"
+   },
+   {
+    "kode": "L5",
+    "label": "etilena"
+   },
+   {
+    "kode": "L6",
+    "label": "toluena"
+   }
+  ],
+  "regresi": {}
+ }
+}

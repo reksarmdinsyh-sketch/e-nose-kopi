@@ -1,0 +1,5 @@
+device_id	jenis	masuk	diterima	ditolak	duplikat
+t07-b01	tiruan	1862	1853	9	0
+t07-b02	tiruan	2191	2151	0	40
+t07-ota	tiruan	514	514	0	0
+zz-asing	tak_terdaftar	1	0	1	0
