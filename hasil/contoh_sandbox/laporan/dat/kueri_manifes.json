@@ -1,0 +1,82 @@
+{
+  "kueri": [
+    {
+      "berkas": "query/01_penerimaan_per_jam.sql",
+      "jumlah_baris": 0,
+      "keluaran": "dat/kueri_01_penerimaan_per_jam.tsv",
+      "sha256": "ed2b0bb315c6c2d23ee3eec1967c52539fddfb229cfc9fc26c0a559ea2e17baa"
+    },
+    {
+      "berkas": "query/02_penerimaan_per_perangkat.sql",
+      "jumlah_baris": 0,
+      "keluaran": "dat/kueri_02_penerimaan_per_perangkat.tsv",
+      "sha256": "99062889fce5219aea264bb0476d4e4ce0d57184422fe0ca74e59db33ac11033"
+    },
+    {
+      "berkas": "query/03_alasan_penolakan.sql",
+      "jumlah_baris": 9,
+      "keluaran": "dat/kueri_03_alasan_penolakan.tsv",
+      "sha256": "b8ace33a854d93a44bb4dd9e05ea22f21fc2c46a7c56f80aa869e8a6d2a6df26"
+    },
+    {
+      "berkas": "query/04_kejadian_online.sql",
+      "jumlah_baris": 30,
+      "keluaran": "dat/kueri_04_kejadian_online.tsv",
+      "sha256": "fd9c953d425287ffd01860099af93f3310c15ca5a2e064992cee6422757cdf4d"
+    },
+    {
+      "berkas": "query/05_inferensi_klasifikasi.sql",
+      "jumlah_baris": 758,
+      "keluaran": "dat/kueri_05_inferensi_klasifikasi.tsv",
+      "sha256": "a21eebc800ab147a1579a2d5ec546d3a30c6cd7fae8db38b807b3ed3e818e482"
+    },
+    {
+      "berkas": "query/06_inferensi_regresi.sql",
+      "jumlah_baris": 90,
+      "keluaran": "dat/kueri_06_inferensi_regresi.tsv",
+      "sha256": "2f15bff8a4b36e1746e3f126541f147713633121c9ec4f98db19e7c8daaa453e"
+    },
+    {
+      "berkas": "query/07_latensi.sql",
+      "jumlah_baris": 848,
+      "keluaran": "dat/kueri_07_latensi.tsv",
+      "sha256": "2f315ea4f205bc40c2c2beba2c4cebfe0e89779ef4530dd7c776a118195d8413"
+    },
+    {
+      "berkas": "query/08_ota_kampanye.sql",
+      "jumlah_baris": 8,
+      "keluaran": "dat/kueri_08_ota_kampanye.tsv",
+      "sha256": "e6c9bc5f3114aa4ab3509751fbecc12ba1286928256e45aab0170e82792e1e0e"
+    },
+    {
+      "berkas": "query/09_ota_status.sql",
+      "jumlah_baris": 110,
+      "keluaran": "dat/kueri_09_ota_status.tsv",
+      "sha256": "eb16609bce7c237bdc513ed2af878f05e8aa9559a68054c65bf9c073b46412f2"
+    },
+    {
+      "berkas": "query/10_jumlah_baris.sql",
+      "jumlah_baris": 1,
+      "keluaran": "dat/kueri_10_jumlah_baris.tsv",
+      "sha256": "2c5665f880d51aec92821720d8ab971b6d3ad54375c77c4cd2eef4041adb1e23"
+    },
+    {
+      "berkas": "query/11_alarm_terbaru.sql",
+      "jumlah_baris": 10,
+      "keluaran": "dat/kueri_11_alarm_terbaru.tsv",
+      "sha256": "db1821e71964e89b6ecd4bfaacd5291f102b635a0c2d2e347a5f6fdbe31ad731"
+    },
+    {
+      "berkas": "query/12_perangkat.sql",
+      "jumlah_baris": 5,
+      "keluaran": "dat/kueri_12_perangkat.tsv",
+      "sha256": "813d43ce4bb5627e5f1af0d2f0fe4a57beb403d51873219e0376398fe58ae227"
+    }
+  ],
+  "periode_akhir": "2026-12-09T00:00:00Z",
+  "periode_akhir_efektif": "2026-12-08T07:33:21Z",
+  "periode_awal": "2026-12-08T00:00:00Z",
+  "periode_belum_selesai": true,
+  "sertakan_sintetis": true,
+  "versi_basis_data": "10.11.14-MariaDB-0ubuntu0.24.04.1"
+}

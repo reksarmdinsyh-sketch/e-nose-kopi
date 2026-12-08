@@ -1,25 +1,133 @@
-# E-Nose Kopi — Cloud Kelas C (Kelompok 7)
+# Platform IoT5 — Kelas 5C (cloud, OTA, pelaporan)
 
-Sistem klasifikasi aroma kopi berbasis electronic nose — bagian **cloud** milik
-Kelas C: backend Rust (MQTT ingest + REST API + pembuat laporan PDF), dashboard
-React, dan simulator publisher kontrak v2.1.
+Repositori Kelas 5C untuk *Panduan Penugasan Kolaboratif Teknologi IoT 5A & 5C*
+(Semester Ganjil 2026/2027). Isinya: penerimaan data MQTT dengan validasi skema
+dan surat mati, basis data, dasbor D1–D6, server OTA berbasis MQTT, statistik,
+dan laporan PDF otomatis dengan gnuplot + LaTeX.
 
-## Peta repo
-| Folder | Isi |
+> Proyek sebelumnya (*E-Nose Kopi*, skema penugasan lama) dibekukan pada tag git
+> `skema-lama-enose-kopi`. Cabang ini menyesuaikan seluruh sisi 5C dengan panduan
+> baru. Perbedaannya dijelaskan di `dok/catatan_migrasi.md`.
+
+---
+
+## 1. Identitas kelompok
+
+| Butir | Isi |
 |---|---|
-| `backend/` | Rust: `mqtt_ingest` (mosquitto → MySQL), `api` (axum, termasuk `/api/verify`, OTA B8, B9), `report` (PDF tema kopi), `ota`, `db`, `models`, `config`. SQL migrasi di `backend/sql/` |
-| `dashboard/` | Vite + React + Tailwind v4 (tema "espresso→cream", token di `src/index.css`), polling REST dari `src/data/api.js` |
-| `simulator/` | Publisher Node.js kontrak v2.1 (start/samples/inference/stop) |
-| `docs/` | 13 catatan per-tahap pengerjaan (desain, kontrak data, panduan OTA, deploy Azure) |
-| `demo-pdf/` | Contoh hasil laporan PDF (prefix hasil OK & DEGRADED) |
-| `deploy/` | Cuplikan konfigurasi deploy (contoh `mosquitto-enose.conf`) |
+| Kelas / kelompok | 5C / [ISI NOMOR KELOMPOK] |
+| Pasangan 5A | [ISI, ditetapkan dosen] |
+| Tenant | [ISI, ditetapkan dosen pada M1] |
+| Anggota dan pembagian kerja **yang sebenarnya** | [ISI: nama — bagian yang dikerjakan] |
 
-## Jalan cepat
-- Backend: `cd backend && cp .env.example .env && cargo run`
-- Dashboard: `cd dashboard && npm install && npm run dev`
-- Sim: `cd simulator && npm install && MQTT_HOST=… node publisher.js`
+## 2. Perintah tunggal
 
-## Catatan keamanan
-Repo ini **sengaja tidak menyimpan kredensial** — semua rahasia dibaca dari
-environment (lihat `backend/.env.example`). Akun MQTT 18 kelompok disebarkan
-lewat jalur privat, bukan lewat GitHub.
+```bash
+# Platform (ingestion + server OTA + REST + dasbor)
+cd platform && cargo build --release && ./target/release/iot5-platform
+
+# Dasbor (dibangun sekali, disajikan platform dari dasbor/dist)
+cd platform/dasbor && npm ci && npm run build
+
+# Rantai laporan PDF otomatis (periode = parameter)
+cd laporan_otomatis && DATABASE_URL=mysql://... ./jalankan.sh 2027-01-15 2027-01-22
+
+# Laporan akhir kelompok (LaTeX)
+cd dok && pdflatex laporan && bibtex laporan && pdflatex laporan && pdflatex laporan
+```
+
+Penyiapan pertama: lihat `dok/panduan_deploy.md` (basis data, broker + ACL + TLS,
+systemd).
+
+## 3. Daftar versi
+
+| Komponen | Versi | Sumber |
+|---|---|---|
+| Rust / crate | lihat `platform/Cargo.lock` (rumqttc 0.24, sqlx 0.8, axum 0.8, jsonschema 0.65) | lock |
+| Node / dasbor | lihat `platform/dasbor/package-lock.json` (React 19, Vite 8, Recharts 3) | lock |
+| Python laporan | Python 3.12+, numpy, scipy, pymysql, paho-mqtt 2.x | `laporan_otomatis/requirements.txt` |
+| Basis data | [ISI versi MySQL/MariaDB di server] | `SELECT VERSION()` |
+| Broker | [ISI versi Mosquitto di server] | `mosquitto -h` |
+| gnuplot | [ISI] — dicatat otomatis di halaman metadata laporan | `gnuplot --version` |
+| Distribusi TeX | [ISI] — dicatat otomatis di halaman metadata laporan | `pdflatex --version` |
+
+## 4. Peta berkas keluaran → angka di laporan
+
+| Tabel/gambar di laporan | Berkas sumber |
+|---|---|
+| Kesehatan penerimaan, laju penolakan | `laporan_otomatis/query/01–03*.sql` → `dat/kueri_*.tsv` → `hasil/stat.json` → `nilai.tex` |
+| Ketersediaan perangkat | `query/04_kejadian_online.sql` → `dat/ketersediaan.dat` |
+| Sebaran hasil inferensi | `query/05–06*.sql` → `dat/sebaran_*.dat` |
+| Kelatenan (median, p95, maks, CDF) | `query/07_latensi.sql` → `dat/latensi_cdf.dat` |
+| Kampanye OTA + diagram waktu | `query/08–09*.sql` → `dat/ota_timeline.dat` |
+| Uji pembandingan antarperangkat | `hasil/stat.json` → kunci `pembandingan.uji` |
+| Bukti deduplikasi (T-MQTT-04) | `hasil/bukti_dedup.log` |
+| Contoh surat mati (T-ING-01..05) | `hasil/surat_mati_contoh.csv`, `hasil/uji_penolakan.log` |
+| Registri firmware dan riwayat kampanye | `hasil/registri_firmware.csv` |
+
+Setiap gambar menyebut berkas `.dat` dan `.gp`-nya di keterangan gambar.
+Hash kueri dicatat di `dat/kueri_manifes.json`.
+
+## 5. Butir yang belum selesai (status terbuka)
+
+- [ ] Kontrak MQTT/OTA v1.0 baru berupa **draf usulan 5C**; belum disepakati 5A (M2).
+- [ ] Tenant, `device_id`, tenggat milestone, dan server/broker resmi belum ditetapkan dosen.
+- [ ] Belum ada data dari papan ESP32-S3 5A. Semua bukti di `hasil/contoh_sandbox/`
+      berasal dari **penerbit tiruan dan simulator (data sintetis)**, dijalankan di
+      lingkungan uji lokal, bukan di server produksi.
+- [ ] T-OTA-01..07 yang dinilai harus dibuktikan pada papan 5A (sisi 5C sudah diuji
+      dengan simulator klien, lihat `hasil/contoh_sandbox/sim_ota_*.log`).
+- [ ] Uji integrasi I1–I6 dan berita acara belum dilaksanakan.
+- [ ] TLS broker belum dipasang di server; sertifikat harus dibuat di server.
+- [ ] Laporan akhir kelompok `dok/laporan.tex` masih kerangka.
+
+## 6. Pernyataan bertanda [PERLU VERIFIKASI]
+
+| Pernyataan | Mengapa belum dapat diverifikasi |
+|---|---|
+| Ukuran potongan OTA 1024 byte (≈1,4 KB base64) muat di penyangga klien MQTT firmware 5A | Bergantung pada pustaka MQTT dan konfigurasi firmware Rust 5A yang belum ada |
+| Laju 20 potongan/detik tidak membebani broker produksi | Baru diuji di broker lokal sandbox |
+| Pola ACL `iot5/+/%u/...` berlaku seperti diharapkan pada versi Mosquitto server | Belum diterapkan di server |
+
+## 7. Pernyataan kredensial
+
+Arsip ini tidak memuat kata sandi, token, maupun kunci privat. Konfigurasi rahasia
+dibaca dari variabel lingkungan; contohnya ada di `platform/.env.contoh` dengan
+nilai kosong.
+
+**Kejadian yang wajib dicatat (Bagian 17.1):** riwayat git proyek lama memuat
+(a) token perangkat ThingsBoard di `ota-poc/esp32_ota_poc/esp32_ota_poc.ino` dan
+(b) kata sandi basis data contoh di `backend/.env.example`, dan repositori ini
+publik. Rahasia tersebut dianggap bocor dan **wajib diganti**: token ThingsBoard
+dicabut, kata sandi MySQL/MQTT di VM diganti. Status: [ISI tanggal penggantian].
+
+---
+
+## Struktur repositori
+
+```
+kontrak/                 kontrak_mqtt_v1.0.md, kontrak_ota_v1.0.md (DRAF), berita acara
+platform/
+  src/                   titik masuk, konfigurasi, REST API
+  ingestion/             langganan, validasi skema, surat mati, deduplikasi
+  ota_server/            registri, pembangkit manifes, pemotong biner, pemantau mandek
+  skema/muatan_v1.0.json skema validasi muatan (sumber kebenaran platform)
+  basisdata/             skema.sql, migrasi/, contoh_perangkat.sql
+  dasbor/                React (D1–D6)
+  alat_uji/              pelanggan pencatat, penerbit tiruan, uji penolakan/dedup/OTA
+laporan_otomatis/        query/*.sql, tools/*.py, gnuplot/*.gp, templat/, jalankan.sh
+hasil/                   bukti pengujian (contoh_sandbox/ = data sintetis)
+dok/                     laporan akhir, matriks pengujian, panduan deploy, catatan migrasi
+deploy/                  konfigurasi Mosquitto (ACL, TLS), unit systemd
+```
+
+## Pengujian cepat (lingkungan lokal)
+
+```bash
+cd platform && cargo test                          # 22 uji unit: validasi V0–V8, manifes, potongan, mandek
+cd platform/alat_uji
+python3 uji_penolakan.py                           # T-ING-01..05, T-SEC-01/02
+DATABASE_URL=... python3 uji_dedup.py              # T-MQTT-04
+ADMIN_TOKEN=... python3 uji_ota_simulasi.py        # skenario server OTA dengan simulator klien
+python3 penerbit_tiruan.py --perangkat t01-b01 t01-b02 --durasi 300
+```

@@ -1,0 +1,203 @@
+# Kontrak Manifes dan Protokol OTA — v1.0 (DRAF USULAN 5C)
+
+| Butir | Isi |
+|---|---|
+| Status | **DRAF** — diusulkan Kelas 5C, belum disepakati 5A. Dibekukan pada M2. |
+| Dasar | Panduan Penugasan IoT 5A & 5C, Bagian 10 dan Lampiran B |
+| Topik | `iot5/{tenant}/{device_id}/ota/{offer,chunk,status,ack}` |
+
+Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
+`ota/chunk`). Tidak ada unduhan HTTP. Integritas diverifikasi dengan **SHA-256**.
+
+---
+
+## 1. Alur
+
+```
+5C: unggah biner ke registri ──► buat kampanye ──► terbitkan manifes ke ota/offer
+5A:                                                  IDLE → OFFERED (periksa manifes)
+5A:                                                  → DOWNLOADING (hapus slot pasif)
+5C: melihat DOWNLOADING di ota/status ──► terbitkan potongan ota/chunk (laju dibatasi)
+5A: tulis potongan ke offset seq × chunk_size_byte, kirim ota/ack per potongan
+5C: kirim ulang potongan yang belum di-ack / ack gagal (maks. 3 putaran)
+5A: → VERIFYING (SHA-256 seluruh biner) → READY_TO_BOOT → REBOOTING
+5A: → SELF_TEST → CONFIRMED            (berhasil)
+                → ROLLED_BACK → CONFIRMED(alasan rollback_selesai)   (gagal sesudah boot)
+5A: → FAILED → IDLE                    (gagal sebelum boot; slot aktif tidak disentuh)
+```
+
+## 2. Manifes (`ota/offer`, diterbitkan 5C, QoS 1, tidak retained)
+
+```json
+{
+  "schema_version": "1.0",
+  "campaign_id": "ota-20270115-01",
+  "device_id": "g01-b01",
+  "ts": "2027-01-15T08:30:00Z",
+  "fw_version": "1.2.0",
+  "fw_version_code": 10200,
+  "fw_sha256": "<64 heksadesimal>",
+  "fw_size_byte": 1048576,
+  "chunk_size_byte": 1024,
+  "chunk_count": 1024,
+  "chunk_encoding": "base64",
+  "min_fw_version_code": 0,
+  "allow_downgrade": false,
+  "timeout_unduh_s": 300,
+  "timeout_self_test_s": 60,
+  "catatan": "teks pendek dari registri, sudah dibersihkan"
+}
+```
+
+| Medan | Pemeriksaan wajib di perangkat (5A) | Alasan gagal |
+|---|---|---|
+| `campaign_id` | Disimpan dan diulang di setiap `ota/status` dan `ota/ack`. | — |
+| `fw_version_code` | Harus > versi berjalan, kecuali `allow_downgrade = true`. | `versi_turun` |
+| `fw_sha256` | Dicocokkan setelah seluruh potongan tertulis, sebelum slot ditandai dapat di-boot. | `hash_tidak_cocok` |
+| `fw_size_byte` | Harus muat di slot pasif; slot pasif tidak dihapus bila tidak muat. | `ukuran_melebihi_slot` |
+| `chunk_count` | Jumlah potongan diterima harus tepat sama sebelum tenggat. | `unduh_tidak_lengkap` |
+| `min_fw_version_code` | Versi berjalan tidak boleh lebih rendah. | `manifes_tidak_sah` |
+| `timeout_unduh_s` | Pewaktu mulai saat masuk DOWNLOADING. | `unduh_tidak_lengkap` |
+| `timeout_self_test_s` | Pewaktu mulai saat masuk SELF_TEST; habis → ROLLED_BACK. | `self_test_timeout` |
+
+`fw_version_code` diusulkan = `MAJOR×10000 + MINOR×100 + PATCH` (mis. `1.2.0` → `10200`).
+
+**Nilai usulan 5C:** `chunk_size_byte = 1024` (base64 ≈ 1,4 KB per pesan),
+laju 20 potongan/detik per perangkat, `timeout_unduh_s = 300`,
+`timeout_self_test_s = 60`. Perlu dicek 5A terhadap ukuran penyangga klien MQTT
+di firmware.
+
+## 3. Potongan (`ota/chunk`, diterbitkan 5C, QoS 1)
+
+```json
+{
+  "schema_version": "1.0",
+  "campaign_id": "ota-20270115-01",
+  "device_id": "g01-b01",
+  "seq": 0,
+  "total": 1024,
+  "data": "<base64>",
+  "chunk_sha256": "<64 heksadesimal, hash byte mentah potongan ini>"
+}
+```
+
+- `seq` mulai dari 0. Potongan terakhir boleh lebih pendek dari `chunk_size_byte`.
+- **Perangkat wajib menulis ke offset `seq × chunk_size_byte`**, bukan ke posisi
+  tulis berjalan. Potongan ganda menimpa dirinya sendiri (idempoten); potongan
+  boleh datang tidak berurutan. Diuji pada T-OTA-07.
+
+## 4. Konfirmasi potongan (`ota/ack`, diterbitkan 5A, QoS 1)
+
+```json
+{
+  "schema_version": "1.0",
+  "device_id": "g01-b01",
+  "msg_id": "g01-b01-ack-000123",
+  "ts": "2027-01-15T08:30:01Z",
+  "ts_sync": true,
+  "uptime_ms": 123456,
+  "synthetic": false,
+  "campaign_id": "ota-20270115-01",
+  "seq": 0,
+  "diterima": true,
+  "chunk_hash_cocok": true
+}
+```
+
+v1.0: satu ack per potongan (tanpa pengumpulan). Server mengirim ulang potongan
+yang belum di-ack atau yang `chunk_hash_cocok = false`, maksimum **3 putaran**
+(usulan), dengan jeda 5 detik setelah setiap putaran.
+
+## 5. Status (`ota/status`, diterbitkan 5A, QoS 1)
+
+```json
+{
+  "schema_version": "1.0",
+  "device_id": "g01-b01",
+  "msg_id": "g01-b01-ota-000000001",
+  "ts": "2027-01-15T08:30:00Z",
+  "ts_sync": true,
+  "uptime_ms": 0,
+  "synthetic": false,
+  "campaign_id": "ota-20270115-01",
+  "state": "DOWNLOADING",
+  "state_sebelumnya": "OFFERED",
+  "alasan": null,
+  "chunk_diterima": 0,
+  "chunk_total": 1024,
+  "fw_version_berjalan": "1.1.0",
+  "fw_version_sasaran": "1.2.0",
+  "slot_aktif": "A",
+  "slot_sasaran": "B"
+}
+```
+
+`campaign_id` boleh `null` hanya pada `IDLE` saat boot. `chunk_diterima`
+dilaporkan berkala selama DOWNLOADING (usulan: tiap 5 % atau tiap 5 detik).
+
+### Nilai `state` dan `alasan` yang diizinkan
+
+| state | Kapan | alasan |
+|---|---|---|
+| `IDLE` | boot, setelah kampanye selesai | `null`, `kampanye_selesai`, `kampanye_dibatalkan` |
+| `OFFERED` | manifes diterima, sedang diperiksa | `null` |
+| `DOWNLOADING` | pemeriksaan manifes lulus | `null` |
+| `VERIFYING` | seluruh potongan diterima | `null` |
+| `READY_TO_BOOT` | hash cocok, slot ditandai | `null` |
+| `REBOOTING` | tepat sebelum restart | `null` |
+| `SELF_TEST` | boot pertama dari slot baru | `null` |
+| `CONFIRMED` | uji mandiri lulus | `null`, `rollback_selesai` |
+| `FAILED` | gagal sebelum boot | `manifes_tidak_sah`, `versi_turun`, `ukuran_melebihi_slot`, `unduh_tidak_lengkap`, `hash_tidak_cocok`, `tulis_flash_gagal` |
+| `ROLLED_BACK` | gagal sesudah boot | `self_test_gagal`, `self_test_timeout`, `boot_gagal_watchdog` |
+
+## 6. Uji mandiri setelah boot (wajib sebelum CONFIRMED)
+
+1. Satu pembacaan ADC berhasil dan berada di rentang wajar.
+2. Satu vektor acuan yang ditanam di firmware menghasilkan keluaran acuan.
+3. Wi-Fi + MQTT tersambung dan satu pesan berhasil diterbitkan.
+
+## 7. Tata letak slot
+
+Dua slot aplikasi (A/B) + `otadata`. Slot aktif tidak pernah ditimpa. Ukuran
+partisi ditetapkan 5A dari lembar data papan dan dicatat di `firmware/partisi.csv`.
+
+## 8. Tanggung jawab server OTA (5C)
+
+- Registri: versi, `fw_version_code`, SHA-256, ukuran, tanggal unggah, catatan
+  perubahan, kanal (`rilis` / `uji`). Firmware bertanda `-failtest` **hanya**
+  boleh masuk kanal `uji` dan tidak bisa dipakai kampanye biasa.
+- Membangkitkan manifes dari registri; memotong biner; menerbitkan potongan
+  dengan pengendalian laju.
+- Memantau `ota/status` dan `ota/ack`; menandai perangkat **mandek** bila
+  melewati ambang: DOWNLOADING tanpa kemajuan (ack/status) > 60 s atau total
+  > `timeout_unduh_s` + 30 s; SELF_TEST > `timeout_self_test_s` + 30 s;
+  REBOOTING > `timeout_self_test_s` + 60 s; keadaan lain > 120 s.
+- Mencatat riwayat lengkap setiap kampanye, termasuk yang gagal.
+
+### Skenario uji yang dapat dibangkitkan server
+
+Untuk T-OTA-02 dan T-OTA-07, kampanye dapat dibuat dengan `skenario_uji`:
+
+| `skenario_uji` | Perilaku server | Untuk |
+|---|---|---|
+| `hash_salah` | `fw_sha256` di manifes sengaja dibalik satu digit | T-OTA-02 |
+| `potongan_ganda` | setiap potongan dikirim dua kali dan urutan diacak | T-OTA-07 |
+| `turun_versi` | manifes versi lebih rendah tetap dikirim (`allow_downgrade = false`) | T-OTA-06 |
+
+Kampanye dengan `skenario_uji` hanya boleh memakai firmware kanal `uji` atau
+perangkat bertanda `tiruan`, dan tercatat jelas di registri.
+
+## 9. Keamanan jalur OTA
+
+- Hak terbit ke `ota/offer` dan `ota/chunk` hanya untuk identitas server OTA (ACL broker).
+- Hash SHA-256 seluruh biner diperiksa sebelum slot ditandai dapat di-boot.
+- Nomor versi monoton; penurunan hanya dengan `allow_downgrade = true`.
+- TLS bila broker menyediakannya.
+- Tanda tangan asimetris tidak diwajibkan pada v1.0 (nilai tambah bila diterapkan).
+
+## 10. Riwayat versi
+
+| Versi | Tanggal | Disetujui oleh | Perubahan |
+|---|---|---|---|
+| 1.0-draf | [ISI] | 5C: [ISI] | Draf usulan 5C dari Lampiran B panduan. |
+| 1.0 | [ISI] | 5A: [ISI] / 5C: [ISI] | Versi awal, dibekukan pada M2. |

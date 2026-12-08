@@ -1,17 +1,21 @@
-# Rust
-target/
-**/*.rs.bk
-
-# Node / dashboard build
-node_modules/
-dashboard/dist/
-
-# Rahasia lokal (JANGAN di-commit)
+# Rahasia — tidak pernah di-commit (Bagian 17.1)
 .env
+*.env
+!.env.contoh
+platform.env
 *.pem
 *.key
+*.crt
+iot5_passwd
 
-# Sampah OS/IDE
-.DS_Store
-Thumbs.db
-.vscode/
+# Hasil build
+platform/target/
+platform/dasbor/node_modules/
+platform/dasbor/dist/
+platform/data_firmware/
+__pycache__/
+
+# Berkas sementara LaTeX
+*.aux
+*.out
+*.toc

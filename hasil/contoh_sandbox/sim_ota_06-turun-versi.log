@@ -1,0 +1,7 @@
+# SIMULASI (perangkat tiruan t01-ota, synthetic=true) — bukan bukti T-OTA papan 5A
+# skenario simulator=normal; opsi kampanye={"kampanye_uji": true, "skenario_uji": "turun_versi"}; mandek_terdeteksi=False
+# riwayat ota/status kampanye ota-20261208-06
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-08T07:26:26.019Z | 2026-12-08T07:26:25.975Z(true) | t01-ota | t01-ota-ota-14784-0000004 | IDLE -> OFFERED | - | 0/59 | 1.1.0 -> 1.0.5 | A->B | true
+2026-12-08T07:26:26.320Z | 2026-12-08T07:26:26.319Z(true) | t01-ota | t01-ota-ota-14784-0000005 | OFFERED -> FAILED | versi_turun | 0/0 | 1.1.0 -> 1.0.5 | A->B | true
+2026-12-08T07:26:26.821Z | 2026-12-08T07:26:26.820Z(true) | t01-ota | t01-ota-ota-14784-0000006 | FAILED -> IDLE | kampanye_selesai | 0/0 | 1.1.0 -> - | A->- | true

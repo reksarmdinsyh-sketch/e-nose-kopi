@@ -1,0 +1,11 @@
+# SIMULASI (perangkat tiruan t01-ota, synthetic=true) — bukan bukti T-OTA papan 5A
+# skenario simulator=putus_unduh; opsi kampanye={"timeout_unduh_s": 20}; mandek_terdeteksi=False
+# riwayat ota/status kampanye ota-20261208-03
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-08T07:25:42.755Z | 2026-12-08T07:25:42.712Z(true) | t01-ota | t01-ota-ota-14740-0000004 | IDLE -> OFFERED | - | 0/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T07:25:43.056Z | 2026-12-08T07:25:43.055Z(true) | t01-ota | t01-ota-ota-14740-0000005 | OFFERED -> DOWNLOADING | - | 0/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T07:25:43.111Z | 2026-12-08T07:25:43.100Z(true) | t01-ota | t01-ota-ota-14740-0000011 | - -> DOWNLOADING | - | 5/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T07:25:43.163Z | 2026-12-08T07:25:43.151Z(true) | t01-ota | t01-ota-ota-14740-0000017 | - -> DOWNLOADING | - | 10/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T07:25:43.213Z | 2026-12-08T07:25:43.203Z(true) | t01-ota | t01-ota-ota-14740-0000023 | - -> DOWNLOADING | - | 15/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T07:26:03.513Z | 2026-12-08T07:26:03.512Z(true) | t01-ota | t01-ota-ota-14740-0000026 | DOWNLOADING -> FAILED | unduh_tidak_lengkap | 0/0 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T07:26:04.014Z | 2026-12-08T07:26:04.013Z(true) | t01-ota | t01-ota-ota-14740-0000027 | FAILED -> IDLE | kampanye_selesai | 0/0 | 1.1.0 -> - | A->- | true

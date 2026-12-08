@@ -1,0 +1,204 @@
+% laporan.tex -- templat laporan otomatis platform IoT5 Kelas 5C.
+%
+% Templat ini TIDAK memuat angka. Seluruh angka berasal dari nilai.tex yang
+% dibangkitkan tools/bangkit_nilai.py dari hasil/stat.json. Tanpa nilai.tex,
+% templat dikompilasi dengan templat/nilai_contoh.tex (nilai nol) untuk
+% memeriksa tata letak saja.
+%
+% Dikompilasi oleh jalankan.sh dari folder laporan_otomatis/:
+%   pdflatex -no-shell-escape -output-directory <kerja> templat/laporan.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.90]{helvet}
+\usepackage{courier}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,longtable,array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\IfFileExists{nilai.tex}{\input{nilai}}{\input{templat/nilai_contoh}}
+
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\contentsname}{Daftar Isi}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+
+\newcommand{\gambar}[4]{% #1 ada?  #2 berkas  #3 keterangan  #4 label
+  \begin{figure}[htbp]\centering
+  \ifnum#1=1 \includegraphics[width=0.92\textwidth]{gbr/#2.pdf}%
+  \else \fbox{\parbox{0.8\textwidth}{\centering\emph{Tidak ada data untuk gambar ini pada periode laporan.}}}\fi
+  \caption{#3 Sumber data: \texttt{\detokenize{dat/#2.dat}}; skrip: \texttt{\detokenize{gnuplot/#2.gp}}.}\label{#4}
+  \end{figure}}
+
+\title{Laporan Otomatis Platform IoT5 --- Kelas 5C\\[0.3em]
+\large Periode \periodeAwal{} sampai \periodeAkhir{}}
+\author{Dibangkitkan oleh \texttt{laporan\_otomatis/jalankan.sh}}
+\date{\waktuBangkit}
+
+\begin{document}
+\maketitle
+
+\ifnum\sertakanSintetis=1
+\begin{center}\fcolorbox{red!70!black}{red!8}{\parbox{0.92\textwidth}{\textbf{PERHATIAN --- LAPORAN BERISI DATA SINTETIS.}
+Rantai ini dijalankan dengan \texttt{--sertakan-sintetis}. Seluruh angka di bawah berasal dari penerbit tiruan
+dan simulator, \textbf{bukan hasil pengukuran}, dan hanya membuktikan bahwa rantai laporan berjalan.
+Laporan akhir wajib dibangkitkan tanpa opsi ini.}}\end{center}
+\fi
+
+\section*{Metadata Laporan}
+\begin{tabularx}{\textwidth}{@{}p{5.2cm}X@{}}
+\toprule
+Periode data (UTC) & \periodeAwal{} sampai \periodeAkhir{} (akhir eksklusif) \\
+\ifnum\periodeBelumSelesai=1 Periode belum selesai & data dihitung sampai \periodeAkhirEfektif{} (waktu kueri) \\ \fi
+Dibangkitkan pada & \waktuBangkit \\
+Versi pembangkit & \versiPembangkit \\
+Basis data & \versiBasisData \\
+gnuplot & \versiGnuplot \\
+Distribusi \TeX & \versiTex \\
+Jumlah perangkat dalam laporan & \jumlahPerangkat \\
+Baris inferensi masuk perhitungan & \barisDipakai{} dari \barisTotal \\
+Baris dikecualikan & \barisDikecualikanSintetis{} sintetis, \barisDikecualikanRentang{} di luar rentang \\
+SHA-256 \texttt{stat.json} & \texttt{\footnotesize\hashStat} \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Peta perangkat}\\[0.2em]
+{\small\begin{tabular}{@{}llll@{}}\toprule Indeks & \texttt{device\_id} & Tenant & Jenis \\ \midrule
+\barisPetaPerangkat
+\bottomrule\end{tabular}}
+
+\medskip
+\textbf{Kueri yang dijalankan} (\texttt{query/*.sql}; hash lengkap di \texttt{dat/kueri\_manifes.json})\\[0.2em]
+{\small\begin{tabular}{@{}lrl@{}}\toprule Berkas & Baris & SHA-256 (16 karakter awal) \\ \midrule
+\barisKueri
+\bottomrule\end{tabular}}
+
+\section{Kesehatan Penerimaan}
+Pada periode ini platform menerima \pesanMasuk{} pesan: \pesanDiterima{} diterima dan tersimpan,
+\pesanDitolak{} ditolak ke surat mati, dan \pesanDuplikat{} duplikat QoS~1 dibuang. Laju penolakan
+\lajuPenolakan\,\%, laju duplikat \lajuDuplikat\,\%. Sumber: tabel \texttt{penghitung\_penerimaan}
+dan \texttt{surat\_mati} (kueri \texttt{01}--\texttt{03}). Penghitung beresolusi satu jam: hanya jam yang
+seluruhnya berada di dalam periode yang dihitung, sehingga periode sebaiknya dimulai dan diakhiri tepat pada jam bulat.
+
+\begin{table}[htbp]\centering\small
+\caption{Penerimaan per perangkat. \texttt{-} = topik yang \texttt{device\_id}-nya tak terurai.}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Perangkat & Jenis & Masuk & Diterima & Ditolak & Duplikat & Laju tolak (\%) \\ \midrule
+\barisPenerimaanPerangkat
+\bottomrule\end{tabular}
+\qquad
+\begin{tabular}{@{}lr@{}}\toprule Alasan penolakan & Jumlah \\ \midrule
+\barisAlasanTolak
+\bottomrule\end{tabular}
+\end{table}
+
+\gambar{\adaGbrPenerimaan}{penerimaan_jam}{Jumlah pesan per jam menurut hasil penerimaan.}{gbr:penerimaan}
+
+\section{Ketersediaan Perangkat}
+Proporsi daring dihitung dari kejadian \texttt{state/online} (termasuk pesan wasiat) atas waktu yang
+keadaannya diketahui; \emph{cakupan} adalah bagian periode yang keadaannya diketahui. Episode luring
+dibedakan menjadi luring terberitahu (\texttt{shutdown}) dan hilang kontak (\texttt{will}).
+
+\begin{table}[htbp]\centering\small
+\caption{Ketersediaan per perangkat. \textsuperscript{*}episode terakhir masih berlangsung di akhir periode (lama terpotong).}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Perangkat & Daring (\%) & Cakupan (\%) & Episode luring & Hilang kontak & Rerata luring (s) & Maks luring (s) \\ \midrule
+\barisKetersediaan
+\bottomrule\end{tabular}
+\end{table}
+
+\gambar{\adaGbrKetersediaan}{ketersediaan}{Proporsi waktu daring per perangkat.}{gbr:ketersediaan}
+
+\section{Sebaran Hasil Inferensi}
+Baris bertanda \texttt{di\_luar\_rentang} dikecualikan. Kode label dan gas dibangkitkan platform;
+teks aslinya ada pada tabel peta di bawah.
+
+\begin{minipage}[t]{0.3\textwidth}
+\begin{tabular}{@{}ll@{}}\toprule Kode & Label \\ \midrule \barisPetaLabel \bottomrule\end{tabular}\\[0.6em]
+\begin{tabular}{@{}ll@{}}\toprule Kode & Gas \\ \midrule \barisPetaGas \bottomrule\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.66\textwidth}
+{\small\begin{longtable}{@{}llrr@{}}
+\caption{Frekuensi label klasifikasi per perangkat.}\\ \toprule
+Perangkat & Label & Frekuensi & Proporsi (\%) \\ \midrule \endhead
+\barisSebaranKlasifikasi
+\bottomrule\end{longtable}}
+\end{minipage}
+
+\gambar{\adaGbrKlasifikasi}{sebaran_klasifikasi}{Proporsi label klasifikasi per perangkat (bertumpuk).}{gbr:klasifikasi}
+
+{\small\begin{longtable}{@{}llrrrrrr@{}}
+\caption{Ringkasan lima angka hasil regresi (ppm).}\\ \toprule
+Perangkat & Gas & $n$ & Min & Q1 & Median & Q3 & Maks \\ \midrule \endhead
+\barisSebaranRegresi
+\bottomrule\end{longtable}}
+
+\gambar{\adaGbrRegresi}{sebaran_regresi}{Diagram kotak konsentrasi hasil regresi per perangkat dan gas.}{gbr:regresi}
+
+\section{Kelatenan Ujung ke Ujung}
+Kelatenan = waktu terima platform $-$ \texttt{ts} perangkat, hanya untuk baris dengan \texttt{ts\_sync = true}.
+Dari \latensiN{} pengamatan: median \latensiMedian{}\,ms, persentil ke-95 \latensiPsembilanlima{}\,ms,
+maksimum \latensiMaks{}\,ms. Pengamatan bernilai negatif (jam perangkat mendahului platform): \latensiNegatif.
+
+\gambar{\adaGbrLatensi}{latensi_cdf}{Distribusi kumulatif kelatenan ujung ke ujung; garis putus-putus menandai p95.}{gbr:latensi}
+
+\section{Kampanye OTA}
+Dalam periode ini tercatat \jumlahKampanye{} kampanye dengan \otaTarget{} pasangan kampanye--perangkat:
+\otaBerhasil{} berhasil, \otaGagal{} gagal sebelum boot, \otaRollback{} rollback, \otaBerjalan{} masih berjalan;
+\otaMandek{} pernah ditandai mandek.
+
+\begin{table}[htbp]\centering\small
+\caption{Ringkasan kampanye OTA (termasuk kampanye gagal dan kampanye uji).}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lllrrrrrl@{}}\toprule
+Kampanye & Versi & Skenario uji & Target & Berhasil & Gagal & Rollback & Mandek & Alasan \\ \midrule
+\barisKampanye
+\bottomrule\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Lama rata-rata di setiap keadaan (detik), dari rekaman \texttt{ota/status}.}
+\begin{tabular}{@{}lrr@{}}\toprule Keadaan & Rerata (s) & $n$ \\ \midrule
+\barisLamaKeadaan
+\bottomrule\end{tabular}
+\qquad
+\begin{tabular}{@{}rll@{}}\toprule Baris & Kampanye & Perangkat \\ \midrule
+\barisPetaOta
+\bottomrule\end{tabular}
+\end{table}
+
+\gambar{\adaGbrOta}{ota_timeline}{Diagram waktu kampanye OTA per pasangan kampanye--perangkat.}{gbr:ota}
+
+\section{Pembandingan Antarperangkat}
+Pertanyaan: apakah sebaran hasil inferensi berbeda antarperangkat yang menjalankan firmware dan mode yang sama?
+Deret hasil inferensi adalah deret waktu yang berkorelasi, sehingga asumsi kemandirian uji tidak terpenuhi
+pada data asli. Untuk menguranginya, setiap deret dijarangkan (diambil tiap \penjaranganTiap{} pengamatan)
+dan selang kepercayaan ukuran efek dihitung dengan bootstrap blok (panjang blok \panjangBlok, \ulanganBootstrap{}
+ulangan, benih tetap). Perangkat dengan kurang dari \minimalN{} pengamatan setelah penjarangan tidak diuji.
+Jumlah pembandingan: \jumlahPembandingan; koreksi Bonferroni pada $\alpha = \alphaUji$.
+Nilai $p$ yang besar \emph{tidak} disimpulkan sebagai ``tidak ada perbedaan''.
+
+\teksPembandingan
+
+\section{Alarm Terbaru}
+Teks pesan yang ditampilkan adalah hasil pembersih daftar-karakter-diizinkan platform, lalu disandikan
+untuk \LaTeX; teks asli dari perangkat tidak pernah masuk ke sumber laporan.
+
+{\small\begin{longtable}{@{}llllp{6cm}@{}}\toprule
+Perangkat & Waktu (UTC) & Jenis & Tingkat & Pesan (dibersihkan) \\ \midrule \endhead
+\barisAlarm
+\bottomrule\end{longtable}}
+
+\section*{Catatan}
+Angka pada laporan ini hanya berasal dari \texttt{nilai.tex}, yang dibangkitkan dari \texttt{hasil/stat.json};
+\texttt{stat.json} dihitung dari keluaran kueri tersimpan di \texttt{dat/}. Dasbor platform adalah alat operasional
+dan bukan sumber angka laporan. Hash PDF dapat berbeda antarjalan karena memuat waktu pembangkitan; hash
+\texttt{stat.json} di halaman metadata adalah pembanding yang stabil.
+
+\end{document}
