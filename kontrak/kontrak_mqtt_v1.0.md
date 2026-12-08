@@ -6,7 +6,8 @@
 | Dasar | Panduan Penugasan IoT 5A & 5C, Lampiran A dan Bagian 9 |
 | Pengusul 5C | [ISI NAMA PERWAKILAN 5C] |
 | Penyetuju 5A | [ISI NAMA PERWAKILAN 5A] |
-| Tenant kelompok | [ISI, ditetapkan dosen pada M1] |
+| Tenant kelompok | `kel-07` (Kelompok 7; ditetapkan internal karena dosen tidak menentukan — **wajib disetujui 5A**) |
+| Perangkat | `g07-b02` = papan Kelompok 7, device 2 / batch 2 |
 
 Semua nilai yang ditandai **(usulan)** adalah angka yang diajukan 5C agar
 kontrak dapat diuji. Nilai itu wajib dibahas dan boleh diubah sebelum
@@ -24,7 +25,7 @@ iot5/{tenant}/{device_id}/{kategori}/{subtopik}
 |---|---|---|
 | `iot5` | tetap | Awalan seluruh mata kuliah. |
 | `{tenant}` | `^[a-z0-9-]{1,32}$` | Pengenal kelompok/pasangan kelompok. Ditetapkan dosen pada M1. |
-| `{device_id}` | `^[a-z0-9-]{3,32}$` | Unik per papan, tidak dipakai ulang. Usulan bentuk: `g{NN}-b{NN}`, mis. `g01-b01`. |
+| `{device_id}` | `^[a-z0-9-]{3,32}$` | Unik per papan, tidak dipakai ulang. Bentuk: `g{NN}-b{NN}` (grup, board). Kelompok 7: `g07-b02`. |
 | `{kategori}` | `telemetry` \| `event` \| `ota` \| `state` | Tidak ada kategori lain tanpa usulan perubahan. |
 | `{subtopik}` | lihat §2 | Tetap per kategori. |
 

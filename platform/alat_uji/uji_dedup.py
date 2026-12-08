@@ -16,7 +16,7 @@ Keluaran: ../hasil/bukti_dedup.log
 
 Contoh:
   DATABASE_URL=mysql://iot5:****@127.0.0.1:3306/iot5_platform \\
-  python3 alat_uji/uji_dedup.py --device t01-b02 --n 300 --ulang 40
+  python3 alat_uji/uji_dedup.py --device t07-b02 --n 300 --ulang 40
 """
 import argparse
 import os
@@ -44,7 +44,7 @@ def hitung_duplikat(db, dev):
 
 def main():
     p = argumen_mqtt(argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
-    p.add_argument("--device", default="t01-b02")
+    p.add_argument("--device", default="t07-b02")
     p.add_argument("--n", type=int, default=300)
     p.add_argument("--ulang", type=int, default=40, help="duplikat aras aplikasi")
     p.add_argument("--db", default=os.environ.get("DATABASE_URL"))

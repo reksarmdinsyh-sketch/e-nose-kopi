@@ -10,7 +10,7 @@ disimpan apa adanya, dan hanya versi bersihnya yang ditampilkan/dilaporkan.
 Hasil ditulis ke berkas log (bawaan: ../hasil/uji_penolakan.log).
 
 Contoh:
-  python3 alat_uji/uji_penolakan.py --api http://127.0.0.1:8080 --device t01-b01
+  python3 alat_uji/uji_penolakan.py --api http://127.0.0.1:8080 --device t07-b01
 """
 import argparse
 import json
@@ -26,7 +26,7 @@ SHELL = "$(touch /tmp/iot5_pwned) `touch /tmp/iot5_pwned2` ; rm -rf / | cat /etc
 def main():
     p = argumen_mqtt(argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
     p.add_argument("--api", default="http://127.0.0.1:8080")
-    p.add_argument("--device", default="t01-b01")
+    p.add_argument("--device", default="t07-b01")
     p.add_argument("--keluar", default="../hasil/uji_penolakan.log")
     a = p.parse_args()
 

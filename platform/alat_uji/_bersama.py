@@ -23,7 +23,7 @@ def argumen_mqtt(p: argparse.ArgumentParser) -> argparse.ArgumentParser:
     p.add_argument("--user", default=os.environ.get("MQTT_USER"))
     p.add_argument("--password", default=os.environ.get("MQTT_PASS"))
     p.add_argument("--ca", default=os.environ.get("MQTT_CA_FILE"))
-    p.add_argument("--tenant", default=os.environ.get("TENANT", "kel-01"))
+    p.add_argument("--tenant", default=os.environ.get("TENANT", "kel-07"))
     return p
 
 

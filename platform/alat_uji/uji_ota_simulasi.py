@@ -6,7 +6,7 @@ sisi server: manifes, pemotongan, pengiriman ulang, pemantauan, registri, dan
 riwayat kampanye gagal. Bukti T-OTA-01..07 yang DINILAI tetap harus diambil
 dari papan ESP32-S3 5A; log di sini bernama sim_ota_*.log agar tidak tertukar.
 
-Butuh: platform berjalan, ADMIN_TOKEN, perangkat t01-ota terdaftar (tiruan).
+Butuh: platform berjalan, ADMIN_TOKEN, perangkat t07-ota terdaftar (tiruan).
 
 Contoh:
   ADMIN_TOKEN=... python3 alat_uji/uji_ota_simulasi.py --api http://127.0.0.1:8080
@@ -48,7 +48,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--api", default="http://127.0.0.1:8080")
     p.add_argument("--token", default=os.environ.get("ADMIN_TOKEN"))
-    p.add_argument("--device", default="t01-ota")
+    p.add_argument("--device", default="t07-ota")
     p.add_argument("--keluar", default=os.path.join(DIR, "..", "..", "hasil"))
     p.add_argument("--lewati-mandek", action="store_true", help="lewati skenario mandek (±2 menit)")
     a = p.parse_args()
