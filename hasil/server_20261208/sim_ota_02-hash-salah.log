@@ -1,0 +1,20 @@
+# SIMULASI (perangkat tiruan t07-ota, synthetic=true) — bukan bukti T-OTA papan 5A
+# skenario simulator=normal; opsi kampanye={"kampanye_uji": true, "skenario_uji": "hash_salah"}; mandek_terdeteksi=False
+# riwayat ota/status kampanye ota-20261208-02
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-08T09:41:28.340Z | 2026-12-08T09:41:28.299Z(true) | t07-ota | t07-ota-ota-22886-0000004 | IDLE -> OFFERED | - | 0/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:28.641Z | 2026-12-08T09:41:28.641Z(true) | t07-ota | t07-ota-ota-22886-0000005 | OFFERED -> DOWNLOADING | - | 0/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:28.932Z | 2026-12-08T09:41:28.873Z(true) | t07-ota | t07-ota-ota-22886-0000011 | - -> DOWNLOADING | - | 5/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:29.284Z | 2026-12-08T09:41:29.154Z(true) | t07-ota | t07-ota-ota-22886-0000017 | - -> DOWNLOADING | - | 10/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:29.489Z | 2026-12-08T09:41:29.404Z(true) | t07-ota | t07-ota-ota-22886-0000023 | - -> DOWNLOADING | - | 15/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:29.715Z | 2026-12-08T09:41:29.655Z(true) | t07-ota | t07-ota-ota-22886-0000029 | - -> DOWNLOADING | - | 20/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:29.943Z | 2026-12-08T09:41:29.904Z(true) | t07-ota | t07-ota-ota-22886-0000035 | - -> DOWNLOADING | - | 25/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:30.276Z | 2026-12-08T09:41:30.155Z(true) | t07-ota | t07-ota-ota-22886-0000041 | - -> DOWNLOADING | - | 30/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:30.481Z | 2026-12-08T09:41:30.404Z(true) | t07-ota | t07-ota-ota-22886-0000047 | - -> DOWNLOADING | - | 35/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:30.701Z | 2026-12-08T09:41:30.655Z(true) | t07-ota | t07-ota-ota-22886-0000053 | - -> DOWNLOADING | - | 40/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:30.945Z | 2026-12-08T09:41:30.905Z(true) | t07-ota | t07-ota-ota-22886-0000059 | - -> DOWNLOADING | - | 45/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:31.288Z | 2026-12-08T09:41:31.154Z(true) | t07-ota | t07-ota-ota-22886-0000065 | - -> DOWNLOADING | - | 50/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:31.478Z | 2026-12-08T09:41:31.405Z(true) | t07-ota | t07-ota-ota-22886-0000071 | - -> DOWNLOADING | - | 55/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:31.661Z | 2026-12-08T09:41:31.572Z(true) | t07-ota | t07-ota-ota-22886-0000076 | DOWNLOADING -> VERIFYING | - | 59/59 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:31.955Z | 2026-12-08T09:41:31.954Z(true) | t07-ota | t07-ota-ota-22886-0000077 | VERIFYING -> FAILED | hash_tidak_cocok | 0/0 | 1.1.0 -> 1.2.0 | A->B | true
+2026-12-08T09:41:32.455Z | 2026-12-08T09:41:32.455Z(true) | t07-ota | t07-ota-ota-22886-0000078 | FAILED -> IDLE | kampanye_selesai | 0/0 | 1.1.0 -> - | A->- | true

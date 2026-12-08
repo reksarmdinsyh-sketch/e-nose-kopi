@@ -1,0 +1,3 @@
+nohup: ignoring input
+t07-b02: 900 inferensi terbit, berhenti terkendali
+t07-b01: 900 inferensi terbit, berhenti terkendali

@@ -1,0 +1,19 @@
+# uji penolakan & penyuntikan — 2026-12-08T09:41:05.235Z — penanda UJI1796722862
+# api http://127.0.0.1:8081, perangkat t07-b01
+
+T-ING-01  LULUS bukan JSON                         harapan=json_tidak_sah             dapat=json_tidak_sah             surat_mati.id=1 rincian=expected value at line 1 column 19
+T-ING-02  LULUS versi skema tidak dikenal          harapan=versi_tidak_dikenal        dapat=versi_tidak_dikenal        surat_mati.id=2 rincian=schema_version="9.9"; dikenal: ["1.0"]
+T-ING-03  LULUS medan wajib hilang (msg_id)        harapan=medan_hilang               dapat=medan_hilang               surat_mati.id=3 rincian=msg_id
+T-ING-04  LULUS device_id muatan ≠ topik           harapan=id_tidak_cocok             dapat=id_tidak_cocok             surat_mati.id=4 rincian=topik=t07-b01 muatan=zz-palsu
+T-ING-05  LULUS muatan > 4096 byte                 harapan=terlalu_besar              dapat=terlalu_besar              surat_mati.id=5 rincian=5487 byte > batas 4096 byte
+tambahan  LULUS tipe salah (uptime_ms string)      harapan=tipe_salah                 dapat=tipe_salah                 surat_mati.id=6 rincian=/uptime_ms
+tambahan  LULUS mode di luar enum                  harapan=nilai_tidak_diizinkan      dapat=nilai_tidak_diizinkan      surat_mati.id=7 rincian=/mode: "simulasi" is not one of "replay" or "live"
+tambahan  LULUS topik di luar kontrak              harapan=topik_tidak_dikenal        dapat=topik_tidak_dikenal        surat_mati.id=8 rincian=topik tidak cocok pola iot5/{tenant}/{device_id}/{kategori}/{subtopik}
+tambahan  LULUS perangkat tidak terdaftar          harapan=perangkat_tidak_terdaftar  dapat=perangkat_tidak_terdaftar  surat_mati.id=9 rincian=device_id zz-asing belum terdaftar
+T-SEC-01  LULUS label berisi perintah LaTeX        harapan=nilai_tidak_diizinkan      dapat=nilai_tidak_diizinkan      surat_mati.id=10 rincian=/label: "etanol\\input{x}" does not match "^[a-z0-9_-]{1,32}$"
+T-SEC-01  LULUS teks berbahaya di pesan alarm      diterima=True karakter_khusus_di_dasbor=tidak ada tampil='UJI1796722862-T-SEC-01 ?input?/etc/passwd? ?write18?id? ? % ? ? _ ? ? ? ? ??'
+T-SEC-02  LULUS teks berbahaya di pesan alarm      diterima=True karakter_khusus_di_dasbor=tidak ada tampil='UJI1796722862-T-SEC-02 ?(touch /tmp/iot5_pwned) ?touch /tmp/iot5_pwned2? ; rm -rf / ? cat /etc/shadow'
+
+# ringkasan: 12/12 LULUS
+# T-SEC-01/02 tahap kedua (pembangkitan PDF tidak rusak & tidak ada perintah dieksekusi)
+# diperiksa oleh laporan_otomatis/jalankan.sh — lihat log pembangkitan.

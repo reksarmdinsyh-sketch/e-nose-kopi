@@ -1,0 +1,23 @@
+# SIMULASI (perangkat tiruan t07-ota, synthetic=true) — bukan bukti T-OTA papan 5A
+# skenario simulator=gagal_boot; opsi kampanye={"kampanye_uji": true}; mandek_terdeteksi=False
+# riwayat ota/status kampanye ota-20261208-05
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-08T09:42:08.610Z | 2026-12-08T09:42:08.571Z(true) | t07-ota | t07-ota-ota-22926-0000004 | IDLE -> OFFERED | - | 0/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:08.911Z | 2026-12-08T09:42:08.911Z(true) | t07-ota | t07-ota-ota-22926-0000005 | OFFERED -> DOWNLOADING | - | 0/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:09.285Z | 2026-12-08T09:42:09.140Z(true) | t07-ota | t07-ota-ota-22926-0000011 | - -> DOWNLOADING | - | 5/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:09.517Z | 2026-12-08T09:42:09.422Z(true) | t07-ota | t07-ota-ota-22926-0000017 | - -> DOWNLOADING | - | 10/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:09.715Z | 2026-12-08T09:42:09.671Z(true) | t07-ota | t07-ota-ota-22926-0000023 | - -> DOWNLOADING | - | 15/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:09.974Z | 2026-12-08T09:42:09.921Z(true) | t07-ota | t07-ota-ota-22926-0000029 | - -> DOWNLOADING | - | 20/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:10.321Z | 2026-12-08T09:42:10.172Z(true) | t07-ota | t07-ota-ota-22926-0000035 | - -> DOWNLOADING | - | 25/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:10.534Z | 2026-12-08T09:42:10.421Z(true) | t07-ota | t07-ota-ota-22926-0000041 | - -> DOWNLOADING | - | 30/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:10.731Z | 2026-12-08T09:42:10.671Z(true) | t07-ota | t07-ota-ota-22926-0000047 | - -> DOWNLOADING | - | 35/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:10.987Z | 2026-12-08T09:42:10.921Z(true) | t07-ota | t07-ota-ota-22926-0000053 | - -> DOWNLOADING | - | 40/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:11.312Z | 2026-12-08T09:42:11.171Z(true) | t07-ota | t07-ota-ota-22926-0000059 | - -> DOWNLOADING | - | 45/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:11.530Z | 2026-12-08T09:42:11.421Z(true) | t07-ota | t07-ota-ota-22926-0000065 | - -> DOWNLOADING | - | 50/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:11.722Z | 2026-12-08T09:42:11.672Z(true) | t07-ota | t07-ota-ota-22926-0000071 | - -> DOWNLOADING | - | 55/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:11.918Z | 2026-12-08T09:42:11.840Z(true) | t07-ota | t07-ota-ota-22926-0000076 | DOWNLOADING -> VERIFYING | - | 59/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:12.222Z | 2026-12-08T09:42:12.221Z(true) | t07-ota | t07-ota-ota-22926-0000077 | VERIFYING -> READY_TO_BOOT | - | 59/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:12.255Z | 2026-12-08T09:42:12.222Z(true) | t07-ota | t07-ota-ota-22926-0000078 | READY_TO_BOOT -> REBOOTING | - | 59/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:19.253Z | 2026-12-08T09:42:19.224Z(true) | t07-ota | t07-ota-ota-22927-0000003 | REBOOTING -> ROLLED_BACK | boot_gagal_watchdog | 59/59 | 1.1.0 -> 1.2.2-failtest | A->B | true
+2026-12-08T09:42:19.287Z | 2026-12-08T09:42:19.225Z(true) | t07-ota | t07-ota-ota-22927-0000004 | ROLLED_BACK -> CONFIRMED | rollback_selesai | 0/0 | 1.1.0 -> 1.2.2-failtest | A->- | true
+2026-12-08T09:42:19.334Z | 2026-12-08T09:42:19.225Z(true) | t07-ota | t07-ota-ota-22927-0000005 | CONFIRMED -> IDLE | kampanye_selesai | 0/0 | 1.1.0 -> - | A->- | true
