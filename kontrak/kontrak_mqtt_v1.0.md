@@ -116,7 +116,8 @@ Aturan: `tugas = klasifikasi` → `label`, `label_idx`, `skor` terisi dan `nilai
 ### 4.4 `event/alarm`
 
 `jenis` — nilai yang diizinkan **(usulan)**: `sensor_di_luar_rentang`,
-`ambang_gas`, `pemanasan_belum_selesai`, `heap_rendah`, `publish_gagal_beruntun`.
+`ambang_gas`, `pemanasan_belum_selesai`, `heap_rendah`, `publish_gagal_beruntun`,
+`inferensi_lambat` (usulan 5A; `nilai_pemicu` = latensi inferensi µs, `ambang` = batas µs).
 `tingkat` (`"info"` \| `"peringatan"` \| `"kritis"`), `nilai_pemicu` (angka),
 `ambang` (angka), `pesan` (string maks. 160 karakter; **platform membersihkannya
 dengan daftar karakter yang diizinkan sebelum ditampilkan**).

@@ -125,7 +125,7 @@
           "type": "object",
           "required": ["jenis", "tingkat", "nilai_pemicu", "ambang", "pesan"],
           "properties": {
-            "jenis": { "enum": ["sensor_di_luar_rentang", "ambang_gas", "pemanasan_belum_selesai", "heap_rendah", "publish_gagal_beruntun"] },
+            "jenis": { "enum": ["sensor_di_luar_rentang", "ambang_gas", "pemanasan_belum_selesai", "heap_rendah", "publish_gagal_beruntun", "inferensi_lambat"] },
             "tingkat": { "enum": ["info", "peringatan", "kritis"] },
             "nilai_pemicu": { "type": ["number", "null"] },
             "ambang": { "type": ["number", "null"] },
