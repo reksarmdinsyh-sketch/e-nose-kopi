@@ -1,68 +1,408 @@
-% laporan.tex -- KERANGKA laporan akhir Kelas 5C (Lampiran D.1 panduan).
-% Angka hasil TIDAK diketik di sini; ambil dari nilai.tex hasil rantai laporan
-% (salin laporan_otomatis/nilai.tex ke dok/ setelah periode final dijalankan).
-% Kompilasi: pdflatex laporan && bibtex laporan && pdflatex laporan && pdflatex laporan
+% laporan.tex -- Laporan akhir Kelas 5C Kelompok 7 (Lampiran D.1 panduan).
+%
+% ATURAN ANGKA (Bagian 3 & F3 panduan):
+%  * Angka hasil statistik/integrasi TIDAK diketik di sini; diambil dari
+%    dok/nilai.tex, salinan laporan_otomatis/nilai.tex dari jalan RESMI (I5).
+%  * Angka hasil uji fungsional dikutip dari berkas log di hasil/ dan nama
+%    berkasnya selalu disebut di samping angkanya.
+%  * Tanda [BELUM] dan [ISI] wajib hilang sebelum diserahkan, atau dinyatakan
+%    terbuka di Bab Keterbatasan.
+%
+% Kompilasi (dari folder dok/):
+%   pdflatex laporan && bibtex laporan && pdflatex laporan && pdflatex laporan
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
 \usepackage{mathptmx}\usepackage[scaled=0.90]{helvet}\usepackage{courier}
 \usepackage[a4paper,margin=2.5cm]{geometry}
-\usepackage{amsmath,graphicx,booktabs,tabularx,longtable}
+\usepackage{amsmath,graphicx,booktabs,tabularx,longtable,array}
 \usepackage[table]{xcolor}\usepackage{caption}\usepackage{enumitem}
-\usepackage{listings}\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}\usepackage{url}
 \renewcommand{\figurename}{Gambar}\renewcommand{\tablename}{Tabel}
-\renewcommand{\refname}{Daftar Pustaka}
+\renewcommand{\refname}{Daftar Pustaka}\renewcommand{\contentsname}{Daftar Isi}
+\setlength{\parskip}{0.35em}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\emergencystretch=2.5em % kurangi baris kepanjangan karena nama berkas/medan panjang
 
-\IfFileExists{nilai.tex}{\input{nilai}}{\input{../laporan_otomatis/templat/nilai_contoh}}
+% Nilai resmi dari rantai laporan otomatis (jalan I5). Tanpa itu, nilai nol
+% dipakai dan PDF diberi tanda DRAF.
+\IfFileExists{nilai.tex}{\input{nilai}\def\nilaiResmi{1}}%
+  {\input{../laporan_otomatis/templat/nilai_contoh}\def\nilaiResmi{0}}
 
-\title{Laporan Penugasan Teknologi IoT\\
-\large Kelas 5C -- Kelompok [ISI NOMOR]: Platform Cloud, OTA, dan Pelaporan}
-\author{[ISI NAMA ANGGOTA]}
-\date{[ISI TANGGAL]}
+\newcommand{\belum}[1]{\textcolor{red!70!black}{\textbf{[BELUM: #1]}}}
+\newcommand{\isi}[1]{\textcolor{red!70!black}{\textbf{[ISI: #1]}}}
+% Jalur berkas: huruf mesin ketik, boleh dipenggal di / _ - . agar tidak keluar margin.
+\DeclareUrlCommand\berkas{\urlstyle{tt}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-\do\.}\makeatother
+% Versi untuk keterangan gambar/tabel (argumen bergerak; \url tidak boleh di sana).
+\newcommand{\berkasK}[1]{\texttt{\detokenize{#1}}}
+% Gambar dari jalan resmi rantai laporan (disalin ke dok/gbr/).
+\newcommand{\gambarResmi}[3]{%
+  \begin{figure}[htbp]\centering
+  \IfFileExists{gbr/#1.pdf}{\includegraphics[width=0.9\textwidth]{gbr/#1.pdf}}%
+    {\fbox{\parbox{0.8\textwidth}{\centering\belum{gambar dari jalan resmi I5}}}}
+  \caption{#2 Sumber: \berkasK{dok/dat/#1.dat}, skrip \berkasK{dok/gnuplot/#1.gp}.}\label{#3}
+  \end{figure}}
+
+\title{Laporan Penugasan Teknologi IoT\\[0.3em]
+\large Kelas 5C -- Kelompok 7: Platform Penerimaan Data, OTA, dan Pelaporan Otomatis}
+\author{\isi{nama dan NRP anggota}}
+\date{\isi{tanggal penyerahan}, Semester Ganjil 2026/2027}
 
 \begin{document}
 \maketitle
 
+\ifnum\nilaiResmi=0
+\begin{center}\fcolorbox{red!70!black}{red!6}{\parbox{0.92\textwidth}{\textbf{DRAF.}
+Berkas \berkas{dok/nilai.tex} dari jalan resmi rantai laporan (uji I5) belum ada,
+sehingga angka hasil integrasi di bawah bernilai nol. Jangan serahkan versi ini.}}\end{center}
+\fi
+
+\tableofcontents
+\newpage
+
+% =====================================================================
 \section{Ringkasan}
-% Apa yang dikerjakan, apa yang berhasil, apa yang belum.
+Kelompok 7 Kelas 5C membangun sisi platform dari sistem inferensi sensor gas
+yang dikerjakan bersama Kelas 5A Kelompok 7: layanan penerimaan pesan MQTT
+dengan validasi skema dan surat mati, basis data, dasbor pemantauan, server
+pembaruan perangkat lunak \emph{over-the-air} (OTA) berbasis MQTT, serta rantai
+laporan PDF otomatis yang menghitung statistik dari basis data dan menggambar
+grafik dengan gnuplot.
 
+Platform berjalan di mesin virtual Azure sebagai layanan \texttt{iot5-platform}
+sejak 8 Desember 2026. Uji fungsional sisi platform dengan muatan buatan
+seluruhnya lulus: 12 dari 12 kasus penolakan dan penyuntikan
+(\berkas{hasil/server_20261208/uji_penolakan.log}), deduplikasi QoS~1 dengan
+pemutusan paksa (300 pesan unik menghasilkan 300 baris,
+\berkas{hasil/server_20261208/bukti_dedup.log}), dan 8 dari 8 skenario kampanye
+OTA dengan simulator klien (\berkas{hasil/server_20261208/sim_ota_ringkasan.log}).
+Hasil integrasi dengan papan 5A: \belum{ringkas hasil I1--I6}.
+
+% =====================================================================
+\section{Ruang Lingkup dan Pembagian Kerja}
+Pembagian tanggung jawab mengikuti Tabel 1.1 panduan. Kelas 5C bertanggung jawab
+atas penerimaan pesan, validasi, penyimpanan, dasbor, server OTA, statistik, dan
+laporan otomatis. Data pelatihan, model, firmware, dan klien OTA di papan adalah
+tanggung jawab Kelas 5A; Kelas 5C berperan sebagai verifikator.
+
+Proyek kelompok sebelumnya (\emph{E-Nose Kopi}, skema penugasan lama) dibekukan
+pada tag git \berkas{skema-lama-enose-kopi}. Infrastruktur yang dipakai ulang dan
+yang diganti dicatat di \berkas{dok/catatan_migrasi.md}.
+
+\begin{table}[htbp]\centering\small
+\caption{Pembagian kerja anggota yang sebenarnya.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule Anggota & Bagian yang dikerjakan \\ \midrule
+\isi{nama} & \isi{bagian} \\
+\isi{nama} & \isi{bagian} \\
+\bottomrule\end{tabularx}
+\end{table}
+
+% =====================================================================
 \section{Arsitektur Platform}
-% Gambar alur ingestion -> validasi -> surat mati / basis data -> dasbor,
-% server OTA, rantai laporan. Rujuk kontrak/kontrak_mqtt_v1.0.md dan
-% kontrak/kontrak_ota_v1.0.md.
+Gambar~\ref{gbr:arsitektur} memperlihatkan alur data. Satu proses Rust
+(\berkas{platform/src/main.rs}) menjalankan tiga layanan: \emph{ingestion},
+server OTA, dan REST API yang juga menyajikan dasbor React. Ingestion dan server
+OTA memakai dua identitas MQTT terpisah agar hak akses keduanya dapat dibatasi
+sendiri-sendiri.
 
+\begin{figure}[htbp]\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  kotak/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=1cm, minimum width=2.6cm, inner sep=4pt},
+  label/.style={font=\scriptsize, fill=white, inner sep=1pt},
+  panah/.style={-{Stealth[length=2mm]}, thick}]
+\node[kotak, fill=blue!6] (papan) {Papan ESP32-S3\\(5A, \texttt{g07-b01})};
+\node[kotak, fill=gray!10, right=2.4cm of papan] (broker) {Broker Mosquitto\\VM Azure};
+\node[kotak, fill=violet!8, right=2.0cm of broker] (ing) {Ingestion\\validasi skema};
+\node[kotak, fill=violet!8, right=2.0cm of ing] (db) {Basis data\\MySQL};
+\node[kotak, fill=red!8, below=1.2cm of ing] (sm) {Surat mati};
+\node[kotak, fill=violet!8, below=1.2cm of db] (api) {REST + dasbor\\D1--D6};
+\node[kotak, fill=violet!8, above=1.2cm of ing] (ota) {Server OTA\\registri, potongan};
+\node[kotak, fill=green!8, above=1.2cm of db] (lap) {Rantai laporan\\\texttt{jalankan.sh}};
+\draw[panah] (papan) -- node[label, below=2pt]{telemetri, status} (broker);
+\draw[panah] (broker) -- (ing);
+\draw[panah] (ing) -- node[label, right=2pt]{ditolak} (sm);
+\draw[panah] (ing) -- node[label, below=2pt]{diterima} (db);
+\draw[panah] (db) -- (api);
+\draw[panah] (db) -- (lap);
+\draw[panah] (ota.west) -| node[label, pos=0.3, above=2pt]{\texttt{ota/offer}, \texttt{ota/chunk}} (broker.north);
+\draw[panah] (ing) -- node[label, right=2pt]{status, ack} (ota);
+\draw[panah, dashed] (broker.west) ++(0,0.25) -- ++(-2.4,0) node[label, pos=0.5, above=2pt]{manifes, potongan};
+\end{tikzpicture}}
+\caption{Arsitektur platform 5C. Satu proses Rust berisi ingestion, server OTA, dan REST API.}\label{gbr:arsitektur}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Komponen dan lokasi kode.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule Komponen & Berkas \\ \midrule
+Skema muatan (sumber kebenaran validasi) & \berkas{platform/skema/muatan_v1.0.json} \\
+Ingestion, validasi V0--V8, rentang & \berkas{platform/ingestion/} (\berkas{mod.rs}, \berkas{validasi.rs}, \berkas{rentang.rs}) \\
+Server OTA & \berkas{platform/ota_server/} (\berkas{mod.rs}, \berkas{manifes.rs}, \berkas{registri.rs}) \\
+REST API, konfigurasi & \berkas{platform/src/} \\
+Skema basis data dan migrasi & \berkas{platform/basisdata/} \\
+Dasbor & \berkas{platform/dasbor/src/pages/} \\
+Rantai laporan & \berkas{laporan_otomatis/} \\
+Alat uji & \berkas{platform/alat_uji/} \\
+\bottomrule\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Kontrak Antarkelas}
+Kontrak topik dan muatan (\berkas{kontrak/kontrak_mqtt_v1.0.md}) serta kontrak
+OTA (\berkas{kontrak/kontrak_ota_v1.0.md}) disusun dari Lampiran A dan B panduan.
+Butir yang dikosongkan panduan disepakati bersama 5A pada M2
+(\isi{tanggal M2}; berita acara \berkas{kontrak/berita_acara_integrasi_I1_*.md}).
+
+\begin{table}[htbp]\centering\small
+\caption{Nilai kontrak yang disepakati.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule Butir & Nilai \\ \midrule
+Pola topik & \texttt{iot5/kel-07/g07-b01/\{kategori\}/\{subtopik\}} \\
+Broker & \texttt{85.211.192.117}, port 1883; satu akun per papan \\
+Laju kirim & inference $\le$ 1/s; raw $\le$ 10/s (QoS 0); health 1/menit; alarm jeda $\ge$ 10 s per jenis \\
+Ukuran muatan maksimum & 4096 byte \\
+Jenis alarm & \texttt{sensor\_di\_luar\_rentang}, \texttt{ambang\_gas}, \texttt{pemanasan\_belum\_selesai}, \texttt{heap\_rendah}, \texttt{publish\_gagal\_beruntun} \\
+Potongan OTA & 2048 byte, base64, 20 potongan/s, satu \texttt{ota/ack} per potongan, maks.\ 3 putaran kirim ulang \\
+Batas waktu OTA & unduh 300 s; uji mandiri 60 s \\
+\bottomrule\end{tabularx}
+\end{table}
+
+Dua temuan dari penyusunan kontrak dicatat dan diputuskan bersama:
+(1) Lampiran A.2 mewajibkan sembilan medan di semua muatan, sedangkan contoh
+\texttt{ota/status} di Lampiran B.3 tidak memuat \texttt{fw\_version},
+\texttt{mode}, dan \texttt{synthetic}. Kontrak menetapkan \texttt{synthetic} tetap
+wajib di semua topik (agar data uji OTA dapat disaring), sedangkan
+\texttt{fw\_version} dan \texttt{mode} opsional pada \texttt{ota/status} dan
+\texttt{ota/ack}. (2) Pustaka OTA firmware 5A (\texttt{esp-hal-ota}) menulis
+potongan berurutan dan meminta CRC32 di awal. Manifes karena itu membawa
+\texttt{fw\_crc32} sebagai pelengkap; pemeriksaan yang menentukan tetap
+SHA-256. Cara penulisan potongan yang dipakai: \isi{offset atau terima berurutan}.
+
+% =====================================================================
 \section{Penerimaan Data dan Penyimpanan}
-% Skema validasi (platform/skema/muatan_v1.0.json), aturan V0--V8, surat mati,
-% deduplikasi di basis data, skema dan indeks (platform/basisdata/skema.sql).
+\subsection{Validasi dan surat mati}
+Setiap pesan divalidasi terhadap skema JSON yang dideklarasikan
+(\berkas{platform/skema/muatan_v1.0.json}), bukan dengan pemeriksaan ad hoc di
+kode. Urutan aturan mengikuti Tabel~\ref{tab:validasi}; aturan pertama yang gagal
+menentukan alasan. Muatan yang ditolak disimpan \emph{utuh} (byte apa adanya)
+di tabel \texttt{surat\_mati} beserta alasan, rincian (nama medan atau jalur),
+waktu terima, topik asal, dan versi skema yang diharapkan.
 
+\begin{table}[htbp]\centering\small
+\caption{Aturan validasi platform. V0, V4b, dan V5b adalah tambahan 5C yang disepakati di kontrak.}\label{tab:validasi}
+\begin{tabularx}{\textwidth}{@{}llX@{}}\toprule Kode & Alasan & Pemeriksaan \\ \midrule
+V6 & \texttt{terlalu\_besar} & ukuran $>$ 4096 byte, diperiksa sebelum diurai \\
+V0 & \texttt{topik\_tidak\_dikenal} & topik tidak cocok pola kontrak \\
+V1 & \texttt{json\_tidak\_sah} & bukan JSON sah atau bukan objek \\
+V2 & \texttt{versi\_tidak\_dikenal} & \texttt{schema\_version} bukan \texttt{"1.0"} \\
+V3 & \texttt{medan\_hilang} & medan wajib tidak ada (nama medan dicatat) \\
+V4 & \texttt{tipe\_salah} & tipe tidak sesuai (jalur medan dicatat) \\
+V4b & \texttt{nilai\_tidak\_diizinkan} & nilai di luar enum/pola, termasuk teks berkarakter terlarang \\
+V5 & \texttt{id\_tidak\_cocok} & \texttt{device\_id} muatan $\ne$ topik \\
+V5b & \texttt{perangkat\_tidak\_terdaftar} & perangkat atau tenant tidak terdaftar \\
+V7 & (dibuang) & \texttt{(device\_id, msg\_id)} sudah ada; dihitung sebagai duplikat \\
+V8 & (disimpan, ditandai) & nilai di luar rentang wajar; dikecualikan dari statistik \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Deduplikasi}
+QoS~1 menjamin pesan tiba setidaknya sekali, sehingga duplikat pasti terjadi
+setelah sambungan putus. Keunikan ditegakkan oleh basis data dengan
+\texttt{UNIQUE KEY (device\_id, msg\_id)} pada setiap tabel muatan, bukan oleh
+pemeriksaan di kode: dua proses ingestion yang berjalan bersamaan tetap tidak
+dapat menyimpan pesan yang sama dua kali. Pelanggaran keunikan ditangkap sebagai
+duplikat dan dihitung. Pesan \emph{retained} yang dikirim ulang broker saat
+platform menyambung tidak dihitung sebagai duplikat karena bukan pesan baru.
+
+\subsection{Rancangan basis data}
+Tabel telemetri bervolume tinggi (\texttt{telemetri\_inferensi}, \texttt{\_raw},
+\texttt{\_health}) dipisah dari tabel kejadian (\texttt{kejadian\_alarm},
+\texttt{kejadian\_online}). Setiap baris menyimpan \texttt{schema\_version},
+\texttt{mode}, dan \texttt{synthetic} apa adanya, serta \texttt{ts\_efektif}:
+waktu perangkat bila \texttt{ts\_sync} benar, selain itu waktu terima. Alasan
+setiap indeks ditulis di samping definisinya di \berkas{platform/basisdata/skema.sql};
+contohnya \texttt{(device\_id, ts\_efektif)} untuk deret per perangkat di dasbor
+dan \texttt{(ts\_efektif, synthetic, mode)} untuk kueri laporan berjendela waktu.
+
+\subsection{Penghitung penerimaan}
+Empat penghitung (masuk, diterima, ditolak, duplikat) disimpan per jam per
+perangkat. Karena keranjangnya per jam, rantai laporan hanya menghitung jam yang
+seluruhnya berada di dalam periode; dengan begitu angka tidak bercampur dengan
+pesan di luar periode dan tidak berubah antarjalan (prasyarat T-REP-02).
+
+% =====================================================================
 \section{Dasbor}
-% D1--D6; tangkapan layar HANYA di lampiran sebagai bukti antarmuka.
+Dasbor (\url{http://85.211.192.117:8081}) adalah alat operasional, bukan sumber
+angka laporan. Tangkapan layarnya ada di Lampiran~\ref{lamp:tangkapan}.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \textbf{D1}: tiga keadaan perangkat dari \texttt{state/online}: daring,
+  luring terberitahu (\texttt{alasan: shutdown}), dan hilang kontak (pesan wasiat,
+  \texttt{alasan: will}); waktu pesan wasiat memakai waktu terima karena muatannya
+  disusun saat perangkat menyambung.
+\item \textbf{D2}: versi firmware diambil dari telemetri terakhir, bukan dari registri unggahan.
+\item \textbf{D3}: deret hasil inferensi per perangkat dengan penyaring rentang waktu; data sintetis tersembunyi secara bawaan.
+\item \textbf{D4}: kemajuan kampanye OTA per perangkat: keadaan, potongan diterima, lama di keadaan itu, dan penanda mandek.
+\item \textbf{D5}: empat penghitung penerimaan beserta lajunya dan isi surat mati.
+\item \textbf{D6}: alarm aktif (belum diakui dan dalam 10 menit terakhir) dan riwayatnya.
+\end{itemize}
+Endpoint yang mengubah keadaan (unggah firmware, kampanye, pendaftaran perangkat,
+pengakuan alarm) mensyaratkan token admin.
 
+% =====================================================================
 \section{Server OTA}
-% Registri, manifes, pemotongan, pengendalian laju, kirim ulang, deteksi mandek.
+Registri menyimpan setiap biner dengan versi, kode versi monoton
+($\mathrm{MAJOR}\times 10^4 + \mathrm{MINOR}\times 10^2 + \mathrm{PATCH}$),
+SHA-256, ukuran, tanggal unggah, catatan perubahan, dan kanal. Firmware bertanda
+\texttt{-failtest} hanya boleh masuk kanal \texttt{uji} dan hanya dapat dipakai
+kampanye uji. Sebelum menerbitkan manifes, server memastikan berkas di disk masih
+identik dengan SHA-256 di registri.
 
+Setelah perangkat melaporkan \texttt{DOWNLOADING}, server memotong biner dan
+menerbitkan potongan dengan laju terkendali. Potongan yang belum di-ack atau
+di-ack gagal dikirim ulang, paling banyak tiga putaran dengan jeda 5 detik.
+Pemindai berkala menandai perangkat \emph{mandek} (Tabel~\ref{tab:mandek}).
+Untuk T-OTA-02, -06, dan -07 server dapat membangkitkan kampanye uji
+(\texttt{hash\_salah}, \texttt{turun\_versi}, \texttt{potongan\_ganda}).
+
+\begin{table}[htbp]\centering\small
+\caption{Aturan deteksi perangkat mandek (\berkasK{platform/ota_server/mod.rs}, fungsi \texttt{mandek}).}\label{tab:mandek}
+\begin{tabular}{@{}ll@{}}\toprule Keadaan & Ditandai mandek bila \\ \midrule
+\texttt{DOWNLOADING} & tanpa kemajuan $>$ 60 s, atau total $>$ \texttt{timeout\_unduh\_s} + 30 s \\
+\texttt{SELF\_TEST} & $>$ \texttt{timeout\_self\_test\_s} + 30 s \\
+\texttt{REBOOTING} & $>$ \texttt{timeout\_self\_test\_s} + 60 s \\
+lainnya & $>$ 120 s \\
+\bottomrule\end{tabular}
+\end{table}
+
+% =====================================================================
 \section{Statistik dan Laporan Otomatis}
-% Rantai jalankan.sh, enam kelompok statistik, aturan uji hipotesis,
-% pencegahan penyuntikan templat, reproduktibilitas (hash stat.json).
+\subsection{Rantai satu perintah}
+\texttt{laporan\_otomatis/jalankan.sh <awal> <akhir>} menjalankan: kueri
+tersimpan (\berkas{query/*.sql}, hash dicatat di \berkas{dat/kueri_manifes.json})
+$\rightarrow$ statistik (\berkas{hasil/stat.json} beserta hash) $\rightarrow$
+gnuplot $\rightarrow$ \berkas{nilai.tex} $\rightarrow$ pdflatex. Templat LaTeX
+tidak memuat angka; seluruh angka berasal dari \berkas{nilai.tex}.
 
-\section{Pengujian dan Bukti}
-% Rujuk dok/matriks_pengujian_5C.md; sebut nama berkas bukti setiap angka.
+\subsection{Pencegahan penyuntikan}
+Teks dari perangkat tidak pernah menjadi kode. Lapis pertama adalah skema:
+medan teks yang tampil (\texttt{label}, \texttt{model\_id},
+\texttt{reset\_reason}) dibatasi pola karakter yang diizinkan. Lapis kedua,
+teks bebas (\texttt{pesan} alarm) dibersihkan dengan daftar karakter yang
+diizinkan, dan hanya versi bersih yang ditampilkan. Lapis ketiga, setiap teks
+disandikan untuk LaTeX di \berkas{tools/bangkit_nilai.py}. pdflatex dijalankan
+dengan \texttt{-no-shell-escape}, akses berkas \texttt{openin\_any=p}, batas
+waktu, dan di direktori kerja sementara. Label pada gambar gnuplot berasal dari
+indeks buatan platform (P1, L1, G1), bukan dari teks muatan.
 
+\subsection{Metode statistik}
+Pembandingan antarperangkat (kelompok 6 Tabel 12.1) memakai uji chi-kuadrat
+independensi perangkat~$\times$~label untuk klasifikasi dan uji Kruskal--Wallis
+untuk regresi, masing-masing atas perangkat yang menjalankan firmware dan mode
+yang sama. Ukuran efek berturut-turut Cram\'er $V$ dan $\varepsilon^2$.
+Karena deret hasil inferensi berkorelasi dalam waktu, asumsi kemandirian tidak
+terpenuhi pada data asli; dampaknya dikurangi dengan penjarangan (satu dari
+setiap \penjaranganTiap{} pengamatan) dan selang kepercayaan 95\,\% dihitung dengan
+bootstrap blok berbenih tetap. Banyaknya pembandingan dikoreksi Bonferroni.
+Nilai $p$ besar tidak disimpulkan sebagai ``tidak ada perbedaan''.
+
+\subsection{Reproduktibilitas}
+\texttt{stat.json} tidak memuat waktu pembangkitan, kuncinya terurut, dan
+bootstrap memakai benih tetap. Dua jalan atas periode yang sama di server
+menghasilkan \texttt{stat.json} yang identik byte demi byte
+(\belum{hash dua jalan resmi, berkas \berkas{hasil/stat_*.json.sha256}}).
+Hash PDF dapat berbeda karena PDF memuat waktu pembangkitan.
+
+% =====================================================================
+\section{Pengujian}
+\subsection{Uji fungsional platform}
+Uji dengan muatan buatan dijalankan di server platform pada 8 Desember 2026.
+Seluruh muatannya bertanda \texttt{synthetic: true}.
+
+\begin{table}[htbp]\centering\small
+\caption{Ringkasan uji fungsional di server. Rincian status setiap kode uji ada di \berkasK{dok/matriks_pengujian_5C.md}.}
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}X>{\raggedright\arraybackslash}p{5.4cm}@{}}\toprule Uji & Hasil & Berkas bukti \\ \midrule
+T-ING-01..05, T-SEC-01/02 & 12/12 kasus lulus (termasuk 4 kasus tambahan) & \berkas{hasil/server_20261208/uji_penolakan.log} \\
+T-MQTT-04 & 300 pesan unik, 40 duplikat sengaja, 1 pemutusan paksa $\rightarrow$ 300 baris & \berkas{hasil/server_20261208/bukti_dedup.log} \\
+Server OTA (simulator) & 8/8 skenario: berhasil, hash salah, unduhan putus, uji mandiri gagal, boot gagal, turun versi, potongan ganda, mandek & \berkas{hasil/server_20261208/sim_ota_ringkasan.log} \\
+T-REP-01, T-SEC-02/03 & satu perintah, 0 galat pdflatex, tidak ada perintah tereksekusi & \berkas{hasil/server_20261208/laporan/log_pembangkitan_*.txt} \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\subsection{Uji integrasi bersama 5A}
+\begin{table}[htbp]\centering\small
+\caption{Uji integrasi I1--I6.}
+\begin{tabularx}{\textwidth}{@{}llX@{}}\toprule Kode & Status & Bukti \\ \midrule
+I1 kontrak & \belum{status} & \berkas{kontrak/berita_acara_integrasi_I1_*.md} \\
+I2 telemetri 30 menit & \belum{status} & berita acara I2, \berkas{hasil/rekaman_I2.jsonl} \\
+I3 OTA berhasil & \belum{status} & berita acara I3, \berkas{hasil/ota_status_T-OTA-01.log} \\
+I4 OTA gagal + rollback & \belum{status} & berita acara I4 \\
+I5 laporan PDF data asli & \belum{status} & \berkas{hasil/laporan_*.pdf} \\
+I6 ketahanan & \belum{status} & berita acara I6 \\
+\bottomrule\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Hasil Pengamatan Periode Integrasi}
+Bagian ini berisi angka dari jalan resmi rantai laporan atas periode
+\periodeAwal{} sampai \periodeAkhir{} (data sintetis dikecualikan).
+
+\textbf{Kesehatan penerimaan.} \pesanMasuk{} pesan masuk, \pesanDiterima{}
+diterima, \pesanDitolak{} ditolak, \pesanDuplikat{} duplikat dibuang; laju
+penolakan \lajuPenolakan\,\%.
+\gambarResmi{penerimaan_jam}{Pesan per jam menurut hasil penerimaan.}{gbr:penerimaan}
+
+\textbf{Kelatenan ujung ke ujung} (baris \texttt{ts\_sync} benar, $n = \latensiN$):
+median \latensiMedian{}\,ms, p95 \latensiPsembilanlima{}\,ms, maksimum \latensiMaks{}\,ms.
+\gambarResmi{latensi_cdf}{Distribusi kumulatif kelatenan ujung ke ujung.}{gbr:latensi}
+
+\textbf{Kampanye OTA.} \jumlahKampanye{} kampanye, \otaBerhasil{} berhasil,
+\otaGagal{} gagal sebelum boot, \otaRollback{} rollback.
+\gambarResmi{ota_timeline}{Diagram waktu kampanye OTA.}{gbr:ota}
+
+\textbf{Pembandingan antarperangkat.} \teksPembandingan
+
+\belum{pembahasan: apa arti angka-angka di atas, termasuk selisih jumlah pesan terbit 5A vs baris tersimpan 5C}
+
+% =====================================================================
 \section{Keterbatasan dan Butir Belum Selesai}
-% Wajib ada, termasuk daftar [PERLU VERIFIKASI] beserta alasannya.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Broker belum memakai TLS; lalu lintas MQTT dan dasbor masih tanpa enkripsi. \isi{perbarui bila TLS/HTTPS terpasang}
+\item Angka laju, ukuran muatan, dan ukuran potongan OTA adalah nilai kontrak; ketahanan broker pada laju itu baru diuji dengan satu perangkat sungguhan dan tiga perangkat tiruan.
+\item Uji volume basis data (T-DB-03) \isi{status}.
+\item Model yang diuji pada mode replay hanya mencerminkan dataset UCI; akurasinya tidak sama dengan kemampuan mengenali gas nyata (Bagian 8.2 panduan).
+\item \isi{butir lain yang belum selesai}
+\end{itemize}
 
+\paragraph{Pernyataan bertanda [PERLU VERIFIKASI].}
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Potongan 2048 byte (±3 KB per pesan) muat di penyangga MQTT firmware 5A
+  (12288 byte menurut kode 5A) --- \isi{terverifikasi pada I3 atau belum}.
+\item Rollback saat firmware baru gagal boot (T-OTA-05) bergantung pada dukungan
+  \emph{app rollback} di bootloader papan 5A --- \isi{hasil pemeriksaan 5A}.
+\end{itemize}
+
+% =====================================================================
 \section{Pernyataan Integritas}
 \begin{enumerate}[leftmargin=*]
-\item Pembagian kerja yang sebenarnya: [ISI].
-\item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat; berkas sumbernya dicantumkan.
-\item Pekerjaan yang belum selesai: [ISI].
-\item Pernyataan bertanda [PERLU VERIFIKASI] dan alasannya: [ISI].
-\item Arsip tidak memuat kredensial maupun kunci privat. Rahasia yang pernah ter-commit di riwayat proyek lama telah diganti pada [ISI TANGGAL].
+\item Pembagian kerja yang sebenarnya tercantum pada Bab 2.
+\item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat; berkas sumbernya disebut di samping angkanya atau di keterangan gambar.
+\item Pekerjaan yang belum selesai tercantum pada Bab 10.
+\item Pernyataan bertanda [PERLU VERIFIKASI] dan alasannya tercantum pada Bab 10.
+\item Arsip tidak memuat kredensial maupun kunci privat. Rahasia yang pernah ter-commit di riwayat proyek lama telah ditangani: kata sandi MySQL dan MQTT akun \texttt{enose} diganti pada 8 Desember 2026; token ThingsBoard di berkas PoC \isi{status konfirmasi 5A}.
 \end{enumerate}
+Alat bantu AI dipakai dalam penyusunan kode dan dokumen ini; setiap anggota telah
+memeriksa dan dapat menjelaskan bagian yang menjadi tanggung jawabnya.
+
 \medskip
 Tanda tangan seluruh anggota: \rule{0.6\textwidth}{0.4pt}
 
 \nocite{*}
 \bibliographystyle{plainnat}
 \bibliography{referensi}
+
+\appendix
+\section{Tangkapan Layar Dasbor}\label{lamp:tangkapan}
+\belum{tangkapan D1--D6 dari \berkas{tangkapan_dasbor/}, tanpa alamat internal atau kredensial}
+
 \end{document}
