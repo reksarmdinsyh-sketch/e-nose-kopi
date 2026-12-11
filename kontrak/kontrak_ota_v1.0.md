@@ -32,15 +32,15 @@ Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
 {
   "schema_version": "1.0",
   "campaign_id": "ota-20270115-01",
-  "device_id": "g07-b02",
+  "device_id": "g07-b01",
   "ts": "2027-01-15T08:30:00Z",
   "fw_version": "1.2.0",
   "fw_version_code": 10200,
   "fw_sha256": "<64 heksadesimal>",
   "fw_size_byte": 1048576,
   "fw_crc32": 3735928559,
-  "chunk_size_byte": 1024,
-  "chunk_count": 1024,
+  "chunk_size_byte": 2048,
+  "chunk_count": 512,
   "chunk_encoding": "base64",
   "min_fw_version_code": 0,
   "allow_downgrade": false,
@@ -64,11 +64,11 @@ Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
 
 `fw_version_code` diusulkan = `MAJOR×10000 + MINOR×100 + PATCH` (mis. `1.2.0` → `10200`).
 
-**Nilai usulan 5C:** `chunk_size_byte = 1024` (base64 ≈ 1,4 KB per pesan),
+**Nilai yang diusulkan:** `chunk_size_byte = 2048` (usulan 5A; base64 ≈ 2,7 KB, ±3 KB per pesan),
 laju 20 potongan/detik per perangkat, `timeout_unduh_s = 300`,
 `timeout_self_test_s = 60`. Firmware 5A Kelompok 7 memakai penyangga MQTT
 12288 byte (`MQTT_BUF_SIZE`, `firmware/src/main.rs` repo Coffee-Enose-IoT-Project),
-jadi satu pesan potongan (±1,5 KB) diperkirakan muat; belum diuji di papan.
+jadi satu pesan potongan (±3 KB) diperkirakan muat; belum diuji di papan.
 
 ## 3. Potongan (`ota/chunk`, diterbitkan 5C, QoS 1)
 
@@ -76,9 +76,9 @@ jadi satu pesan potongan (±1,5 KB) diperkirakan muat; belum diuji di papan.
 {
   "schema_version": "1.0",
   "campaign_id": "ota-20270115-01",
-  "device_id": "g07-b02",
+  "device_id": "g07-b01",
   "seq": 0,
-  "total": 1024,
+  "total": 512,
   "data": "<base64>",
   "chunk_sha256": "<64 heksadesimal, hash byte mentah potongan ini>"
 }
@@ -100,8 +100,8 @@ jadi satu pesan potongan (±1,5 KB) diperkirakan muat; belum diuji di papan.
 ```json
 {
   "schema_version": "1.0",
-  "device_id": "g07-b02",
-  "msg_id": "g07-b02-ack-000123",
+  "device_id": "g07-b01",
+  "msg_id": "g07-b01-ack-000123",
   "ts": "2027-01-15T08:30:01Z",
   "ts_sync": true,
   "uptime_ms": 123456,
@@ -122,8 +122,8 @@ yang belum di-ack atau yang `chunk_hash_cocok = false`, maksimum **3 putaran**
 ```json
 {
   "schema_version": "1.0",
-  "device_id": "g07-b02",
-  "msg_id": "g07-b02-ota-000000001",
+  "device_id": "g07-b01",
+  "msg_id": "g07-b01-ota-000000001",
   "ts": "2027-01-15T08:30:00Z",
   "ts_sync": true,
   "uptime_ms": 0,
@@ -133,7 +133,7 @@ yang belum di-ack atau yang `chunk_hash_cocok = false`, maksimum **3 putaran**
   "state_sebelumnya": "OFFERED",
   "alasan": null,
   "chunk_diterima": 0,
-  "chunk_total": 1024,
+  "chunk_total": 512,
   "fw_version_berjalan": "1.1.0",
   "fw_version_sasaran": "1.2.0",
   "slot_aktif": "A",

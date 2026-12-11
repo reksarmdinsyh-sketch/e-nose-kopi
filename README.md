@@ -17,7 +17,7 @@ dan laporan PDF otomatis dengan gnuplot + LaTeX.
 |---|---|
 | Kelas / kelompok | 5C / Kelompok 7 |
 | Pasangan 5A | Kelompok 7 — repo `Coffee-Enose-IoT-Project` |
-| Tenant / perangkat | `kel-07` / `g07-b02` (device 2, batch 2) — menunggu persetujuan 5A di M2 |
+| Tenant / perangkat | `kel-07` / `g07-b01` (device 1) — menunggu persetujuan 5A di M2 |
 | Anggota dan pembagian kerja **yang sebenarnya** | [ISI: nama — bagian yang dikerjakan] |
 
 ## 2. Perintah tunggal
@@ -71,11 +71,11 @@ Hash kueri dicatat di `dat/kueri_manifes.json`.
 ## 5. Butir yang belum selesai (status terbuka)
 
 - [ ] Kontrak MQTT/OTA v1.0 baru berupa **draf usulan 5C**; belum disepakati 5A (M2).
-- [x] Tenggat laporan: **18 Desember 2026**. Tenant `kel-07`, perangkat `g07-b02`; broker = Mosquitto di VM Azure kelompok (boleh dipakai ulang, dikonfirmasi dosen).
+- [x] Tenggat laporan: **18 Desember 2026**. Tenant `kel-07`, perangkat `g07-b01`; broker = Mosquitto di VM Azure kelompok (boleh dipakai ulang, dikonfirmasi dosen).
 - [ ] Firmware 5A masih memakai topik/OTA ThingsBoard dan belum memuat model; perlu disesuaikan ke kontrak v1.0.
 - [x] Platform berjalan di VM Azure (port 8081, layanan `iot5-platform`) sejak 8 Des 2026.
       Bukti uji server (data sintetis): `hasil/server_20261208/`.
-- [ ] Belum ada data dari papan ESP32-S3 5A (`g07-b02` belum mengirim).
+- [ ] Belum ada data dari papan ESP32-S3 5A (`g07-b01` belum mengirim).
 - [ ] T-OTA-01..07 yang dinilai harus dibuktikan pada papan 5A (sisi 5C sudah diuji
       dengan simulator klien, lihat `hasil/contoh_sandbox/sim_ota_*.log`).
 - [ ] Uji integrasi I1–I6 dan berita acara belum dilaksanakan.
@@ -86,7 +86,7 @@ Hash kueri dicatat di `dat/kueri_manifes.json`.
 
 | Pernyataan | Mengapa belum dapat diverifikasi |
 |---|---|
-| Ukuran potongan OTA 1024 byte (≈1,4 KB base64) muat di penyangga klien MQTT firmware 5A | Dari kode 5A (`MQTT_BUF_SIZE` 12288 byte) diperkirakan muat, tetapi belum diuji di papan |
+| Ukuran potongan OTA 2048 byte (≈2,7 KB base64) muat di penyangga klien MQTT firmware 5A | Dari kode 5A (`MQTT_BUF_SIZE` 12288 byte) diperkirakan muat, tetapi belum diuji di papan |
 | Laju 20 potongan/detik tidak membebani broker produksi | Baru diuji di broker lokal sandbox |
 | Pola ACL `iot5/+/%u/...` berlaku seperti diharapkan pada versi Mosquitto server | Belum diterapkan di server |
 

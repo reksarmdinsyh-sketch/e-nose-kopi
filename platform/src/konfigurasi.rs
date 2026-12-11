@@ -76,7 +76,7 @@ impl Konfigurasi {
             alarm_aktif_menit: angka("ALARM_AKTIF_MENIT", 10),
             fw_dir: env::var("FW_DIR").unwrap_or_else(|_| "data_firmware".into()),
             batas_firmware_byte: angka("BATAS_FIRMWARE_BYTE", 8 * 1024 * 1024),
-            ota_chunk_size_byte: angka("OTA_CHUNK_SIZE_BYTE", 1024),
+            ota_chunk_size_byte: angka("OTA_CHUNK_SIZE_BYTE", 2048),
             ota_laju_chunk_per_s: angka("OTA_LAJU_CHUNK_PER_S", 20).max(1),
             ota_timeout_unduh_s: angka("OTA_TIMEOUT_UNDUH_S", 300),
             ota_timeout_self_test_s: angka("OTA_TIMEOUT_SELF_TEST_S", 60),
