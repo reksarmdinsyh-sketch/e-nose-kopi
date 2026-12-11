@@ -1,7 +1,10 @@
-# /etc/mosquitto/iot5_acl — daftar hak akses (Bagian 9.5 dan 17.2 panduan).
-# Kata sandi TIDAK ada di berkas ini; dibuat dengan buat_pengguna_mqtt.sh.
+# /etc/mosquitto/iot5_acl — daftar hak akses broker (Bagian 9.5 dan 17.2 panduan).
+# Kata sandi TIDAK ada di berkas ini. Dipasang dengan: sudo bash deploy/mosquitto/pasang_acl.sh
+#
+# Aturan: tiap akun hanya boleh menyentuh ruang namanya sendiri. Hanya
+# identitas server OTA yang boleh menerbitkan ke ota/offer dan ota/chunk.
 
-# --- identitas platform ---
+# ---------- platform 5C ----------
 user iot5-platform-ingest
 topic read iot5/+/+/telemetry/#
 topic read iot5/+/+/event/#
@@ -18,9 +21,79 @@ topic write iot5/+/+/ota/chunk
 user iot5-pencatat
 topic read iot5/#
 
-# --- perangkat: username = device_id ---
+# Alat uji 5C (penerbit tiruan, uji penolakan/dedup, simulator OTA): hanya di
+# tenant kel-07, berperan sebagai perangkat (TIDAK boleh menerbitkan offer/chunk).
+user iot5-uji
+topic write iot5/kel-07/+/telemetry/#
+topic write iot5/kel-07/+/event/#
+topic write iot5/kel-07/+/state/#
+topic write iot5/kel-07/+/ota/status
+topic write iot5/kel-07/+/ota/ack
+topic read  iot5/kel-07/+/ota/offer
+topic read  iot5/kel-07/+/ota/chunk
+
+# ---------- sistem lama E-Nose Kopi (dibiarkan bekerja sampai dimatikan) ----------
+# Dibatasi ke ruang nama lama enose/#; tidak punya akses ke iot5/#.
+user enose
+topic readwrite enose/#
+
+user k01
+topic readwrite enose/#
+
+user k02
+topic readwrite enose/#
+
+user k03
+topic readwrite enose/#
+
+user k04
+topic readwrite enose/#
+
+user k05
+topic readwrite enose/#
+
+user k06
+topic readwrite enose/#
+
+user k07
+topic readwrite enose/#
+
+user k08
+topic readwrite enose/#
+
+user k09
+topic readwrite enose/#
+
+user k10
+topic readwrite enose/#
+
+user k11
+topic readwrite enose/#
+
+user k12
+topic readwrite enose/#
+
+user k13
+topic readwrite enose/#
+
+user k14
+topic readwrite enose/#
+
+user k15
+topic readwrite enose/#
+
+user k16
+topic readwrite enose/#
+
+user k17
+topic readwrite enose/#
+
+user k18
+topic readwrite enose/#
+
+# ---------- perangkat (username = device_id, mis. g07-b01) ----------
 # %u diganti username. Tenant pada pola dibiarkan '+'; platform menolak
-# pesan yang tenant topiknya berbeda dari tenant terdaftar (V5b).
+# pesan yang tenant topiknya berbeda dari tenant terdaftar (aturan V5b).
 pattern write iot5/+/%u/telemetry/#
 pattern write iot5/+/%u/event/#
 pattern write iot5/+/%u/state/online
