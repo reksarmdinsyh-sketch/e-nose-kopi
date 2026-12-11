@@ -45,7 +45,7 @@ Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
   "min_fw_version_code": 0,
   "allow_downgrade": false,
   "timeout_unduh_s": 300,
-  "timeout_self_test_s": 60,
+  "timeout_self_test_s": 90,
   "catatan": "teks pendek dari registri, sudah dibersihkan"
 }
 ```
@@ -66,7 +66,8 @@ Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
 
 **Nilai yang diusulkan:** `chunk_size_byte = 2048` (usulan 5A; base64 ≈ 2,7 KB, ±3 KB per pesan),
 laju 20 potongan/detik per perangkat, `timeout_unduh_s = 300`,
-`timeout_self_test_s = 60`. Firmware 5A Kelompok 7 memakai penyangga MQTT
+`timeout_self_test_s = 90` (usulan 5A: sambung Wi-Fi + MQTT setelah boot
+butuh 30–40 s, sehingga 60 s terlalu mepet). Firmware 5A Kelompok 7 memakai penyangga MQTT
 12288 byte (`MQTT_BUF_SIZE`, `firmware/src/main.rs` repo Coffee-Enose-IoT-Project),
 jadi satu pesan potongan (±3 KB) diperkirakan muat; belum diuji di papan.
 
@@ -201,7 +202,11 @@ perangkat bertanda `tiruan`, dan tercatat jelas di registri.
 - Hak terbit ke `ota/offer` dan `ota/chunk` hanya untuk identitas server OTA (ACL broker).
 - Hash SHA-256 seluruh biner diperiksa sebelum slot ditandai dapat di-boot.
 - Nomor versi monoton; penurunan hanya dengan `allow_downgrade = true`.
-- TLS bila broker menyediakannya.
+- **TLS tidak dipakai pada v1.0** (keputusan bersama 5A–5C): firmware Rust no_std
+  5A belum memiliki tumpukan TLS dan pemasangannya tidak sempat sebelum tenggat.
+  Panduan mewajibkan TLS "bila broker menyediakannya". Risiko lalu lintas tanpa
+  enkripsi dikurangi dengan akun per perangkat + ACL, dan dicatat sebagai
+  keterbatasan di laporan kedua kelas.
 - Tanda tangan asimetris tidak diwajibkan pada v1.0 (nilai tambah bila diterapkan).
 
 ## 10. Riwayat versi

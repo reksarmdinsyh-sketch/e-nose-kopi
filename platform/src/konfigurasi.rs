@@ -79,7 +79,7 @@ impl Konfigurasi {
             ota_chunk_size_byte: angka("OTA_CHUNK_SIZE_BYTE", 2048),
             ota_laju_chunk_per_s: angka("OTA_LAJU_CHUNK_PER_S", 20).max(1),
             ota_timeout_unduh_s: angka("OTA_TIMEOUT_UNDUH_S", 300),
-            ota_timeout_self_test_s: angka("OTA_TIMEOUT_SELF_TEST_S", 60),
+            ota_timeout_self_test_s: angka("OTA_TIMEOUT_SELF_TEST_S", 90),
             ota_maks_putaran: angka("OTA_MAKS_PUTARAN", 3).max(1),
             ota_jeda_putaran_s: angka("OTA_JEDA_PUTARAN_S", 5),
         })

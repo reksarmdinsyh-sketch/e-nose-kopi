@@ -159,12 +159,12 @@ Butir yang dikosongkan panduan disepakati bersama 5A pada M2
 \caption{Nilai kontrak yang disepakati.}
 \begin{tabularx}{\textwidth}{@{}lX@{}}\toprule Butir & Nilai \\ \midrule
 Pola topik & \texttt{iot5/kel-07/g07-b01/\{kategori\}/\{subtopik\}} \\
-Broker & \texttt{85.211.192.117}, port 1883; satu akun per papan \\
+Broker & \texttt{85.211.192.117}, port 1883 tanpa TLS; satu akun per papan + ACL \\
 Laju kirim & inference $\le$ 1/s; raw $\le$ 10/s (QoS 0); health 1/menit; alarm jeda $\ge$ 10 s per jenis \\
 Ukuran muatan maksimum & 4096 byte \\
-Jenis alarm & \texttt{sensor\_di\_luar\_rentang}, \texttt{ambang\_gas}, \texttt{pemanasan\_belum\_selesai}, \texttt{heap\_rendah}, \texttt{publish\_gagal\_beruntun} \\
+Jenis alarm & \texttt{sensor\_di\_luar\_rentang}, \texttt{ambang\_gas}, \texttt{pemanasan\_belum\_selesai}, \texttt{heap\_rendah}, \texttt{publish\_gagal\_beruntun}, \texttt{inferensi\_lambat} \\
 Potongan OTA & 2048 byte, base64, 20 potongan/s, satu \texttt{ota/ack} per potongan, maks.\ 3 putaran kirim ulang \\
-Batas waktu OTA & unduh 300 s; uji mandiri 60 s \\
+Batas waktu OTA & unduh 300 s; uji mandiri 90 s (usulan 5A: sambung Wi-Fi + MQTT 30--40 s) \\
 \bottomrule\end{tabularx}
 \end{table}
 
@@ -367,7 +367,7 @@ median \latensiMedian{}\,ms, p95 \latensiPsembilanlima{}\,ms, maksimum \latensiM
 % =====================================================================
 \section{Keterbatasan dan Butir Belum Selesai}
 \begin{itemize}[leftmargin=*,itemsep=0pt]
-\item Broker belum memakai TLS; lalu lintas MQTT dan dasbor masih tanpa enkripsi. \isi{perbarui bila TLS/HTTPS terpasang}
+\item Broker tidak memakai TLS pada kontrak v1.0 (keputusan bersama 5A--5C karena firmware no\_std 5A belum memiliki tumpukan TLS); lalu lintas MQTT dan dasbor tanpa enkripsi. Mitigasi: akun per perangkat, ACL broker, login SSH hanya dengan kunci.
 \item Angka laju, ukuran muatan, dan ukuran potongan OTA adalah nilai kontrak; ketahanan broker pada laju itu baru diuji dengan satu perangkat sungguhan dan tiga perangkat tiruan.
 \item Uji volume basis data (T-DB-03) \isi{status}.
 \item Model yang diuji pada mode replay hanya mencerminkan dataset UCI; akurasinya tidak sama dengan kemampuan mengenali gas nyata (Bagian 8.2 panduan).

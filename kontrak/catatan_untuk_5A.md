@@ -150,15 +150,15 @@ Contoh mesin keadaan yang sudah berjalan (Python, untuk acuan logika):
 
 | # | Butir | Usulan |
 |---|---|---|
-| 1 | Broker, port | `85.211.192.117`, port **1883** (tanpa TLS) untuk masa uji; TLS port 8883 dipasang bila sempat, lalu 5A diberi `ca.crt` |
+| 1 | Broker, port | `85.211.192.117`, port **1883**, **tanpa TLS pada v1.0** (disepakati; dicatat sebagai keterbatasan). Akun per perangkat + ACL aktif |
 | 1 | Kredensial | satu akun per papan: username **`g07-b01`**, kata sandi dikirim lewat DM; disimpan 5A di `wifi_config.txt` (gitignore) |
 | 1 | `{tenant}` / `{device_id}` | **`kel-07`** / **`g07-b01`** (Kelompok 7, device 1) |
 | 2 | Laju kirim | `telemetry/inference` ≤ 1/detik · `telemetry/raw` ≤ 10/detik · `telemetry/health` 1/menit · `event/alarm` jeda min. 10 detik per `jenis` · `ota/status` saat transisi · `ota/ack` satu per potongan |
 | 2 | Ukuran JSON maks. | **4096 byte** (lebih besar → ditolak `terlalu_besar`); tidak berlaku untuk `ota/chunk` yang diterbitkan 5C |
-| 3 | Nilai `jenis` alarm | `sensor_di_luar_rentang`, `ambang_gas`, `pemanasan_belum_selesai`, `heap_rendah`, `publish_gagal_beruntun` — 5A boleh mengusulkan tambahan (mis. `ads1115_tidak_terdeteksi`, `dht22_gagal`); 5C menambahkannya ke skema |
+| 3 | Nilai `jenis` alarm | `sensor_di_luar_rentang`, `ambang_gas`, `pemanasan_belum_selesai`, `heap_rendah`, `publish_gagal_beruntun`, **`inferensi_lambat`** (usulan 5A, sudah masuk skema) |
 | 4 | `chunk_size_byte` | **2048 byte** (usulan 5A; ±3 KB per pesan, muat di penyangga MQTT 12288 byte) |
 | 4 | Aturan `ota/ack` | QoS 1, **satu ack per potongan**, tanpa pengumpulan; `diterima:false` atau `chunk_hash_cocok:false` → server kirim ulang; maks. 3 putaran, jeda 5 detik |
-| 4 | Batas waktu | `timeout_unduh_s` = **300**, `timeout_self_test_s` = **60** |
+| 4 | Batas waktu | `timeout_unduh_s` = **300**, `timeout_self_test_s` = **90** (usulan 5A, disetujui) |
 
 Tambahan yang juga perlu diputuskan:
 
