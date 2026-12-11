@@ -17,8 +17,8 @@ sesuai jalur yang diminta panduan. Yang berubah hanya **tujuan dan format pesan*
 | Bagian | Sekarang (ThingsBoard) | Menjadi (kontrak v1.0) |
 |---|---|---|
 | Broker | `thingsboard.cloud` | `85.211.192.117:1883` (TLS 8883 menyusul) |
-| Login MQTT | token ThingsBoard | username **`g07-b02`** + kata sandi (dikirim 5C secara pribadi, **bukan** di grup/repo) |
-| Topik telemetri | `v1/devices/me/telemetry` | `iot5/kel-07/g07-b02/telemetry/{raw,health,inference}` |
+| Login MQTT | token ThingsBoard | username **`g07-b01`** + kata sandi (dikirim 5C secara pribadi, **bukan** di grup/repo) |
+| Topik telemetri | `v1/devices/me/telemetry` | `iot5/kel-07/g07-b01/telemetry/{raw,health,inference}` |
 | Isi pesan | nilai sensor saja | + 9 medan wajib (lihat §3) |
 | QoS | 0 | `raw` 0; `inference`, `health`, `alarm`, `ota/*`, `state/online` 1 |
 | Daring/luring | — | `state/online` retained + **pesan wasiat (LWT)** |
@@ -35,8 +35,8 @@ sesuai jalur yang diminta panduan. Yang berubah hanya **tujuan dan format pesan*
 
 ```json
 "schema_version": "1.0",
-"device_id": "g07-b02",
-"msg_id": "g07-b02-<boot_count>-<penghitung>",
+"device_id": "g07-b01",
+"msg_id": "g07-b01-<boot_count>-<penghitung>",
 "ts": "2026-12-10T08:30:00Z",
 "ts_sync": true,
 "uptime_ms": 123456,
@@ -49,12 +49,12 @@ sesuai jalur yang diminta panduan. Yang berubah hanya **tujuan dan format pesan*
 - `ts` UTC berakhiran `Z`. Kalau jam belum sinkron (belum SNTP), kirim `"ts": "1970-01-01T00:00:00Z"` dan **`"ts_sync": false`**. Platform akan memakai waktu terima. Jangan mengirim waktu palsu.
 - `ota/status` dan `ota/ack` boleh tanpa `fw_version` dan `mode`.
 
-## 4. Contoh pesan untuk `g07-b02`
+## 4. Contoh pesan untuk `g07-b01`
 
-### `iot5/kel-07/g07-b02/telemetry/raw` (QoS 0, ≤ 10/detik; sekarang tiap 5 detik sudah cukup)
+### `iot5/kel-07/g07-b01/telemetry/raw` (QoS 0, ≤ 10/detik; sekarang tiap 5 detik sudah cukup)
 
 ```json
-{"schema_version":"1.0","device_id":"g07-b02","msg_id":"g07-b02-12-0000451","ts":"1970-01-01T00:00:00Z","ts_sync":false,"uptime_ms":61000,"fw_version":"1.0.0","mode":"live","synthetic":false,
+{"schema_version":"1.0","device_id":"g07-b01","msg_id":"g07-b01-12-0000451","ts":"1970-01-01T00:00:00Z","ts_sync":false,"uptime_ms":61000,"fw_version":"1.0.0","mode":"live","synthetic":false,
  "kanal":["s00","s01","s02","s03","s04","s05","s06","s07"],
  "nilai_adc":[11873,10422,9981,12210,8740,9312,10055,9500],
  "nilai_satuan":"LSB",
@@ -73,7 +73,7 @@ Urutan kanal (mohon dikonfirmasi ke wiring sebenarnya):
 juga mengirim tegangan, tambahkan medan `"tegangan_v":[...]`. Medan tambahan
 tidak membuat pesan ditolak.
 
-### `iot5/kel-07/g07-b02/telemetry/health` (QoS 1, 1/menit)
+### `iot5/kel-07/g07-b01/telemetry/health` (QoS 1, 1/menit)
 
 ```json
 {...9 medan wajib..., "heap_bebas_byte":152000, "rssi_dbm":-61, "reconnect_count":0,
@@ -82,14 +82,14 @@ tidak membuat pesan ditolak.
 
 `slot_aktif`: `get_currently_booted_partition()` dari esp-hal-ota, `0` → `"A"`, `1` → `"B"`.
 
-### `iot5/kel-07/g07-b02/state/online` (QoS 1, **retained**)
+### `iot5/kel-07/g07-b01/state/online` (QoS 1, **retained**)
 
 - Saat tersambung: `{...9 medan..., "status":"online","alasan":"boot","slot_aktif":"A"}`
 - **Pesan wasiat (LWT)** yang didaftarkan di `ClientConfig` rust-mqtt sebelum `connect`:
-  `{...9 medan..., "status":"offline","alasan":"will","slot_aktif":"A"}` dengan `msg_id` baru setiap sambungan (mis. `g07-b02-12-will-3`).
+  `{...9 medan..., "status":"offline","alasan":"will","slot_aktif":"A"}` dengan `msg_id` baru setiap sambungan (mis. `g07-b01-12-will-3`).
 - Sebelum memutus dengan sengaja: `{..., "status":"offline","alasan":"shutdown"}`.
 
-### `iot5/kel-07/g07-b02/telemetry/inference` (QoS 1, ≤ 1/detik) — setelah model ada
+### `iot5/kel-07/g07-b01/telemetry/inference` (QoS 1, ≤ 1/detik) — setelah model ada
 
 Klasifikasi:
 ```json
@@ -103,9 +103,9 @@ Regresi: `"label":null, "label_idx":null, "skor":null, "nilai":{"etilena":12.5,"
 
 ## 5. OTA dengan esp-hal-ota 0.4.1
 
-Server 5C menerbitkan **manifes** di `iot5/kel-07/g07-b02/ota/offer`, lalu,
+Server 5C menerbitkan **manifes** di `iot5/kel-07/g07-b01/ota/offer`, lalu,
 setelah perangkat melaporkan `DOWNLOADING`, **potongan** di `.../ota/chunk`
-(base64, 1024 byte mentah, 20 potongan/detik). Manifes juga membawa `fw_crc32`
+(base64, 2048 byte mentah, 20 potongan/detik). Manifes juga membawa `fw_crc32`
 supaya bisa langsung dipakai di `ota.ota_begin(fw_size_byte, fw_crc32)`.
 
 Karena `ota_write_chunk()` menulis **berurutan**, pakai cara "terima berurutan"
@@ -142,15 +142,27 @@ Contoh mesin keadaan yang sudah berjalan (Python, untuk acuan logika):
 
 ## 6. Cara mengecek sendiri
 
-- Dasbor 5C: **http://85.211.192.117:8081** → halaman *Perangkat* (`g07-b02` berubah dari "Belum diketahui" ke "Daring") dan *Penerimaan* → **Surat mati** menampilkan pesan yang ditolak beserta alasannya, mis. `medan_hilang: msg_id`.
+- Dasbor 5C: **http://85.211.192.117:8081** → halaman *Perangkat* (`g07-b01` berubah dari "Belum diketahui" ke "Daring") dan *Penerimaan* → **Surat mati** menampilkan pesan yang ditolak beserta alasannya, mis. `medan_hilang: msg_id`.
 - Dengan `mosquitto_sub` (akun dan kata sandi dari 5C):
-  `mosquitto_sub -h 85.211.192.117 -u g07-b02 -P '<sandi>' -t 'iot5/kel-07/g07-b02/#' -v`
+  `mosquitto_sub -h 85.211.192.117 -u g07-b01 -P '<sandi>' -t 'iot5/kel-07/g07-b01/#' -v`
 
-## 7. Yang perlu kita sepakati di M2
+## 7. Butir [ISI] yang disepakati di M2 (usulan 5C)
 
-- [ ] Tenant `kel-07` dan device_id `g07-b02`
-- [ ] Urutan kanal s00–s07 di atas
-- [ ] Laju: inference 1/detik, raw ≤ 10/detik, health 1/menit
-- [ ] Ukuran potongan 1024 byte dan 20 potongan/detik
+| # | Butir | Usulan |
+|---|---|---|
+| 1 | Broker, port | `85.211.192.117`, port **1883** (tanpa TLS) untuk masa uji; TLS port 8883 dipasang bila sempat, lalu 5A diberi `ca.crt` |
+| 1 | Kredensial | satu akun per papan: username **`g07-b01`**, kata sandi dikirim lewat DM; disimpan 5A di `wifi_config.txt` (gitignore) |
+| 1 | `{tenant}` / `{device_id}` | **`kel-07`** / **`g07-b01`** (Kelompok 7, device 1) |
+| 2 | Laju kirim | `telemetry/inference` ≤ 1/detik · `telemetry/raw` ≤ 10/detik · `telemetry/health` 1/menit · `event/alarm` jeda min. 10 detik per `jenis` · `ota/status` saat transisi · `ota/ack` satu per potongan |
+| 2 | Ukuran JSON maks. | **4096 byte** (lebih besar → ditolak `terlalu_besar`); tidak berlaku untuk `ota/chunk` yang diterbitkan 5C |
+| 3 | Nilai `jenis` alarm | `sensor_di_luar_rentang`, `ambang_gas`, `pemanasan_belum_selesai`, `heap_rendah`, `publish_gagal_beruntun` — 5A boleh mengusulkan tambahan (mis. `ads1115_tidak_terdeteksi`, `dht22_gagal`); 5C menambahkannya ke skema |
+| 4 | `chunk_size_byte` | **2048 byte** (usulan 5A; ±3 KB per pesan, muat di penyangga MQTT 12288 byte) |
+| 4 | Aturan `ota/ack` | QoS 1, **satu ack per potongan**, tanpa pengumpulan; `diterima:false` atau `chunk_hash_cocok:false` → server kirim ulang; maks. 3 putaran, jeda 5 detik |
+| 4 | Batas waktu | `timeout_unduh_s` = **300**, `timeout_self_test_s` = **60** |
+
+Tambahan yang juga perlu diputuskan:
+
+- [ ] Cara penulisan potongan: tulis ke offset `seq × chunk_size_byte` (kalimat Lampiran B.2) **atau** "terima berurutan" (kontrak OTA §3 cara 2) bila memakai `ota_write_chunk`
+- [ ] Urutan kanal s00–s07 (§4)
 - [ ] Tugas pemodelan 5A: **P1 / P2 / P3** → menentukan isi `telemetry/inference`
-- [ ] Siapa perwakilan kontrak dari masing-masing kelas (untuk tanda tangan v1.0)
+- [ ] Perwakilan kontrak masing-masing kelas (tanda tangan v1.0)

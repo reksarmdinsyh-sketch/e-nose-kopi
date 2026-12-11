@@ -6,7 +6,7 @@ Broker belum memakai TLS dan ACL (butir terbuka).
 
 **Semua data di sini SINTETIS**: dibangkitkan penerbit tiruan (`t07-b01`, `t07-b02`),
 uji penolakan/dedup, dan simulator klien OTA (`t07-ota`). Semua muatan bertanda
-`"synthetic": true` dan perangkatnya berjenis `tiruan`. Papan 5A (`g07-b02`) belum
+`"synthetic": true` dan perangkatnya berjenis `tiruan`. Papan 5A (saat itu `g07-b02`, kemudian direvisi menjadi `g07-b01`) belum
 mengirim data. Bukti ini membuktikan perilaku **platform 5C** di server sungguhan;
 skenario T-OTA-01..07 yang dinilai tetap harus diulang dengan papan 5A.
 
