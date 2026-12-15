@@ -17,7 +17,7 @@ Kampanye OTA berhasil pada papan sungguhan (T-OTA-01).
 | Riwayat `ota/status` | IDLE → OFFERED → DOWNLOADING → VERIFYING → READY_TO_BOOT → REBOOTING → SELF_TEST → CONFIRMED (tanpa celah keadaan) |
 | Keadaan papan setelahnya | `online` sejak 16:34:27 UTC (alasan `boot`), slot B, mode `replay` |
 | Rekaman | `hasil/ota_status_I3-T-OTA-01.log`, `hasil/registri_firmware.csv`; log serial papan disimpan 5A (direkam sampai ±16:53 UTC) |
-| Konfirmasi 5A | Unduhan 595/595 ±86 s, CONFIRMED pada detik ke-98; dasbor 5C menampilkan `g07-b01` daring dengan 1.1.0, slot B, inferensi tetap terkirim |
+| Konfirmasi 5A | Log serial cocok: … REBOOTING → slot B fw 1.1.0 → SELF_TEST → CONFIRMED. Unduhan 595/595 ±86 s, CONFIRMED pada detik ke-98; dasbor 5C menampilkan `g07-b01` daring dengan 1.1.0, slot B, inferensi tetap terkirim |
 
 ## Temuan
 
@@ -26,6 +26,7 @@ Kampanye OTA berhasil pada papan sungguhan (T-OTA-01).
 | 1 | Percobaan pertama (`ota-20261215-02`) mengirim biner **tiruan** 1.1.0 dari uji simulator 8 Des (60.000 B, 30 potongan) karena nomor versinya bentrok di registri. Papan **menolak dengan benar** (`FAILED`, `tulis_flash_gagal`; slot aktif 0.1.0 utuh). Perbaikan 5C: entri tiruan dipindah ke `<versi>-tiruan`, dan `kampanye_ota.py` kini menolak berjalan bila SHA-256 berkas berbeda dengan registri. Log: `hasil/ota_status_I3-percobaan-biner-tiruan.log` | 5C | selesai 15 Des |
 | 2 | Laju kirim server 20 potongan/s melebihi laju ack papan (±7–8/s), sehingga potongan yang masih antre dianggap hilang dan dikirim ulang: 1.116 kiriman untuk 595 potongan, memakai 3 dari 3 putaran. Tidak merusak (papan menulis ke offset), tetapi tanpa cadangan. Laju diturunkan menjadi 6 potongan/s (`OTA_LAJU_CHUNK_PER_S`) sebelum I4 | 5C | selesai 15 Des 16:37 UTC (`OTA_LAJU_CHUNK_PER_S=6`, platform di-restart) |
 | 3 | Deskriptor app ESP-IDF di biner berisi versi git `dd1f612-dirty` (dibangun dari kode yang belum di-commit) | 5A | selesai — kode disimpan di commit 5A `06ab8c1` (15 Des) |
+| 4 | Manifes mengirim `timeout_self_test_s = 60`, padahal kontrak OTA v1.0 = 90 (ditemukan 5A dari log serial). Penyebab: `/etc/iot5/platform.env` di VM dibuat 8 Des dari templat lama dan menimpa nilai bawaan kode (90). Uji tetap sah karena self-test papan selesai sebelum 60 s, tetapi nilai tidak sesuai kontrak. Perbaikan: nilai di VM disetel 90; `kampanye_ota.py` kini mencetak nilai manifes dan memberi peringatan bila berbeda dari kontrak | 5C | [ISI: selesai setelah platform.env diperbaiki] |
 
 ## Butir belum selesai
 

@@ -17,6 +17,7 @@ Kampanye OTA gagal yang disengaja, diikuti rollback otomatis, pada papan sungguh
 | Riwayat `ota/status` | IDLE → OFFERED → DOWNLOADING → VERIFYING → READY_TO_BOOT → REBOOTING → SELF_TEST → **ROLLED_BACK (`self_test_gagal`)** → **CONFIRMED (`rollback_selesai`)** |
 | Keadaan papan setelahnya | `online` sejak 16:43:25 UTC (alasan `boot`), firmware 1.1.0, slot B, mode `replay` |
 | Rekaman | `hasil/ota_status_I4-T-OTA-04.log`, `hasil/registri_firmware.csv`; log serial papan disimpan 5A |
+| Konfirmasi 5A (log serial) | REBOOTING → slot A fw 1.2.0-failtest → SELF_TEST → ROLLED_BACK (self_test_gagal) → kembali ke slot B fw 1.1.0 → CONFIRMED (rollback_selesai) — cocok dengan catatan 5C |
 
 ## Temuan
 
@@ -24,10 +25,10 @@ Kampanye OTA gagal yang disengaja, diikuti rollback otomatis, pada papan sungguh
 |---|---|---|---|
 | 1 | Penurunan laju kirim ke 6 potongan/s terbukti: pengiriman ulang turun dari 1.116 kiriman / 3 putaran (I3) menjadi 595 kiriman / 1 putaran | 5C | selesai |
 | 2 | Deskriptor app ESP-IDF di biner masih `dd1f612-dirty` dengan waktu build yang sama dengan biner 1.1.0 (12 Des 01:13:56); versi yang menentukan tetap `fw_version` di muatan MQTT, yang benar (`1.2.0-failtest`) | 5A | catatan, tidak memengaruhi uji |
+| 3 | Manifes mengirim `timeout_self_test_s = 60`, padahal kontrak OTA v1.0 = 90 (ditemukan 5A dari log serial). Penyebab: `/etc/iot5/platform.env` di VM dibuat 8 Des dari templat lama dan menimpa nilai bawaan kode (90). Uji tetap sah karena self-test papan selesai sebelum 60 s, tetapi nilai tidak sesuai kontrak. Perbaikan: nilai di VM disetel 90; `kampanye_ota.py` kini mencetak nilai manifes dan memberi peringatan bila berbeda dari kontrak | 5C | [ISI: selesai setelah platform.env diperbaiki] |
 
 ## Butir belum selesai
 
-- Pencocokan dengan log serial 5A.
 - Nama peserta, tanda tangan, dan tangkapan dasbor Perangkat (1.1.0 setelah rollback).
 
 ## Tanda tangan

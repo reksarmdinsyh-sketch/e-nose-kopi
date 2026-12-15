@@ -121,6 +121,14 @@ def main():
         minta["timeout_self_test_s"] = a.timeout_self_test
     cid = api("/api/ota/kampanye", data=minta)["campaign_id"]
     print(f"kampanye {cid}: {a.versi} → {a.device}" + (f" [uji: {a.uji}]" if a.uji else ""))
+    # Nilai manifes vs kontrak OTA v1.0 §11 (platform.env lama bisa menimpa nilai bawaan)
+    k = api(f"/api/ota/kampanye/{cid}")["kampanye"]
+    print(f"manifes: chunk {k.get('chunk_size_byte')} B, timeout unduh {k.get('timeout_unduh_s')} s, "
+          f"self-test {k.get('timeout_self_test_s')} s")
+    for medan, nilai in (("chunk_size_byte", 2048), ("timeout_unduh_s", 300), ("timeout_self_test_s", 90)):
+        if k.get(medan) is not None and int(k[medan]) != nilai and not (a.timeout_unduh or a.timeout_self_test):
+            print(f"   PERINGATAN: {medan} = {k[medan]}, kontrak OTA v1.0 = {nilai} "
+                  f"(periksa /etc/iot5/platform.env: OTA_{medan.upper()})")
 
     mulai, terakhir, selesai_pada = time.time(), None, None
     while time.time() - mulai < a.tunggu:
