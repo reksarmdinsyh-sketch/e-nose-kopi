@@ -36,14 +36,13 @@ Kontrak diperiksa silang dan dibekukan; muatan contoh dari papan diurai platform
 | 1 | 1.372 pesan inferensi ditolak `nilai_tidak_diizinkan` karena titik di `label`. Pola dilonggarkan, pesan diproses ulang dari surat mati dengan waktu terima asli; penghitung penerimaan sengaja tidak diubah | 5C | selesai 15 Des |
 | 2 | Sandi MQTT `g07-b01` tidak cocok (papan dan laptop 5A ditolak `not authorised`); dibuat ulang, dikirim lewat DM, dicocokkan dengan sidik jari SHA-256 | 5C + 5A | selesai 15 Des |
 | 3 | Batas registri firmware 5C (8 MiB) lebih besar dari slot OTA papan (4 MiB) | 5C | selesai — `BATAS_FIRMWARE_BYTE` 4.194.304 |
-| 4 | Muatan 11 Des bertanda `"synthetic": true` dengan `sumber_cuplikan` `D1:sintetis:…`, padahal ketetapan I1 menyatakan papan selalu `false` | 5A | [ISI: periksa muatan 15 Des; bila masih `true`, perbaiki sebelum I2] |
+| 4 | Muatan 11 Des bertanda `"synthetic": true` dengan `sumber_cuplikan` `D1:sintetis:…`, padahal ketetapan I1 menyatakan papan selalu `false` | 5A | selesai — 15 Des: 2.495 baris inferensi `g07-b01` semuanya `synthetic = false`; tiga baris `true` hanya uji coba 11 Des |
 | 5 | Skrip uji 5A melaporkan "sukses" walau broker menolak (kode CONNACK tidak dicek) | 5A | disarankan: cek `reason_code == 0` |
 
 ## Butir belum selesai
 
 - SHA-256 biner firmware yang berjalan (dari 5A).
 - Nama peserta dan tanda tangan.
-- Temuan 4 dipastikan sebelum I2 (laporan resmi membuang `synthetic: true`).
 
 ## Tanda tangan
 

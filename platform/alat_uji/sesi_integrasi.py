@@ -138,7 +138,11 @@ def main():
     c.disconnect()
     rek.close()
     print(file=sys.stderr)
-    time.sleep(a.jeda_akhir)
+    try:  # Ctrl+C di sini tidak boleh membuang rekaman: ringkasan tetap ditulis
+        print(f"  menunggu platform {a.jeda_akhir:g} s, lalu menulis ringkasan…", file=sys.stderr)
+        time.sleep(a.jeda_akhir)
+    except KeyboardInterrupt:
+        print("  (jeda dilewati)", file=sys.stderr)
 
     # Bandingkan dengan basis data: baris yang DITERIMA platform selama jendela rekaman.
     db = sambung_db(a.db)

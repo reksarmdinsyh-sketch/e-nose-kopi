@@ -76,9 +76,17 @@ ubah kepala kontrak menjadi **v1.0 — dibekukan <tanggal>**.
 **mencatat jumlah pesan yang diterbitkan per topik** (penghitung di firmware
 atau log serial).
 
+Sesi panjang dijalankan di `tmux`, supaya tetap berjalan bila SSH putus atau
+laptop tidur (keluar dari tmux tanpa menghentikan: Ctrl+B lalu D; masuk lagi:
+`tmux attach -t i2`):
+
 ```bash
-python3 sesi_integrasi.py --kode I2 --durasi 1860      # 31 menit
+tmux new -s i2
+cd ~/iot5 && . .venv/bin/activate && set -a; . ~/.iot5_uji.env; . /etc/iot5/platform.env; set +a
+python3 platform/alat_uji/sesi_integrasi.py --kode I2 --durasi 1860      # 31 menit
 ```
+
+Selama sesi: jangan restart platform/broker dan jangan jalankan uji volume.
 
 Hasil: `hasil/sesi_I2_<stempel>/{rekaman.jsonl,ringkasan.md}` dan draf
 berita acara dengan kolom "tersimpan menurut 5C" sudah terisi. Kolom
