@@ -32,3 +32,7 @@ laporan_otomatis/nilai.tex
 # Arsip penyerahan (dibuat deploy/buat_arsip.sh, diunggah terpisah)
 IoT5_5C_07_M*.zip
 IoT5_5C_07_M*.sha256.txt
+
+# Lingkungan Python (VM / laptop)
+.venv/
+venv/

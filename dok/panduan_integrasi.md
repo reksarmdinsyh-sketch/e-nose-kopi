@@ -9,8 +9,16 @@ salinan repo `~/iot5`:
 
 ```bash
 cd ~/iot5 && git pull
+. ~/iot5/.venv/bin/activate                                    # paket Python (pymysql, paho, numpy, scipy)
 set -a; . ~/.iot5_uji.env; . /etc/iot5/platform.env; set +a   # kredensial: tidak pernah ditampilkan
 cd platform/alat_uji
+```
+
+Penyiapan sekali (bila `~/iot5/.venv` belum ada; Ubuntu 24.04 menolak `pip install` ke Python sistem):
+
+```bash
+sudo apt install -y python3-venv
+python3 -m venv ~/iot5/.venv && ~/iot5/.venv/bin/pip install -q -r ~/iot5/laporan_otomatis/requirements.txt
 ```
 
 | Butir | Nilai |
