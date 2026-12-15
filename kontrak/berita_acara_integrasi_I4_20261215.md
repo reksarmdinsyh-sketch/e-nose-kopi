@@ -25,7 +25,7 @@ Kampanye OTA gagal yang disengaja, diikuti rollback otomatis, pada papan sungguh
 |---|---|---|---|
 | 1 | Penurunan laju kirim ke 6 potongan/s terbukti: pengiriman ulang turun dari 1.116 kiriman / 3 putaran (I3) menjadi 595 kiriman / 1 putaran | 5C | selesai |
 | 2 | Deskriptor app ESP-IDF di biner masih `dd1f612-dirty` dengan waktu build yang sama dengan biner 1.1.0 (12 Des 01:13:56); versi yang menentukan tetap `fw_version` di muatan MQTT, yang benar (`1.2.0-failtest`) | 5A | catatan, tidak memengaruhi uji |
-| 3 | Manifes mengirim `timeout_self_test_s = 60`, padahal kontrak OTA v1.0 = 90 (ditemukan 5A dari log serial). Penyebab: `/etc/iot5/platform.env` di VM dibuat 8 Des dari templat lama dan menimpa nilai bawaan kode (90). Uji tetap sah karena self-test papan selesai sebelum 60 s, tetapi nilai tidak sesuai kontrak. Perbaikan: nilai di VM disetel 90; `kampanye_ota.py` kini mencetak nilai manifes dan memberi peringatan bila berbeda dari kontrak | 5C | [ISI: selesai setelah platform.env diperbaiki] |
+| 3 | Manifes mengirim `timeout_self_test_s = 60`, padahal kontrak OTA v1.0 = 90 (ditemukan 5A dari log serial). Penyebab: `/etc/iot5/platform.env` di VM dibuat 8 Des dari templat lama dan menimpa nilai bawaan kode (90). Uji tetap sah karena self-test papan selesai sebelum 60 s, tetapi nilai tidak sesuai kontrak. Perbaikan: nilai di VM disetel 90; `kampanye_ota.py` kini mencetak nilai manifes dan memberi peringatan bila berbeda dari kontrak | 5C | selesai 15 Des 16:51 UTC — `platform.env`: chunk 2048, unduh 300, self-test 90, laju 6/s, maks 3 putaran, jeda 5 s; platform di-restart |
 
 ## Butir belum selesai
 
