@@ -34,6 +34,7 @@ def main():
     p.add_argument("--device", default="t07-b01")
     p.add_argument("--db", default=os.environ.get("DATABASE_URL"))
     p.add_argument("--simpan", action="store_true", help="jangan hapus baris uji")
+    p.add_argument("--jendela", default="1,24,168", help="panjang jendela kueri (jam), dipisah koma")
     a = p.parse_args()
     u = urllib.parse.urlparse(a.db)
     db = pymysql.connect(host=u.hostname, port=u.port or 3306, user=urllib.parse.unquote(u.username or ""),
@@ -69,23 +70,36 @@ def main():
     k.execute("SELECT COUNT(*) FROM telemetri_inferensi")
     log.append(f"total baris telemetri_inferensi saat uji: {k.fetchone()[0]}")
     log.append("")
-    log.append(f"{'kueri':34} {'baris':>8} {'waktu (ms)':>11}  indeks yang dipakai (EXPLAIN)")
+    jendela = [float(x) for x in a.jendela.split(",")]
+    kepala = f"{'kueri':32}" + "".join(f" {f'{j:g} jam: baris':>15} {'ms':>8}" for j in jendela) + "  indeks (EXPLAIN, jendela terkecil | terbesar)"
+    log += [kepala, "-" * len(kepala)]
 
-    param = {"awal": awal, "akhir": akhir, "sintetis": 1}
     kueri = [(os.path.basename(f), open(f, encoding="utf-8").read())
              for f in sorted(glob.glob(os.path.join(REPO, "laporan_otomatis", "query", "*.sql")))]
     kueri.append(("dasbor_D3_inferensi (api.rs)",
                   "SELECT device_id, ts_efektif, label FROM telemetri_inferensi WHERE ts_efektif BETWEEN %(awal)s AND %(akhir)s "
                   "AND device_id = '" + a.device + "' AND (synthetic = FALSE OR %(sintetis)s = 1) ORDER BY ts_efektif DESC LIMIT 3000"))
-    for nama, q in kueri:
+
+    def indeks(q, param):
         k.execute("EXPLAIN " + q, param)
         kol = [d[0] for d in k.description]
-        rencana = [dict(zip(kol, r)) for r in k.fetchall()]
-        idx = ", ".join(sorted({str(r.get("key")) for r in rencana if r.get("table") in ("telemetri_inferensi", "pp", "sm", "k", "s", "kp")}))
-        t1 = time.perf_counter()
-        k.execute(q, param)
-        n = len(k.fetchall())
-        log.append(f"{nama:34} {n:8d} {1000 * (time.perf_counter() - t1):11.1f}  {idx or '-'}")
+        keys = sorted({str(dict(zip(kol, r)).get("key")) for r in k.fetchall()} - {"None"})
+        return ",".join(keys) or "pindai-penuh"
+
+    for nama, q in kueri:
+        sel = f"{nama[:32]:32}"
+        for j in jendela:
+            param = {"awal": akhir - timedelta(hours=j), "akhir": akhir, "sintetis": 1}
+            t1 = time.perf_counter()
+            k.execute(q, param)
+            n = len(k.fetchall())
+            sel += f" {n:15d} {1000 * (time.perf_counter() - t1):8.1f}"
+        p_kecil = {"awal": akhir - timedelta(hours=min(jendela)), "akhir": akhir, "sintetis": 1}
+        p_besar = {"awal": akhir - timedelta(hours=max(jendela)), "akhir": akhir, "sintetis": 1}
+        log.append(sel + f"  {indeks(q, p_kecil)} | {indeks(q, p_besar)}")
+    log += ["", "Catatan: semua baris uji bertanda synthetic, jadi kueri dijalankan dengan sintetis=1 (kasus terberat).",
+            "Waktu mencakup pengambilan seluruh baris ke Python. Pada jendela besar yang mencakup hampir seluruh tabel,",
+            "pemindaian penuh memang rencana termurah; pada jendela kecil (laporan per periode) indeks waktu dipakai."]
 
     if not a.simpan:
         k.execute("DELETE FROM telemetri_inferensi WHERE device_id=%s AND msg_id LIKE %s", (a.device, f"{tanda}-%"))

@@ -99,7 +99,7 @@ Klasifikasi:
 ```
 Regresi: `"label":null, "label_idx":null, "skor":null, "nilai":{"etilena":12.5,"co":80.1}, "nilai_satuan":"ppm"`.
 
-`label` hanya huruf kecil, angka, `_`, `-`. Karakter lain membuat pesan ditolak.
+`label` hanya huruf kecil, angka, `_`, `-`, dan `.` (contoh sah: `ace-0.1-eth-0.3`), maksimal 32 karakter. Karakter lain (spasi, huruf besar, `\`, `{}`, `$`) membuat pesan ditolak.
 
 ## 5. OTA dengan esp-hal-ota 0.4.1
 

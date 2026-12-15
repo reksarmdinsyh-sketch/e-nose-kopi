@@ -251,6 +251,22 @@ mod uji {
     }
 
     #[test]
+    fn label_campuran_bertitik_lolos_karakter_latex_ditolak() {
+        // label kelas dataset 5A (muatan nyata g07-b01, 11 Des 2026)
+        let v = validator();
+        for lab in ["ace-0.1", "ace-0.1-eth-0.3", "etanol"] {
+            let mut m = inferensi();
+            m["label"] = json!(lab);
+            assert_eq!(alasan(&v, T, m.to_string().as_bytes()), "LOLOS", "{lab}");
+        }
+        for lab in ["etanol\\input{x}", "Etanol", "ace 0.1", "a$b"] {
+            let mut m = inferensi();
+            m["label"] = json!(lab);
+            assert_eq!(alasan(&v, T, m.to_string().as_bytes()), "nilai_tidak_diizinkan", "{lab}");
+        }
+    }
+
+    #[test]
     fn v1_bukan_json() {
         assert_eq!(alasan(&validator(), T, b"{bukan json"), "json_tidak_sah");
         assert_eq!(alasan(&validator(), T, b"[1,2]"), "json_tidak_sah");

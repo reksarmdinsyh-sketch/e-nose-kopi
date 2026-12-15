@@ -89,7 +89,7 @@ dan perbedaannya dicatat sebagai temuan.
 | `model_id` | string `^[A-Za-z0-9._-]{1,32}$` | Mis. `P2-v1`. |
 | `model_sha256` | string 64 heksadesimal | Hash berkas bobot. |
 | `tugas` | `"klasifikasi"` \| `"regresi"` | |
-| `label` | string `^[a-z0-9_-]{1,32}$` atau `null` | `null` untuk regresi. |
+| `label` | string `^[a-z0-9._-]{1,32}$` atau `null` | `null` untuk regresi. Titik diizinkan untuk label campuran berkadar, mis. `ace-0.1-eth-0.3` (diubah 15 Des atas muatan nyata 5A). |
 | `label_idx` | integer ≥ 0 atau `null` | |
 | `skor` | array angka atau `null` | Rentang wajar 0–1 per elemen. |
 | `nilai` | objek `{gas: angka}` atau `null` | Regresi; kunci gas `^[a-z0-9_]{1,24}$`. |

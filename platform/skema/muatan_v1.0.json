@@ -47,7 +47,7 @@
             "model_id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,32}$" },
             "model_sha256": { "$ref": "#/$defs/sha256" },
             "tugas": { "enum": ["klasifikasi", "regresi"] },
-            "label": { "type": ["string", "null"], "pattern": "^[a-z0-9_-]{1,32}$" },
+            "label": { "type": ["string", "null"], "pattern": "^[a-z0-9._-]{1,32}$" },
             "label_idx": { "type": ["integer", "null"], "minimum": 0 },
             "skor": { "type": ["array", "null"], "items": { "type": "number" }, "maxItems": 32 },
             "nilai": {
