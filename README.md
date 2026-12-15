@@ -76,7 +76,7 @@ Hash kueri dicatat di `dat/kueri_manifes.json`.
 
 ## 5. Butir yang belum selesai (status terbuka)
 
-- [ ] Kontrak MQTT/OTA v1.0 baru berupa **draf usulan 5C**; belum disepakati 5A (M2).
+- [x] Kontrak MQTT/OTA **v1.0 dibekukan 15 Des 2026** bersama 5A (berita acara I1).
 - [x] Tenggat laporan: **18 Desember 2026**. Tenant `kel-07`, perangkat `g07-b01`; broker = Mosquitto di VM Azure kelompok (boleh dipakai ulang, dikonfirmasi dosen).
 - [ ] Firmware 5A masih memakai topik/OTA ThingsBoard dan belum memuat model; perlu disesuaikan ke kontrak v1.0.
 - [x] Platform berjalan di VM Azure (port 8081, layanan `iot5-platform`) sejak 8 Des 2026.

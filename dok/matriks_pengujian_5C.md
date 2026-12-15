@@ -40,7 +40,7 @@ Langkah dan perintah tiap sesi: `dok/panduan_integrasi.md`.
 
 | Kode | Yang diuji | Bukti | Status |
 |---|---|---|---|
-| I1 | Kontrak diperiksa silang, satu muatan contoh diurai | berita acara I1 | BELUM |
+| I1 | Kontrak diperiksa silang, satu muatan contoh diurai | `kontrak/berita_acara_integrasi_I1_20261215.md` | LULUS — kontrak v1.0 dibekukan 15 Des; muatan `g07-b01` tersimpan (tinggal nama & tanda tangan) |
 | I2 | Telemetri ≥ 30 menit, selisih dijelaskan dengan angka | berita acara I2 | BELUM |
 | I3 | Kampanye OTA berhasil di papan | berita acara I3 | BELUM |
 | I4 | Kampanye OTA gagal + rollback di papan | berita acara I4 | BELUM |

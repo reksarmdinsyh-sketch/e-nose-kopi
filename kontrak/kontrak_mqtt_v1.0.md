@@ -1,17 +1,17 @@
-# Kontrak Topik dan Muatan MQTT — v1.0 (DRAF USULAN 5C)
+# Kontrak Topik dan Muatan MQTT — v1.0 (DIBEKUKAN 15 Desember 2026)
 
 | Butir | Isi |
 |---|---|
-| Status | **DRAF** — diusulkan Kelas 5C, belum disepakati 5A. Berubah menjadi v1.0 berlaku setelah ditandatangani pada M2. |
+| Status | **BERLAKU — v1.0 dibekukan 15 Desember 2026 (sesi I1)**. Disusun 5C, jawaban dan persetujuan 5A tercatat di §11. Perubahan berikutnya hanya lewat §9. |
 | Dasar | Panduan Penugasan IoT 5A & 5C, Lampiran A dan Bagian 9 |
 | Pengusul 5C | [ISI NAMA PERWAKILAN 5C] |
-| Penyetuju 5A | [ISI NAMA PERWAKILAN 5A] |
-| Tenant kelompok | `kel-07` (Kelompok 7; ditetapkan internal karena dosen tidak menentukan — **wajib disetujui 5A**) |
+| Penyetuju 5A | Yusuf (Kelompok 7 kelas 5A) |
+| Tenant kelompok | `kel-07` (Kelompok 7; ditetapkan internal karena dosen tidak menentukan; dipakai 5A sejak 11 Des 2026) |
 | Perangkat | `g07-b01` = papan Kelompok 7, device 1 |
 
-Semua nilai yang ditandai **(usulan)** adalah angka yang diajukan 5C agar
-kontrak dapat diuji. Nilai itu wajib dibahas dan boleh diubah sebelum
-pembekuan. Setelah pembekuan, perubahan hanya lewat usulan tertulis (§9).
+Nilai yang masih bertanda **(usulan)** adalah angka yang diajukan 5C dan tidak
+ditolak 5A saat pembekuan, sehingga ikut berlaku. Sejak pembekuan, perubahan
+hanya lewat usulan tertulis (§9).
 
 ---
 
@@ -63,7 +63,7 @@ Muatan berformat JSON UTF-8, objek tunggal, ukuran maksimum **4096 byte (usulan)
 | `ts` | string ISO 8601 UTC berakhiran `Z` | semua | Mis. `2027-01-15T08:30:00Z` atau dengan milidetik `…08:30:00.123Z`. |
 | `ts_sync` | boolean | semua | `false` bila jam belum sinkron. Platform memakai **waktu terima** untuk baris ini. |
 | `uptime_ms` | integer ≥ 0 | semua | Lama hidup perangkat. |
-| `synthetic` | boolean | semua | `true` hanya untuk penerbit tiruan/uji beban. Dikecualikan dari statistik laporan akhir. |
+| `synthetic` | boolean | semua | `true` hanya untuk penerbit tiruan/uji beban (perangkat `t07-*`). Dikecualikan dari statistik laporan akhir. Papan `g07-b01` selalu `false`, termasuk mode `replay` (D1 = rekaman sensor asli). |
 | `fw_version` | string semver | semua kecuali `ota/status`, `ota/ack` | Versi firmware berjalan. Sumber butir D2 dasbor. |
 | `mode` | `"replay"` \| `"live"` | semua kecuali `ota/status`, `ota/ack` | Mode operasi perangkat. |
 
@@ -102,7 +102,8 @@ Aturan: `tugas = klasifikasi` → `label`, `label_idx`, `skor` terisi dan `nilai
 
 ### 4.2 `telemetry/raw`
 
-`kanal` (array string `^s[0-9]{2}$`, tetap selama satu sesi), `nilai_adc`
+`kanal` (array string `^s[0-9]{2}$`, tetap selama satu sesi; untuk D1 = `s01`–`s16`
+urut naik, satu per sensor), `nilai_adc`
 (array integer, panjang sama dengan `kanal`), `nilai_satuan` (`"LSB"`),
 `resistansi_kohm` (array angka atau `null`), `suhu_c` (angka atau `null`),
 `kelembapan_rh` (angka atau `null`).
@@ -202,5 +203,19 @@ Seluruh satuan tertulis di nama medan (`_ms`, `_us`, `_byte`, `_dbm`, `_c`,
 
 | Versi | Tanggal | Disetujui oleh | Perubahan |
 |---|---|---|---|
-| 1.0-draf | [ISI] | 5C: [ISI] | Draf usulan 5C dari Lampiran A panduan. |
-| 1.0 | [ISI] | 5A: [ISI] / 5C: [ISI] | Versi awal, dibekukan pada M2. |
+| 1.0-draf | 2 Des 2026 | 5C: Kelompok 7 | Draf usulan 5C dari Lampiran A panduan. |
+| 1.0-draf | 11 Des 2026 | 5A: Yusuf / 5C: Kelompok 7 | Nilai §5 disepakati: alarm `inferensi_lambat`, JSON ≤ 4096 B, tanpa TLS. |
+| 1.0-draf | 15 Des 2026 | 5C: Kelompok 7 | Pola `label` diberi titik (`^[a-z0-9._-]{1,32}$`) atas muatan nyata 5A; 1.372 pesan surat mati diproses ulang. |
+| **1.0** | **15 Des 2026** | 5A: Yusuf / 5C: Kelompok 7 | **Dibekukan (I1)**: ketetapan §11. |
+
+## 11. Ketetapan pembekuan (I1, 15 Desember 2026)
+
+Jawaban 5A atas butir terbuka, dicatat apa adanya:
+
+| Butir | Ketetapan |
+|---|---|
+| Tugas model | **P1, klasifikasi 12 kelas gas** pada dataset D1 (UCI *Gas sensor array under flow modulation*). `tugas = "klasifikasi"`, `model_id = "P1-v1"`, `nilai` dan `nilai_satuan` selalu `null`. Label = nama kelas D1, mis. `ace-0.1`, `ace-0.1-eth-0.3`, `eth-1`. |
+| Masukan model | 432 fitur, urutan sama dengan kolom `features.csv` D1: `S1_max`…`S16_max` (16), `S1_r1_Alf`…`S16_r13_Alf` (208), `S1_r1_Ahf`…`S16_r13_Ahf` (208). |
+| Kanal `telemetry/raw` | 16 sensor `s01`–`s16` urut naik. **Mode `replay` tidak menerbitkan `telemetry/raw`** (hanya hasil inferensi). Bila kelak ada mode `live`, daftar kanal mengikuti ketentuan dosen dan dikabarkan 5A sebelum dipakai (perubahan lewat §9). |
+| `synthetic` | Papan `g07-b01` selalu `false`; D1 rekaman sensor asli yang diputar ulang (`mode = "replay"`). `true` hanya untuk perangkat tiruan `t07-*` dari skrip uji. |
+| OTA | Lihat kontrak OTA §11. |

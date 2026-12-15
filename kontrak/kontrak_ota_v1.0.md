@@ -1,8 +1,8 @@
-# Kontrak Manifes dan Protokol OTA — v1.0 (DRAF USULAN 5C)
+# Kontrak Manifes dan Protokol OTA — v1.0 (DIBEKUKAN 15 Desember 2026)
 
 | Butir | Isi |
 |---|---|
-| Status | **DRAF** — diusulkan Kelas 5C, belum disepakati 5A. Dibekukan pada M2. |
+| Status | **BERLAKU — v1.0 dibekukan 15 Desember 2026 (sesi I1)**. Ketetapan 5A di §11. |
 | Dasar | Panduan Penugasan IoT 5A & 5C, Bagian 10 dan Lampiran B |
 | Topik | `iot5/{tenant}/{device_id}/ota/{offer,chunk,status,ack}` |
 
@@ -56,7 +56,7 @@ Pembaruan dikirim **seluruhnya lewat MQTT** (manifes di `ota/offer`, biner di
 | `fw_version_code` | Harus > versi berjalan, kecuali `allow_downgrade = true`. | `versi_turun` |
 | `fw_sha256` | Dicocokkan setelah seluruh potongan tertulis, sebelum slot ditandai dapat di-boot. | `hash_tidak_cocok` |
 | `fw_crc32` | **Pelengkap, bukan pengganti SHA-256.** CRC32 IEEE seluruh biner (bilangan bulat), untuk pustaka yang meminta CRC di awal, mis. `esp-hal-ota` (`ota_begin(size, crc)`). Pemeriksaan yang menentukan tetap `fw_sha256`. | — |
-| `fw_size_byte` | Harus muat di slot pasif; slot pasif tidak dihapus bila tidak muat. | `ukuran_melebihi_slot` |
+| `fw_size_byte` | Harus muat di slot pasif (papan 5A: **≤ 4.194.304 byte**); slot pasif tidak dihapus bila tidak muat. Registri 5C menolak unggahan yang lebih besar. | `ukuran_melebihi_slot` |
 | `chunk_count` | Jumlah potongan diterima harus tepat sama sebelum tenggat. | `unduh_tidak_lengkap` |
 | `min_fw_version_code` | Versi berjalan tidak boleh lebih rendah. | `manifes_tidak_sah` |
 | `timeout_unduh_s` | Pewaktu mulai saat masuk DOWNLOADING. | `unduh_tidak_lengkap` |
@@ -86,7 +86,8 @@ jadi satu pesan potongan (±3 KB) diperkirakan muat; belum diuji di papan.
 ```
 
 - `seq` mulai dari 0. Potongan terakhir boleh lebih pendek dari `chunk_size_byte`.
-- Penulisan **wajib idempoten** (diuji pada T-OTA-07). Dua cara yang sah:
+- Penulisan **wajib idempoten** (diuji pada T-OTA-07). Papan 5A memakai **cara 1 (offset)**
+  (ketetapan §11). Dua cara yang sah:
   1. **Tulis ke offset `seq × chunk_size_byte`**: potongan ganda menimpa dirinya
      sendiri, potongan boleh tidak berurutan.
   2. **Terima berurutan** (untuk pustaka penulis berurutan seperti `esp-hal-ota`):
@@ -213,5 +214,17 @@ perangkat bertanda `tiruan`, dan tercatat jelas di registri.
 
 | Versi | Tanggal | Disetujui oleh | Perubahan |
 |---|---|---|---|
-| 1.0-draf | [ISI] | 5C: [ISI] | Draf usulan 5C dari Lampiran B panduan. |
-| 1.0 | [ISI] | 5A: [ISI] / 5C: [ISI] | Versi awal, dibekukan pada M2. |
+| 1.0-draf | 2 Des 2026 | 5C: Kelompok 7 | Draf usulan 5C dari Lampiran B panduan. |
+| 1.0-draf | 11 Des 2026 | 5A: Yusuf / 5C: Kelompok 7 | `chunk_size_byte` 2048, satu ack per potongan, `timeout_unduh_s` 300, `timeout_self_test_s` 90, tanpa TLS. |
+| **1.0** | **15 Des 2026** | 5A: Yusuf / 5C: Kelompok 7 | **Dibekukan (I1)**: ketetapan §11. |
+
+## 11. Ketetapan pembekuan (I1, 15 Desember 2026)
+
+| Butir | Ketetapan |
+|---|---|
+| Potongan | `chunk_size_byte = 2048`, `chunk_encoding = "base64"`, `seq` mulai 0, potongan terakhir boleh lebih pendek. `chunk_sha256` dihitung atas byte asli **sebelum** base64. |
+| Cara tulis | **Offset**: papan menulis potongan ke offset `seq × 2048` pada slot OTA yang tidak aktif; potongan ganda tidak merusak hasil. Sesuai teks Lampiran B.2, tanpa penyimpangan. |
+| Ack | Satu `ota/ack` QoS 1 per potongan. Bila `diterima` atau `chunk_hash_cocok` bernilai `false`, server mengirim ulang potongan itu, paling banyak 3 putaran. |
+| Verifikasi akhir | `fw_sha256` menentukan; `fw_crc32` opsional (tetap dikirim server). |
+| Ukuran maksimum | 4.194.304 byte (ukuran slot OTA papan); batas registri 5C diselaraskan (`BATAS_FIRMWARE_BYTE`). |
+| Waktu | `timeout_unduh_s` 300, `timeout_self_test_s` 90 (WiFi + MQTT butuh 30–40 s setelah boot). |

@@ -62,12 +62,10 @@ sesuai jalur yang diminta panduan. Yang berubah hanya **tujuan dan format pesan*
  "suhu_c":27.4,"kelembapan_rh":64.0}
 ```
 
-Urutan kanal (mohon dikonfirmasi ke wiring sebenarnya):
-
-| Kanal | ADS1115 | Sensor |
-|---|---|---|
-| s00–s03 | #1 `0x48` AIN0–AIN3 | MQ-6, MQ-135, MQ-3, MQ-7 |
-| s04–s07 | #2 `0x49` AIN0–AIN3 | TGS2611, TGS2602, TGS2600, TGS2620 |
+> **Ketetapan I1 (15 Des 2026):** kanal mengikuti dataset D1, yaitu 16 sensor
+> `s01`–`s16` urut naik. Mode `replay` **tidak** menerbitkan `telemetry/raw`.
+> Contoh 8 kanal ADS1115 di atas hanya ilustrasi untuk mode `live` kelak; daftar
+> kanal `live` dikabarkan 5A sebelum dipakai (kontrak MQTT §11).
 
 `nilai_adc` adalah hitungan mentah ADS1115 (bilangan bulat). Kalau kalian ingin
 juga mengirim tegangan, tambahkan medan `"tegangan_v":[...]`. Medan tambahan
@@ -162,7 +160,8 @@ Contoh mesin keadaan yang sudah berjalan (Python, untuk acuan logika):
 
 Tambahan yang juga perlu diputuskan:
 
-- [ ] Cara penulisan potongan: tulis ke offset `seq × chunk_size_byte` (kalimat Lampiran B.2) **atau** "terima berurutan" (kontrak OTA §3 cara 2) bila memakai `ota_write_chunk`
-- [ ] Urutan kanal s00–s07 (§4)
-- [ ] Tugas pemodelan 5A: **P1 / P2 / P3** → menentukan isi `telemetry/inference`
-- [ ] Perwakilan kontrak masing-masing kelas (tanda tangan v1.0)
+- [x] Cara penulisan potongan: **offset `seq × 2048`** pada slot OTA tidak aktif (kontrak OTA §11)
+- [x] Kanal: **`s01`–`s16`** urut naik; mode `replay` tanpa `telemetry/raw` (kontrak MQTT §11)
+- [x] Tugas pemodelan 5A: **P1**, klasifikasi 12 kelas D1, `model_id` `P1-v1`
+- [x] `synthetic`: papan `g07-b01` selalu `false`
+- [x] Perwakilan: 5A Yusuf, 5C Kelompok 7 — kontrak v1.0 **dibekukan 15 Des 2026**
