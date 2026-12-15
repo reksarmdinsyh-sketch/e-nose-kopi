@@ -19,3 +19,16 @@ __pycache__/
 *.aux
 *.out
 *.toc
+
+# Keluaran bangkitan rantai laporan (jalan resmi disalin laporan_resmi.sh ke dok/ dan hasil/)
+laporan_otomatis/dat/*
+laporan_otomatis/hasil/*
+laporan_otomatis/gbr/*
+!laporan_otomatis/dat/.gitkeep
+!laporan_otomatis/hasil/.gitkeep
+!laporan_otomatis/gbr/.gitkeep
+laporan_otomatis/nilai.tex
+
+# Arsip penyerahan (dibuat deploy/buat_arsip.sh, diunggah terpisah)
+IoT5_5C_07_M*.zip
+IoT5_5C_07_M*.sha256.txt

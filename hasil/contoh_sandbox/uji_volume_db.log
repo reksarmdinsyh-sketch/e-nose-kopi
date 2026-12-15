@@ -1,0 +1,21 @@
+# T-DB-03 uji volume — 2026-12-15T14:23:10Z
+baris uji: 100000 inferensi sintetis (t07-b01) tersebar 2026-12-08T14:23Z .. 2026-12-15T14:23Z, penanda msg_id vol1797344590-*
+waktu sisip: 10.6 s
+total baris telemetri_inferensi saat uji: 100105
+
+kueri                                 baris  waktu (ms)  indeks yang dipakai (EXPLAIN)
+01_penerimaan_per_jam.sql                 0         0.2  PRIMARY
+02_penerimaan_per_perangkat.sql           0         0.2  PRIMARY
+03_alasan_penolakan.sql                   0         0.1  idx_sm_ts
+04_kejadian_online.sql                   18         0.6  None
+05_inferensi_klasifikasi.sql         100105       367.6  None
+06_inferensi_regresi.sql                  0        19.8  None
+07_latensi.sql                       100105       159.3  PRIMARY
+08_ota_kampanye.sql                       3         0.4  None
+09_ota_status.sql                        57         0.4  None, idx_ots_kampanye
+10_jumlah_baris.sql                       1        26.5  None
+11_alarm_terbaru.sql                      2         0.2  -
+12_perangkat.sql                          5         0.1  -
+dasbor_D3_inferensi (api.rs)           3000         9.3  idx_inf_dev_ts
+
+baris uji dihapus kembali: 100000

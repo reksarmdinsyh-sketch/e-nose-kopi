@@ -32,9 +32,15 @@ cd platform/dasbor && npm ci && npm run build
 # Rantai laporan PDF otomatis (periode = parameter)
 cd laporan_otomatis && DATABASE_URL=mysql://... ./jalankan.sh 2027-01-15 2027-01-22
 
-# Laporan akhir kelompok (LaTeX)
-cd dok && pdflatex laporan && bibtex laporan && pdflatex laporan && pdflatex laporan
+# Laporan RESMI (I5): dua jalan + hash (T-REP-02), hitungan manual (T-STA-02),
+# salin nilai/gambar ke dok/ dan kompilasi dok/laporan.pdf
+cd laporan_otomatis && DATABASE_URL=mysql://... ./laporan_resmi.sh 2026-12-16T08:00:00Z 2026-12-16T12:00:00Z
+
+# Arsip penyerahan + pemindaian rahasia
+./deploy/buat_arsip.sh M4
 ```
+
+Sesi integrasi dengan papan 5A (I1–I6), satu perintah per uji: `dok/panduan_integrasi.md`.
 
 Penyiapan pertama: lihat `dok/panduan_deploy.md` (basis data, broker + ACL + TLS,
 systemd).
@@ -75,11 +81,13 @@ Hash kueri dicatat di `dat/kueri_manifes.json`.
 - [ ] Firmware 5A masih memakai topik/OTA ThingsBoard dan belum memuat model; perlu disesuaikan ke kontrak v1.0.
 - [x] Platform berjalan di VM Azure (port 8081, layanan `iot5-platform`) sejak 8 Des 2026.
       Bukti uji server (data sintetis): `hasil/server_20261208/`.
-- [ ] Belum ada data dari papan ESP32-S3 5A (`g07-b01` belum mengirim).
+- [ ] Papan 5A `g07-b01` sudah pernah tersambung (fw 0.1.0, 11 Des 2026), tetapi muatannya masih
+      ditolak `nilai_tidak_diizinkan`; diagnosis per percobaan: `platform/alat_uji/cek_perangkat.py`.
 - [ ] T-OTA-01..07 yang dinilai harus dibuktikan pada papan 5A (sisi 5C sudah diuji
       dengan simulator klien, lihat `hasil/contoh_sandbox/sim_ota_*.log`).
-- [ ] Uji integrasi I1–I6 dan berita acara belum dilaksanakan.
-- [ ] TLS broker belum dipasang di server; sertifikat harus dibuat di server.
+- [ ] Uji integrasi I1–I6 dan berita acara belum dilaksanakan (perintah dan templat siap:
+      `dok/panduan_integrasi.md`; draf berita acara terbentuk otomatis).
+- [x] TLS: disepakati dengan 5A **tidak dipakai di v1.0** (keterbatasan, kontrak OTA §9).
 - [ ] Laporan akhir kelompok `dok/laporan.tex` masih kerangka.
 
 ## 6. Pernyataan bertanda [PERLU VERIFIKASI]
@@ -118,11 +126,13 @@ platform/
   skema/muatan_v1.0.json skema validasi muatan (sumber kebenaran platform)
   basisdata/             skema.sql, migrasi/, contoh_perangkat.sql
   dasbor/                React (D1–D6)
-  alat_uji/              pelanggan pencatat, penerbit tiruan, uji penolakan/dedup/OTA
-laporan_otomatis/        query/*.sql, tools/*.py, gnuplot/*.gp, templat/, jalankan.sh
+  alat_uji/              pelanggan pencatat, penerbit tiruan, uji penolakan/dedup/OTA,
+                         sesi_integrasi.py (I1/I2/I6), kampanye_ota.py (I3/I4, T-OTA-*),
+                         cek_perangkat.py (diagnosis papan), uji_volume.py (T-DB-03)
+laporan_otomatis/        query/*.sql, tools/*.py, gnuplot/*.gp, templat/, jalankan.sh, laporan_resmi.sh
 hasil/                   bukti pengujian (contoh_sandbox/ = data sintetis)
 dok/                     laporan akhir, matriks pengujian, panduan deploy, catatan migrasi
-deploy/                  konfigurasi Mosquitto (ACL, TLS), unit systemd
+deploy/                  konfigurasi Mosquitto (ACL), unit systemd, buat_arsip.sh
 ```
 
 ## Pengujian cepat (lingkungan lokal)

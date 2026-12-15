@@ -16,7 +16,7 @@ bukti server = `hasil/server_20261208/` (VM Azure, data sintetis).
 | T-MQTT-04 | Dedup QoS 1: baris = pesan unik, sesi diputus | `hasil/server_20261208/bukti_dedup.log` | LULUS | LULUS (300 = 300) |
 | T-DB-01 | Batasan keunikan di basis data | `platform/basisdata/skema.sql` (`uq_*_dev_msg`) | BELUM | ada di skema |
 | T-DB-02 | `mode`, `synthetic` tersimpan dan dipakai menyaring | `laporan_otomatis/query/*.sql` + `stat.json` | BELUM | penyaring ada di semua kueri |
-| T-DB-03 | Kueri agregasi berjendela waktu atas volume data uji | `query/*.sql` + waktu eksekusi | BELUM | belum diukur dengan volume besar |
+| T-DB-03 | Kueri agregasi berjendela waktu atas volume data uji | `hasil/uji_volume_db.log` (`alat_uji/uji_volume.py` di VM) | BELUM — satu perintah di VM | LULUS — 100.000 baris, kueri terlama 368 ms (`contoh_sandbox/uji_volume_db.log`) |
 | T-DSH-01 | Tiga keadaan perangkat terbedakan | tangkapan dasbor + rekaman | BELUM | terlihat (daring/luring terberitahu/hilang kontak) |
 | T-DSH-02 | Versi firmware di dasbor dari telemetri | tangkapan dasbor | BELUM | ya (`perangkat.fw_version` dari muatan) |
 | T-DSH-03 | Kemajuan OTA per perangkat + deteksi mandek | tangkapan dasbor + rekaman | BELUM | LULUS — `sim_ota_08-mandek.log` |
@@ -24,10 +24,10 @@ bukti server = `hasil/server_20261208/` (VM Azure, data sintetis).
 | T-OTS-02 | Jumlah potongan dan hash total konsisten | keluaran pemotong | BELUM | uji unit `potongan_tersusun_ulang_sama_dengan_hash_utuh` |
 | T-OTS-03 | Riwayat kampanye gagal tercatat | `hasil/server_20261208/registri_firmware.csv` | LULUS (data sintetis) | ya (6 kampanye gagal/rollback) |
 | T-STA-01 | Enam kelompok statistik terisi dari data nyata | `hasil/stat.json` | BELUM | terisi dari data sintetis |
-| T-STA-02 | Angka PDF cocok dengan hitungan manual atas `.dat` | perbandingan tertulis | BELUM | belum |
+| T-STA-02 | Angka PDF cocok dengan hitungan manual atas `.dat` | `hasil/laporan_resmi/periksa_manual.md` (otomatis di `laporan_resmi.sh`) | BELUM — diambil di I5 | LULUS 45/45 atas laporan server 8 Des (`server_20261208/periksa_manual_T-STA-02.md`) |
 | T-STA-03 | Uji hipotesis lengkap (asumsi, efek, selang) | `dok/laporan.pdf` | BELUM | ya di laporan otomatis sintetis |
 | T-REP-01 | Rantai laporan satu perintah | `hasil/server_20261208/laporan/log_pembangkitan_*.txt` | LULUS | LULUS |
-| T-REP-02 | Dua jalan atas periode sama → statistik sama | dua `stat.json` + hash | BELUM | LULUS (hash identik) |
+| T-REP-02 | Dua jalan atas periode sama → statistik sama | `hasil/laporan_resmi/reproduksi_*.txt` (otomatis di `laporan_resmi.sh`) | BELUM — diambil di I5 | LULUS (hash identik) |
 | T-REP-03 | Halaman metadata lengkap | `hasil/laporan_*.pdf` | BELUM | ada |
 | T-SEC-01 | Karakter khusus LaTeX tidak merusak PDF | `hasil/server_20261208/uji_penolakan.log` + `laporan/` | LULUS | LULUS (ditolak pola / dibersihkan + disandikan) |
 | T-SEC-02 | Pola perintah shell tidak dieksekusi | `hasil/server_20261208/laporan/log_pembangkitan_*.txt` | LULUS | LULUS (berkas penanda tidak tercipta) |
@@ -35,6 +35,8 @@ bukti server = `hasil/server_20261208/` (VM Azure, data sintetis).
 | T-SEC-04 | Arsip dan riwayat commit bebas kredensial | keluaran pemindaian | **GAGAL** pada riwayat lama — lihat README §7 | rotasi rahasia wajib |
 
 ## Integrasi bersama (C.3)
+
+Langkah dan perintah tiap sesi: `dok/panduan_integrasi.md`.
 
 | Kode | Yang diuji | Bukti | Status |
 |---|---|---|---|
