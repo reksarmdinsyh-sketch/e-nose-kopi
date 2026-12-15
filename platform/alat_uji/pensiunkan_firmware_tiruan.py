@@ -7,7 +7,8 @@ memegang satu biner per versi, sehingga kampanye 1.1.0 bisa mengirim biner
 tiruan ke papan. Skrip ini mengganti nama entri tiruan (baris DB + berkas di
 FW_DIR) menjadi <versi>-tiruan. Riwayat kampanye lama tetap utuh (relasi lewat id).
 
-Hanya baris dengan catatan 'paket OTA tiruan%' yang disentuh.
+Tanpa --versi: hanya baris dengan catatan 'paket OTA tiruan%' yang disentuh.
+Dengan --versi 1.1.0: versi itu dipindahkan apa pun catatannya.
 
   set -a; . /etc/iot5/platform.env; set +a
   python3 platform/alat_uji/pensiunkan_firmware_tiruan.py          # tampilkan rencana
@@ -26,6 +27,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--ya", action="store_true")
+    p.add_argument("--versi", nargs="+", help="pindahkan versi ini saja, apa pun catatannya (mis. 1.1.0)")
     p.add_argument("--fw-dir", default=os.environ.get("FW_DIR", "data_firmware"))
     a = p.parse_args()
     fw_dir = a.fw_dir if os.path.isabs(a.fw_dir) else os.path.join(REPO, "platform", a.fw_dir)
@@ -33,8 +35,11 @@ def main():
     db = pymysql.connect(host=u.hostname, port=u.port or 3306, user=urllib.parse.unquote(u.username or ""),
                          password=urllib.parse.unquote(u.password or ""), database=u.path.lstrip("/"))
     k = db.cursor()
-    k.execute("SELECT id, fw_version, nama_berkas, sha256 FROM firmware "
-              "WHERE catatan_perubahan LIKE 'paket OTA tiruan%%' AND fw_version NOT LIKE '%%-tiruan' ORDER BY id")
+    if a.versi:
+        k.execute("SELECT id, fw_version, nama_berkas, sha256 FROM firmware WHERE fw_version IN %s ORDER BY id", (a.versi,))
+    else:
+        k.execute("SELECT id, fw_version, nama_berkas, sha256 FROM firmware "
+                  "WHERE catatan_perubahan LIKE 'paket OTA tiruan%' AND fw_version NOT LIKE '%-tiruan' ORDER BY id")
     baris = k.fetchall()
     if not baris:
         print("tidak ada firmware tiruan yang perlu dipindahkan")
