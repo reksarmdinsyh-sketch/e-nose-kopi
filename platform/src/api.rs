@@ -130,6 +130,7 @@ pub fn router(n: Negara) -> Router {
         )
         .route("/api/ota/kampanye", post(buat_kampanye))
         .route("/api/ota/kampanye/{id}/batal", post(batal_kampanye))
+        .route("/api/surat-mati/proses-ulang", post(proses_ulang_surat_mati))
         .route_layer(middleware::from_fn_with_state(n.clone(), wajib_admin));
 
     let indeks = format!("{}/index.html", n.cfg.dasbor_dir);
@@ -348,7 +349,7 @@ struct QSuratMati {
 async fn surat_mati(State(n): State<Negara>, Query(q): Query<QSuratMati>) -> Hasil {
     let rs = sqlx::query(
         "SELECT id, ts_terima, topik, tenant, device_id, alasan, rincian, versi_skema_diharapkan, ukuran_byte,
-                SUBSTRING(muatan_utuh, 1, 400) AS cuplikan_muatan
+                SUBSTRING(muatan_utuh, 1, 400) AS cuplikan_muatan, diproses_ulang_pada, hasil_proses_ulang
          FROM surat_mati ORDER BY id DESC LIMIT ?",
     )
     .bind(q.batas.unwrap_or(50).min(500))
@@ -356,6 +357,93 @@ async fn surat_mati(State(n): State<Negara>, Query(q): Query<QSuratMati>) -> Has
     .await
     .map_err(galat)?;
     Ok(Json(ke_json_semua(&rs)).into_response())
+}
+
+#[derive(Deserialize)]
+struct PermintaanProsesUlang {
+    device_id: Option<String>,
+    alasan: Option<String>,
+    dari: Option<String>,
+    sampai: Option<String>,
+    batas: Option<u32>,
+    #[serde(default)]
+    uji_saja: bool,
+}
+
+/// Proses ulang surat mati dengan skema yang berlaku sekarang (mis. setelah
+/// kontrak dilonggarkan). Baris surat mati TIDAK dihapus: hasilnya dicatat di
+/// `diproses_ulang_pada` / `hasil_proses_ulang` sebagai jejak audit. Baris yang
+/// sudah berhasil (diterima/duplikat) tidak diproses dua kali.
+async fn proses_ulang_surat_mati(State(n): State<Negara>, Json(p): Json<PermintaanProsesUlang>) -> Hasil {
+    use crate::ingestion::Hasil as H;
+    let (awal, akhir) = rentang_waktu(p.dari.as_deref(), p.sampai.as_deref(), 24 * 365)?;
+    let batas = p.batas.unwrap_or(5000).clamp(1, 50_000);
+    let rs = sqlx::query(
+        "SELECT id, topik, ts_terima, muatan_utuh FROM surat_mati
+         WHERE ts_terima BETWEEN ? AND ?
+           AND (? IS NULL OR device_id = ?) AND (? IS NULL OR alasan = ?)
+           AND (hasil_proses_ulang IS NULL OR hasil_proses_ulang NOT IN ('diterima', 'duplikat'))
+         ORDER BY id LIMIT ?",
+    )
+    .bind(awal)
+    .bind(akhir)
+    .bind(&p.device_id)
+    .bind(&p.device_id)
+    .bind(&p.alasan)
+    .bind(&p.alasan)
+    .bind(batas)
+    .fetch_all(&n.db)
+    .await
+    .map_err(galat)?;
+
+    let (mut diterima, mut duplikat) = (0u64, 0u64);
+    let mut tetap: Map<String, Value> = Map::new();
+    let mut contoh: Vec<Value> = Vec::new();
+    for r in &rs {
+        let id: u64 = r.get("id");
+        let topik: String = r.get("topik");
+        let terima: NaiveDateTime = r.get("ts_terima");
+        let muatan: Vec<u8> = r.get("muatan_utuh");
+        let hasil = n.ingest.proses_ulang(&topik, &muatan, terima, !p.uji_saja).await.map_err(galat)?;
+        let label = match &hasil {
+            Ok(H::Duplikat) => {
+                duplikat += 1;
+                "duplikat"
+            }
+            Ok(_) => {
+                diterima += 1;
+                "diterima"
+            }
+            Err(t) => {
+                let c = tetap.entry(t.alasan.to_string()).or_insert(json!(0));
+                *c = json!(c.as_u64().unwrap_or(0) + 1);
+                if contoh.len() < 5 {
+                    contoh.push(json!({"id": id, "alasan": t.alasan, "rincian": t.rincian}));
+                }
+                t.alasan
+            }
+        };
+        if !p.uji_saja {
+            sqlx::query("UPDATE surat_mati SET diproses_ulang_pada = ?, hasil_proses_ulang = ? WHERE id = ?")
+                .bind(sekarang())
+                .bind(label)
+                .bind(id)
+                .execute(&n.db)
+                .await
+                .map_err(galat)?;
+        }
+    }
+    log::info!("proses ulang surat mati: {} diperiksa, {diterima} diterima, {duplikat} duplikat (uji_saja={})", rs.len(), p.uji_saja);
+    Ok(Json(json!({
+        "uji_saja": p.uji_saja,
+        "diperiksa": rs.len(),
+        "diterima": diterima,
+        "duplikat": duplikat,
+        "tetap_ditolak": tetap,
+        "contoh_tetap_ditolak": contoh,
+        "catatan": "penghitung penerimaan tidak diubah (riwayat saat tiba); keadaan perangkat dan OTA tidak diubah",
+    }))
+    .into_response())
 }
 
 fn sel_csv(v: &Value) -> String {
@@ -374,7 +462,8 @@ fn sel_csv(v: &Value) -> String {
 async fn surat_mati_csv(State(n): State<Negara>, Query(q): Query<QSuratMati>) -> Hasil {
     let (awal, akhir) = rentang_waktu(q.dari.as_deref(), q.sampai.as_deref(), 24 * 365)?;
     let rs = sqlx::query(
-        "SELECT id, ts_terima, topik, tenant, device_id, alasan, rincian, versi_skema_diharapkan, ukuran_byte, muatan_utuh
+        "SELECT id, ts_terima, topik, tenant, device_id, alasan, rincian, versi_skema_diharapkan, ukuran_byte, muatan_utuh,
+                diproses_ulang_pada, hasil_proses_ulang
          FROM surat_mati WHERE ts_terima BETWEEN ? AND ? ORDER BY id",
     )
     .bind(awal)
@@ -382,7 +471,8 @@ async fn surat_mati_csv(State(n): State<Negara>, Query(q): Query<QSuratMati>) ->
     .fetch_all(&n.db)
     .await
     .map_err(galat)?;
-    let kolom = ["id", "ts_terima", "topik", "tenant", "device_id", "alasan", "rincian", "versi_skema_diharapkan", "ukuran_byte", "muatan_utuh"];
+    let kolom = ["id", "ts_terima", "topik", "tenant", "device_id", "alasan", "rincian", "versi_skema_diharapkan", "ukuran_byte", "muatan_utuh",
+                 "diproses_ulang_pada", "hasil_proses_ulang"];
     let mut out = kolom.join(",") + "\n";
     for r in &rs {
         let o = ke_json(r);

@@ -38,7 +38,16 @@ python3 cek_perangkat.py --jam 2                     # keadaan, jumlah baris per
 python3 cek_perangkat.py --jam 2 --muatan --md ../../hasil/cek_g07-b01.md   # muatan lengkap, simpan
 ```
 
-Keluarannya tidak memuat sandi dan **boleh ditempel ke grup 5A**. Setiap
+Bila kontrak dilonggarkan setelah pesan terlanjur ditolak, pasang versi baru
+lalu proses ulang surat matinya (waktu terima asli dipertahankan; penghitung
+penerimaan tidak diubah; baris surat mati tetap ada dengan tanda hasilnya):
+
+```bash
+cd ~/iot5 && git pull && ./deploy/perbarui_platform.sh     # migrasi DB, build, pasang biner+skema, restart (rollback otomatis)
+python3 platform/alat_uji/proses_ulang_surat_mati.py --device g07-b01
+```
+
+Keluaran `cek_perangkat.py` tidak memuat sandi dan **boleh ditempel ke grup 5A**. Setiap
 penolakan menyebut medan (jalur JSON) dan aturan yang dilanggar, misalnya
 `nilai_tidak_diizinkan: /alarm/jenis: "x" is not one of [...]`. Ulangi sampai
 tabel "Pesan ditolak" kosong.

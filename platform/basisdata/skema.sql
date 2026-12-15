@@ -195,6 +195,8 @@ CREATE TABLE IF NOT EXISTS surat_mati (
   versi_skema_diharapkan  VARCHAR(8)   NOT NULL,
   ukuran_byte             INT UNSIGNED NOT NULL,
   muatan_utuh             MEDIUMBLOB   NOT NULL, -- byte apa adanya, termasuk yang bukan UTF-8
+  diproses_ulang_pada     DATETIME(3)  NULL,     -- 002: proses ulang dengan skema yang berlaku kemudian
+  hasil_proses_ulang      VARCHAR(32)  NULL,     -- diterima / duplikat / alasan tolak baru
   INDEX idx_sm_ts (ts_terima),                   -- laporan: penolakan per periode
   INDEX idx_sm_alasan (alasan, ts_terima)        -- D5 + sesi integrasi: kelompokkan per alasan
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -322,3 +324,4 @@ CREATE TABLE IF NOT EXISTS versi_skema_db (
   keterangan   VARCHAR(200) NOT NULL
 ) ENGINE=InnoDB;
 INSERT IGNORE INTO versi_skema_db (versi, keterangan) VALUES (1, '001_skema_awal: kontrak MQTT/OTA v1.0');
+INSERT IGNORE INTO versi_skema_db (versi, keterangan) VALUES (2, '002_surat_mati_proses_ulang');

@@ -81,6 +81,27 @@ fn json_teks(m: &Value, k: &str) -> Option<String> {
     }
 }
 
+fn bangun_inti<'a>(t: &'a Topik, m: &'a Value, terima: NaiveDateTime) -> Inti<'a> {
+    let ts_perangkat = urai_ts(s(m, "ts").unwrap_or_default()).unwrap_or(terima);
+    let ts_sync = m["ts_sync"].as_bool().unwrap_or(false);
+    // Pesan wasiat disusun saat sambung → ts-nya basi; pakai waktu terima.
+    let wasiat = t.jenis == Jenis::Online && s(m, "alasan") == Some("will");
+    let ts_efektif = if ts_sync && !wasiat { ts_perangkat } else { terima };
+    Inti {
+        t,
+        msg_id: s(m, "msg_id").unwrap_or_default(),
+        schema_version: s(m, "schema_version").unwrap_or_default(),
+        ts_perangkat,
+        ts_sync,
+        ts_terima: terima,
+        ts_efektif,
+        uptime_ms: m["uptime_ms"].as_u64().unwrap_or(0),
+        fw_version: s(m, "fw_version"),
+        mode: s(m, "mode"),
+        synthetic: m["synthetic"].as_bool().unwrap_or(false),
+    }
+}
+
 impl Ingestion {
     pub fn baru(db: MySqlPool, cfg: Konfigurasi, ota: Arc<OtaServer>) -> anyhow::Result<Arc<Self>> {
         let validator = Validator::muat(&cfg.skema_path)?;
@@ -143,45 +164,11 @@ impl Ingestion {
         };
 
         // V5b — perangkat harus terdaftar, dengan tenant yang sama.
-        if self.cfg.wajib_terdaftar {
-            let tenant: Option<String> = sqlx::query_scalar("SELECT tenant FROM perangkat WHERE device_id = ?")
-                .bind(&t.device_id)
-                .fetch_optional(&self.db)
-                .await?;
-            let alasan = match tenant {
-                None => Some(format!("device_id {} belum terdaftar", t.device_id)),
-                Some(x) if x != t.tenant => Some(format!("tenant topik {} ≠ tenant terdaftar {x}", t.tenant)),
-                _ => None,
-            };
-            if let Some(r) = alasan {
-                let tolak = Tolak {
-                    alasan: "perangkat_tidak_terdaftar",
-                    rincian: r,
-                    tenant: Some(t.tenant.clone()),
-                    device_id: Some(t.device_id.clone()),
-                };
-                return self.tolak(topik, muatan, terima, tolak).await;
-            }
+        if let Some(tolak) = self.cek_terdaftar(&t).await? {
+            return self.tolak(topik, muatan, terima, tolak).await;
         }
 
-        let ts_perangkat = urai_ts(s(&m, "ts").unwrap_or_default()).unwrap_or(terima);
-        let ts_sync = m["ts_sync"].as_bool().unwrap_or(false);
-        // Pesan wasiat disusun saat sambung → ts-nya basi; pakai waktu terima.
-        let wasiat = t.jenis == Jenis::Online && s(&m, "alasan") == Some("will");
-        let ts_efektif = if ts_sync && !wasiat { ts_perangkat } else { terima };
-        let inti = Inti {
-            t: &t,
-            msg_id: s(&m, "msg_id").unwrap_or_default(),
-            schema_version: s(&m, "schema_version").unwrap_or_default(),
-            ts_perangkat,
-            ts_sync,
-            ts_terima: terima,
-            ts_efektif,
-            uptime_ms: m["uptime_ms"].as_u64().unwrap_or(0),
-            fw_version: s(&m, "fw_version"),
-            mode: s(&m, "mode"),
-            synthetic: m["synthetic"].as_bool().unwrap_or(false),
-        };
+        let inti = bangun_inti(&t, &m, terima);
         let luar = rentang::periksa(t.jenis, &m);
 
         let simpan = self.simpan(&inti, &m, &luar).await;
@@ -208,6 +195,61 @@ impl Ingestion {
             _ => {}
         }
         Ok(Hasil::Diterima)
+    }
+
+    async fn cek_terdaftar(&self, t: &Topik) -> anyhow::Result<Option<Tolak>> {
+        if !self.cfg.wajib_terdaftar {
+            return Ok(None);
+        }
+        let tenant: Option<String> = sqlx::query_scalar("SELECT tenant FROM perangkat WHERE device_id = ?")
+            .bind(&t.device_id)
+            .fetch_optional(&self.db)
+            .await?;
+        let alasan = match tenant {
+            None => Some(format!("device_id {} belum terdaftar", t.device_id)),
+            Some(x) if x != t.tenant => Some(format!("tenant topik {} ≠ tenant terdaftar {x}", t.tenant)),
+            _ => None,
+        };
+        Ok(alasan.map(|r| Tolak {
+            alasan: "perangkat_tidak_terdaftar",
+            rincian: r,
+            tenant: Some(t.tenant.clone()),
+            device_id: Some(t.device_id.clone()),
+        }))
+    }
+
+    /// Proses ulang satu pesan surat mati dengan skema yang berlaku SEKARANG.
+    ///
+    /// Memakai validator, pemeriksaan pendaftaran, V8 rentang, dan INSERT yang
+    /// sama dengan jalur langsung, dengan `ts_terima` = waktu terima ASLI pesan
+    /// (latensi tetap benar). Sengaja TIDAK: menulis surat mati baru, mengubah
+    /// penghitung penerimaan (riwayat saat tiba tetap "ditolak"), memperbarui
+    /// keadaan perangkat (D1/D2), atau meneruskan ke server OTA — pesannya lama.
+    /// `tulis = false`: hanya periksa (uji kering).
+    pub async fn proses_ulang(
+        &self,
+        topik: &str,
+        muatan: &[u8],
+        terima: NaiveDateTime,
+        tulis: bool,
+    ) -> anyhow::Result<Result<Hasil, Tolak>> {
+        let (t, m) = match self.validator.periksa(topik, muatan, self.cfg.batas_muatan_byte) {
+            Ok(x) => x,
+            Err(tolak) => return Ok(Err(tolak)),
+        };
+        if let Some(tolak) = self.cek_terdaftar(&t).await? {
+            return Ok(Err(tolak));
+        }
+        if !tulis {
+            return Ok(Ok(Hasil::Diterima));
+        }
+        let inti = bangun_inti(&t, &m, terima);
+        let luar = rentang::periksa(t.jenis, &m);
+        match self.simpan(&inti, &m, &luar).await {
+            Ok(()) => Ok(Ok(Hasil::Diterima)),
+            Err(e) if e.as_database_error().is_some_and(|d| d.is_unique_violation()) => Ok(Ok(Hasil::Duplikat)),
+            Err(e) => Err(e.into()),
+        }
     }
 
     async fn tolak(&self, topik: &str, muatan: &[u8], terima: NaiveDateTime, t: Tolak) -> anyhow::Result<Hasil> {

@@ -128,11 +128,12 @@ platform/
   dasbor/                React (D1–D6)
   alat_uji/              pelanggan pencatat, penerbit tiruan, uji penolakan/dedup/OTA,
                          sesi_integrasi.py (I1/I2/I6), kampanye_ota.py (I3/I4, T-OTA-*),
-                         cek_perangkat.py (diagnosis papan), uji_volume.py (T-DB-03)
+                         cek_perangkat.py (diagnosis papan), uji_volume.py (T-DB-03),
+                         proses_ulang_surat_mati.py
 laporan_otomatis/        query/*.sql, tools/*.py, gnuplot/*.gp, templat/, jalankan.sh, laporan_resmi.sh
 hasil/                   bukti pengujian (contoh_sandbox/ = data sintetis)
 dok/                     laporan akhir, matriks pengujian, panduan deploy, catatan migrasi
-deploy/                  konfigurasi Mosquitto (ACL), unit systemd, buat_arsip.sh
+deploy/                  konfigurasi Mosquitto (ACL), unit systemd, buat_arsip.sh, perbarui_platform.sh
 ```
 
 ## Pengujian cepat (lingkungan lokal)
