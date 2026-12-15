@@ -2,7 +2,7 @@
 """Jalankan satu kampanye OTA ke papan SUNGGUHAN dan simpan buktinya.
 
 Satu perintah untuk T-OTA-01..07 / uji I3 dan I4:
-  1. unggah biner ke registri (dilewati bila versi sudah ada),
+  1. unggah biner ke registri (bila versi sudah ada: sha256 berkas WAJIB sama, kalau tidak berhenti),
   2. buat kampanye untuk perangkat,
   3. pantau sampai perangkat selesai (CONFIRMED / FAILED / ROLLED_BACK / IDLE)
      atau batas waktu habis,
@@ -93,6 +93,15 @@ def main():
         print(f"registri: {r['fw_version']} {r['ukuran_byte']} byte sha256 {r['sha256']}")
         reg = {f["fw_version"]: f for f in api("/api/firmware")}
     fw = reg[a.versi]
+    if a.berkas:  # versi sudah ada: berkas yang diserahkan HARUS biner yang sama
+        import hashlib
+        sha = hashlib.sha256(open(os.path.expanduser(a.berkas), "rb").read()).hexdigest()
+        if sha != fw["sha256"]:
+            sys.exit(f"!! versi {a.versi} di registri adalah biner LAIN (sha256 {fw['sha256'][:16]}…, "
+                     f"{fw['ukuran_byte']} byte, catatan: {fw.get('catatan_perubahan') or '-'}),\n"
+                     f"   sedangkan {a.berkas} ber-sha256 {sha[:16]}…. Kampanye TIDAK dibuat.\n"
+                     f"   Bila entri registri itu tiruan simulator: python3 platform/alat_uji/pensiunkan_firmware_tiruan.py")
+        print(f"registri: {a.versi} sudah ada, sha256 cocok dengan {os.path.basename(a.berkas)}")
 
     perangkat = {d["device_id"]: d for d in api("/api/perangkat")}
     d = perangkat.get(a.device)
