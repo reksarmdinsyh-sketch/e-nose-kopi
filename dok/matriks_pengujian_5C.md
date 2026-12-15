@@ -16,7 +16,7 @@ bukti server = `hasil/server_20261208/` (VM Azure, data sintetis).
 | T-MQTT-04 | Dedup QoS 1: baris = pesan unik, sesi diputus | `hasil/server_20261208/bukti_dedup.log` | LULUS | LULUS (300 = 300) |
 | T-DB-01 | Batasan keunikan di basis data | `platform/basisdata/skema.sql` (`uq_*_dev_msg`) | BELUM | ada di skema |
 | T-DB-02 | `mode`, `synthetic` tersimpan dan dipakai menyaring | `laporan_otomatis/query/*.sql` + `stat.json` | BELUM | penyaring ada di semua kueri |
-| T-DB-03 | Kueri agregasi berjendela waktu atas volume data uji | `hasil/uji_volume_db.log` (`alat_uji/uji_volume.py` di VM) | BELUM — satu perintah di VM | LULUS — 100.000 baris, kueri terlama 368 ms (`contoh_sandbox/uji_volume_db.log`) |
+| T-DB-03 | Kueri agregasi berjendela waktu atas volume data uji | `hasil/server_20261215/uji_volume_db.log` | LULUS — 200.000 baris di VM: jendela 1 jam ≤ 25 ms, 24 jam ≤ 291 ms, 7 hari ≤ 5,2 s; D3 ≤ 23 ms | LULUS — 100.000 baris (`contoh_sandbox/uji_volume_db.log`) |
 | T-DSH-01 | Tiga keadaan perangkat terbedakan | tangkapan dasbor + rekaman | BELUM | terlihat (daring/luring terberitahu/hilang kontak) |
 | T-DSH-02 | Versi firmware di dasbor dari telemetri | tangkapan dasbor | BELUM | ya (`perangkat.fw_version` dari muatan) |
 | T-DSH-03 | Kemajuan OTA per perangkat + deteksi mandek | tangkapan dasbor + rekaman | BELUM | LULUS — `sim_ota_08-mandek.log` |
