@@ -22,7 +22,7 @@ bukti server = `hasil/server_20261208/` (VM Azure, data sintetis).
 | T-DSH-03 | Kemajuan OTA per perangkat + deteksi mandek | tangkapan dasbor + rekaman | BELUM | LULUS — `sim_ota_08-mandek.log` |
 | T-OTS-01 | Manifes lolos pemeriksaan perangkat | `hasil/ota_status_I3-T-OTA-01.log` + berita acara I3 | LULUS — papan `g07-b01` menerima manifes 1.1.0 dan mencapai CONFIRMED (15 Des) | lolos simulator |
 | T-OTS-02 | Jumlah potongan dan hash total konsisten | berita acara I3 | LULUS — 595/595 potongan, SHA-256 total diverifikasi papan (VERIFYING → READY_TO_BOOT) | uji unit `potongan_tersusun_ulang_sama_dengan_hash_utuh` |
-| T-OTS-03 | Riwayat kampanye gagal tercatat | `hasil/server_20261208/registri_firmware.csv` | LULUS (data sintetis) | ya (6 kampanye gagal/rollback) |
+| T-OTS-03 | Riwayat kampanye gagal tercatat | `hasil/registri_firmware.csv` (15 Des) + `server_20261208/` | LULUS — papan nyata: `ota-20261215-02` gagal (`tulis_flash_gagal`) dan `ota-20261215-04` rollback tercatat di registri | ya (6 kampanye gagal/rollback) |
 | T-STA-01 | Enam kelompok statistik terisi dari data nyata | `hasil/stat.json` | BELUM | terisi dari data sintetis |
 | T-STA-02 | Angka PDF cocok dengan hitungan manual atas `.dat` | `hasil/laporan_resmi/periksa_manual.md` (otomatis di `laporan_resmi.sh`) | BELUM — diambil di I5 | LULUS 45/45 atas laporan server 8 Des (`server_20261208/periksa_manual_T-STA-02.md`) |
 | T-STA-03 | Uji hipotesis lengkap (asumsi, efek, selang) | `dok/laporan.pdf` | BELUM | ya di laporan otomatis sintetis |
@@ -43,6 +43,6 @@ Langkah dan perintah tiap sesi: `dok/panduan_integrasi.md`.
 | I1 | Kontrak diperiksa silang, satu muatan contoh diurai | `kontrak/berita_acara_integrasi_I1_20261215.md` | LULUS — kontrak v1.0 dibekukan 15 Des; muatan `g07-b01` tersimpan (tinggal nama & tanda tangan) |
 | I2 | Telemetri ≥ 30 menit, selisih dijelaskan dengan angka | berita acara I2 | BELUM |
 | I3 | Kampanye OTA berhasil di papan | `kontrak/berita_acara_integrasi_I3_20261215.md` | LULUS — 0.1.0 → 1.1.0, 595/595, CONFIRMED (15 Des) |
-| I4 | Kampanye OTA gagal + rollback di papan | berita acara I4 | BELUM |
+| I4 | Kampanye OTA gagal + rollback di papan | `kontrak/berita_acara_integrasi_I4_20261215.md` | LULUS — 1.2.0-failtest → ROLLED_BACK (self_test_gagal) → kembali 1.1.0 (15 Des) |
 | I5 | Laporan PDF atas periode I2–I4, data sintetis tersaring | berita acara I5 + PDF | BELUM |
 | I6 | Ketahanan: jaringan putus, broker mati, papan mati paksa | berita acara I6 | BELUM |
