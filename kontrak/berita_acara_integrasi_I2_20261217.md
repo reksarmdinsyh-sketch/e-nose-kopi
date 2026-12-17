@@ -9,7 +9,7 @@ Telemetri papan sungguhan selama ≥ 30 menit. Jumlah pesan yang diterbitkan 5A 
 | Peserta 5C | [ISI nama anggota Kelompok 7, kelas 5C] |
 | Versi kontrak MQTT / OTA yang berlaku | v1.0 / v1.0, dengan amandemen A1 (alamat broker `caboose.proxy.rlwy.net:13537`) |
 | `device_id` yang dipakai | `g07-b01` (tenant `kel-07`), nomor boot `000567` (papan tidak restart selama sesi) |
-| Firmware papan | 1.1.1, slot A, mode `replay` |
+| Firmware papan | 1.1.1, slot A, mode `replay`; SHA-256 biner [ISI dari 5A] |
 | Platform | Railway (Singapura), commit `f15bfc5`; broker Mosquitto 2.0.21 dan platform dalam satu kontainer, MySQL di layanan terpisah |
 | Rekaman mentah 5C | `hasil/sesi_I2_20261217T154807Z/rekaman.jsonl` (SHA-256 `c6a3a1b2e296d3c17668bb039d57d1f9bf51d85f24eecf26789ae363208ff3f8`) + `ringkasan.md` |
 
