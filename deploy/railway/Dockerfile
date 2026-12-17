@@ -13,12 +13,14 @@ RUN cargo build --release --locked
 
 FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      mosquitto mosquitto-clients python3 python3-pip python3-pymysql python3-cryptography \
+      mosquitto mosquitto-clients python3 python3-pip \
       ca-certificates curl procps gnuplot-nox poppler-utils \
       texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures \
     && rm -rf /var/lib/apt/lists/*
 COPY laporan_otomatis/requirements.txt /tmp/req.txt
-RUN pip3 install --no-cache-dir --break-system-packages -r /tmp/req.txt
+# Semua pustaka Python lewat pip (bukan apt): pip tidak dapat mengganti paket milik Debian.
+# cryptography dibutuhkan PyMySQL untuk autentikasi caching_sha2_password MySQL 8+.
+RUN pip3 install --no-cache-dir --break-system-packages -r /tmp/req.txt cryptography
 # Tata letak sama dengan repo (REPO = /app), sehingga skrip alat_uji/laporan berjalan apa adanya.
 WORKDIR /app/platform
 COPY --from=bangun /src/platform/target/release/iot5-platform ./target/release/iot5-platform
