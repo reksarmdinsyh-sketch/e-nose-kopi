@@ -203,8 +203,8 @@ perangkat bertanda `tiruan`, dan tercatat jelas di registri.
 - Hak terbit ke `ota/offer` dan `ota/chunk` hanya untuk identitas server OTA (ACL broker).
 - Hash SHA-256 seluruh biner diperiksa sebelum slot ditandai dapat di-boot.
 - Nomor versi monoton; penurunan hanya dengan `allow_downgrade = true`.
-- **TLS tidak dipakai pada v1.0** (keputusan bersama 5A–5C): firmware Rust no_std
-  5A belum memiliki tumpukan TLS dan pemasangannya tidak sempat sebelum tenggat.
+- **TLS tidak dipakai pada v1.0** (keputusan bersama 5A–5C, 11 Des 2026): sertifikat
+  dan konfigurasi TLS di kedua sisi tidak sempat dipasang dan diuji sebelum tenggat.
   Panduan mewajibkan TLS "bila broker menyediakannya". Risiko lalu lintas tanpa
   enkripsi dikurangi dengan akun per perangkat + ACL, dan dicatat sebagai
   keterbatasan di laporan kedua kelas.

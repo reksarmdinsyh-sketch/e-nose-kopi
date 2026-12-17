@@ -28,6 +28,10 @@ Kampanye OTA berhasil pada papan sungguhan (T-OTA-01).
 | 3 | Deskriptor app ESP-IDF di biner berisi versi git `dd1f612-dirty` (dibangun dari kode yang belum di-commit) | 5A | selesai — kode disimpan di commit 5A `06ab8c1` (15 Des) |
 | 4 | Manifes mengirim `timeout_self_test_s = 60`, padahal kontrak OTA v1.0 = 90 (ditemukan 5A dari log serial). Penyebab: `/etc/iot5/platform.env` di VM dibuat 8 Des dari templat lama dan menimpa nilai bawaan kode (90). Uji tetap sah karena self-test papan selesai sebelum 60 s, tetapi nilai tidak sesuai kontrak. Perbaikan: nilai di VM disetel 90; `kampanye_ota.py` kini mencetak nilai manifes dan memberi peringatan bila berbeda dari kontrak | 5C | selesai 15 Des 16:51 UTC — `platform.env`: chunk 2048, unduh 300, self-test 90, laju 6/s, maks 3 putaran, jeda 5 s; platform di-restart |
 
+## Catatan 17 Desember 2026
+
+Berkas log asli (`hasil/ota_status_*.log`, `hasil/registri_firmware.csv`) tertahan di disk VM Azure yang langganannya dinonaktifkan 17 Des 2026 (kredit habis). Keluaran terminal yang dicatat saat sesi disimpan apa adanya di `hasil/server_20261215/transkrip_I3_I4.txt`.
+
 ## Butir belum selesai
 
 - Nama peserta dan tanda tangan.

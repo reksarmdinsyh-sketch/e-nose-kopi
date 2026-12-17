@@ -72,7 +72,11 @@ laporan PDF otomatis yang menghitung statistik dari basis data dan menggambar
 grafik dengan gnuplot.
 
 Platform berjalan di mesin virtual Azure sebagai layanan \texttt{iot5-platform}
-sejak 8 Desember 2026. Uji fungsional sisi platform dengan muatan buatan
+sejak 8 Desember 2026. Pada 17 Desember 2026 langganan \emph{Azure for Students}
+yang memuat VM dinonaktifkan karena kreditnya habis, sehingga platform dipindah ke
+laptop anggota 5C (WSL Ubuntu) dengan broker dibuka melalui terowongan TCP
+(\berkas{dok/panduan_wsl.md}); kontrak tidak berubah selain alamat broker
+(amandemen A1). Uji fungsional sisi platform dengan muatan buatan
 seluruhnya lulus: 12 dari 12 kasus penolakan dan penyuntikan
 (\berkas{hasil/server_20261208/uji_penolakan.log}), deduplikasi QoS~1 dengan
 pemutusan paksa (300 pesan unik menghasilkan 300 baris,
@@ -352,8 +356,8 @@ T-REP-01, T-SEC-02/03 & satu perintah, 0 galat pdflatex, tidak ada perintah tere
 \begin{tabularx}{\textwidth}{@{}llX@{}}\toprule Kode & Status & Bukti \\ \midrule
 I1 kontrak & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I1_20261215.md} \\
 I2 telemetri 30 menit & \belum{status} & berita acara I2, \berkas{hasil/sesi_I2_*/rekaman.jsonl} \\
-I3 OTA berhasil & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I3_20261215.md}, \berkas{hasil/ota_status_I3-T-OTA-01.log} \\
-I4 OTA gagal + rollback & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I4_20261215.md}, \berkas{hasil/ota_status_I4-T-OTA-04.log} \\
+I3 OTA berhasil & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I3_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
+I4 OTA gagal + rollback & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I4_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
 I5 laporan PDF data asli & \belum{status} & \berkas{hasil/laporan_*.pdf} \\
 I6 ketahanan & \belum{status} & berita acara I6 \\
 \bottomrule\end{tabularx}
@@ -423,6 +427,7 @@ median \latensiMedian{}\,ms, p95 \latensiPsembilanlima{}\,ms, maksimum \latensiM
 \item Broker tidak memakai TLS pada kontrak v1.0 (keputusan bersama 5A--5C pada 11 Desember 2026, karena sertifikat dan konfigurasi TLS di kedua sisi tidak dapat diselesaikan dan diuji dalam tenggat); lalu lintas MQTT dan dasbor tanpa enkripsi. Mitigasi: akun per perangkat, ACL broker, login SSH hanya dengan kunci.
 \item Angka laju, ukuran muatan, dan ukuran potongan OTA adalah nilai kontrak; ketahanan broker pada laju itu baru diuji dengan satu perangkat sungguhan dan tiga perangkat tiruan.
 \item Uji volume basis data (T-DB-03) dijalankan dengan 200\,000 baris sintetis di server; kinerja pada volume data nyata yang lebih besar belum diukur (\berkas{hasil/server_20261215/uji_volume_db.log}).
+\item Server VM Azure tidak dapat dipakai sejak 17 Desember 2026 (langganan dinonaktifkan, kredit habis). Data basis data 8--15 Desember tertahan di disk VM; bukti I1, I3, dan I4 berupa berita acara dan transkrip terminal (\berkas{hasil/server_20261215/transkrip_I3_I4.txt}), bukan berkas log asli. Platform pengganti berjalan di laptop dan hanya tersedia selama laptop menyala; broker dijangkau lewat layanan terowongan pihak ketiga \texttt{bore.pub}.
 \item Alarm (D6) baru dibuktikan dengan perangkat tiruan; papan 5A belum menerbitkan \texttt{event/alarm} selama integrasi.
 \item Model yang diuji pada mode replay hanya mencerminkan dataset UCI; akurasinya tidak sama dengan kemampuan mengenali gas nyata (Bagian 8.2 panduan).
 \item \belum{status I2, I5, I6 dan uji OTA T-OTA-02/03/05/06/07 di papan; perbarui sebelum penyerahan}

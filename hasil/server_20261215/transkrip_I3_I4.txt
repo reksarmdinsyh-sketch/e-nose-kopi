@@ -1,0 +1,136 @@
+# Transkrip keluaran terminal VM enose-vm, 15 Desember 2026 (UTC)
+#
+# Berkas asli (hasil/ota_status_I3-T-OTA-01.log, hasil/ota_status_I4-T-OTA-04.log,
+# hasil/ota_status_I3-percobaan-biner-tiruan.log, hasil/registri_firmware.csv) tersimpan di
+# disk VM. Langganan Azure for Students yang memuat VM dinonaktifkan 17 Des 2026 (kredit habis),
+# sehingga berkas itu tidak dapat diambil. Di bawah ini adalah keluaran terminal yang ditempel
+# anggota 5C ke catatan kerja pada saat kejadian, disalin apa adanya (tidak disunting). Baris yang
+# tidak ikut ditempel ditandai [tidak tersalin].
+
+## Percobaan I3 pertama — 2026-12-15 ±16:30 UTC (biner tiruan, temuan 2 berita acara I3)
+$ sha256sum ~/fw/simpul-p1-1.1.0.bin | cut -c1-16
+6475badfacced04c
+$ python3 platform/alat_uji/kampanye_ota.py --label I3-T-OTA-01 --versi 1.1.0 --berkas ~/fw/simpul-p1-1.1.0.bin
+perangkat g07-b01: online, firmware 0.1.0
+kampanye ota-20261215-02: 1.1.0 → g07-b01
+  [   0s] DITAWARKAN    0/30 hasil=berjalan alasan=-
+  [   2s] DOWNLOADING   0/30 hasil=berjalan alasan=-
+  [   4s] DOWNLOADING   10/30 hasil=berjalan alasan=-
+  [   6s] DOWNLOADING   20/30 hasil=berjalan alasan=-
+  [   8s] FAILED        30/30 hasil=gagal alasan=tulis_flash_gagal
+
+## I3 — kampanye ota-20261215-03, 2026-12-15 ±16:32–16:35 UTC
+$ python3 platform/alat_uji/pensiunkan_firmware_tiruan.py --ya
+FW_DIR = /home/azureuser/iot5/data_firmware
+  #1 1.1.0            1.1.0.bin -> 1.1.0-tiruan / 1.1.0-tiruan.bin
+  #2 1.2.0            1.2.0.bin -> 1.2.0-tiruan / 1.2.0-tiruan.bin
+  #3 1.2.1-failtest   1.2.1-failtest.bin -> 1.2.1-failtest-tiruan / 1.2.1-failtest-tiruan.bin
+  #4 1.2.2-failtest   1.2.2-failtest.bin -> 1.2.2-failtest-tiruan / 1.2.2-failtest-tiruan.bin
+  #5 1.0.5            1.0.5.bin -> 1.0.5-tiruan / 1.0.5-tiruan.bin
+  #6 1.3.0            1.3.0.bin -> 1.3.0-tiruan / 1.3.0-tiruan.bin
+  #1 1.1.0 -> 1.1.0-tiruan (berkas dipindah)
+  #2 1.2.0 -> 1.2.0-tiruan (berkas dipindah)
+  #3 1.2.1-failtest -> 1.2.1-failtest-tiruan (berkas dipindah)
+  #4 1.2.2-failtest -> 1.2.2-failtest-tiruan (berkas dipindah)
+  #5 1.0.5 -> 1.0.5-tiruan (berkas dipindah)
+  #6 1.3.0 -> 1.3.0-tiruan (berkas dipindah)
+$ python3 platform/alat_uji/kampanye_ota.py --label I3-T-OTA-01 --versi 1.1.0 --berkas ~/fw/simpul-p1-1.1.0.bin
+registri: 1.1.0 1218416 byte sha256 6475badfacced04cfada1e90e3146df5bff90feb91969de2c5e148dd6dc55439
+registri: 1.1.0 sudah ada, sha256 cocok dengan simpul-p1-1.1.0.bin
+perangkat g07-b01: online, firmware 0.1.0
+kampanye ota-20261215-03: 1.1.0 → g07-b01
+  [   0s] DITAWARKAN    0/595 hasil=berjalan alasan=-
+  [   2s] OFFERED       0/595 hasil=berjalan alasan=-
+  [   6s] DOWNLOADING   0/595 hasil=berjalan alasan=-
+  [   8s] DOWNLOADING   10/595 hasil=berjalan alasan=-
+  [  10s] DOWNLOADING   20/595 hasil=berjalan alasan=-
+  [  12s] DOWNLOADING   40/595 hasil=berjalan alasan=-
+  [  14s] DOWNLOADING   50/595 hasil=berjalan alasan=-
+  [  16s] DOWNLOADING   70/595 hasil=berjalan alasan=-
+  [  18s] DOWNLOADING   80/595 hasil=berjalan alasan=-
+  [  20s] DOWNLOADING   100/595 hasil=berjalan alasan=-
+  [  22s] DOWNLOADING   110/595 hasil=berjalan alasan=-
+  [  24s] DOWNLOADING   130/595 hasil=berjalan alasan=-
+  [  26s] DOWNLOADING   150/595 hasil=berjalan alasan=-
+  [  28s] DOWNLOADING   160/595 hasil=berjalan alasan=-
+  [  30s] DOWNLOADING   170/595 hasil=berjalan alasan=-
+  [  32s] DOWNLOADING   190/595 hasil=berjalan alasan=-
+  [  34s] DOWNLOADING   200/595 hasil=berjalan alasan=-
+  [  36s] DOWNLOADING   220/595 hasil=berjalan alasan=-
+  [  38s] DOWNLOADING   230/595 hasil=berjalan alasan=-
+  [  40s] DOWNLOADING   250/595 hasil=berjalan alasan=-
+  [  42s] DOWNLOADING   260/595 hasil=berjalan alasan=-
+  [  44s] DOWNLOADING   280/595 hasil=berjalan alasan=-
+  [  46s] DOWNLOADING   290/595 hasil=berjalan alasan=-
+  [  48s] DOWNLOADING   310/595 hasil=berjalan alasan=-
+  [  50s] DOWNLOADING   320/595 hasil=berjalan alasan=-
+  [  52s] DOWNLOADING   340/595 hasil=berjalan alasan=-
+  [  54s] DOWNLOADING   350/595 hasil=berjalan alasan=-
+  [  56s] DOWNLOADING   370/595 hasil=berjalan alasan=-
+  [  58s] DOWNLOADING   380/595 hasil=berjalan alasan=-
+  [  60s] DOWNLOADING   400/595 hasil=berjalan alasan=-
+  [  62s] DOWNLOADING   410/595 hasil=berjalan alasan=-
+  [baris setelah 62 s tidak tersalin]
+hasil: berhasil (-); bukti: hasil/ota_status_I3-T-OTA-01.log, hasil/registri_firmware.csv
+
+$ python3 platform/alat_uji/cek_perangkat.py --jam 0.2 | sed -n 1,6p
+# Diagnosis g07-b01 — 2026-12-15 16:35 UTC (jendela 0.2 jam terakhir)
+- Keadaan: **online** sejak 2026-12-15 16:34:27.522000 (alasan boot)
+- Terakhir terlihat: 2026-12-15 16:35:08.943000
+- Firmware dilaporkan: 1.1.0 (slot B, mode replay)
+$ head -3 hasil/ota_status_I3-T-OTA-01.log
+# I3-T-OTA-01 — kampanye ota-20261215-03, firmware 1.1.0 (kanal rilis, sha256 6475badfacced04cfada1e90e3146df5bff90feb91969de2c5e148dd6dc55439), perangkat g07-b01
+# skenario uji server: -
+# hasil akhir: berhasil, alasan: -, fw 0.1.0 -> 1.1.0, potongan 595/595, terkirim 1116, putaran 3, pernah mandek: False
+$ cut -d'|' -f5,6,7 hasil/ota_status_I3-T-OTA-01.log | grep -v "^#" | uniq | head -20
+ dari -> ke | alasan | potongan
+ IDLE -> OFFERED | - | 0/595
+ OFFERED -> DOWNLOADING | - | 0/595
+ DOWNLOADING -> VERIFYING | - | 595/595
+ VERIFYING -> READY_TO_BOOT | - | 595/595
+ READY_TO_BOOT -> REBOOTING | - | 595/595
+ REBOOTING -> SELF_TEST | - | 0/0
+ SELF_TEST -> CONFIRMED | - | 0/0
+
+## Laju OTA diturunkan — 2026-12-15 16:37 UTC
+$ sudo grep '^OTA_LAJU' /etc/iot5/platform.env
+OTA_LAJU_CHUNK_PER_S=6
+{"basis_data":true,"mqtt_ingestion":true,"mqtt_ota":true,"ok":true,"versi_kontrak":"1.0","versi_platform":"1.0.0","waktu":"2026-12-15T16:37:02.428Z"}
+
+## I4 — kampanye ota-20261215-04, 2026-12-15 ±16:41–16:44 UTC
+$ python3 platform/alat_uji/kampanye_ota.py --label I4-T-OTA-04 --versi 1.2.0-failtest --berkas ~/fw/simpul-p1-1.2.0-failtest.bin --kanal uji
+  [baris awal tidak tersalin]
+  [ 104s] DOWNLOADING   590/595 hasil=berjalan alasan=-
+  [ 106s] REBOOTING     595/595 hasil=berjalan alasan=-
+  [ 116s] ROLLED_BACK   595/595 hasil=rollback alasan=self_test_gagal
+  [ 124s] CONFIRMED     595/595 hasil=rollback alasan=self_test_gagal
+hasil: rollback (self_test_gagal); bukti: hasil/ota_status_I4-T-OTA-04.log, hasil/registri_firmware.csv
+
+$ python3 platform/alat_uji/cek_perangkat.py --jam 0.2 | sed -n 3,5p
+- Keadaan: **online** sejak 2026-12-15 16:43:25.819000 (alasan boot)
+- Terakhir terlihat: 2026-12-15 16:44:02.439000
+- Firmware dilaporkan: 1.1.0 (slot B, mode replay)
+$ head -3 hasil/ota_status_I4-T-OTA-04.log
+# I4-T-OTA-04 — kampanye ota-20261215-04, firmware 1.2.0-failtest (kanal uji, sha256 43ab56a45e79b71994c783ea19ddb7178516ce6f7ed78fd916db9fc0ba0f45e8), perangkat g07-b01
+# skenario uji server: -
+# hasil akhir: rollback, alasan: self_test_gagal, fw 1.1.0 -> 1.1.0, potongan 595/595, terkirim 595, putaran 1, pernah mandek: False
+$ cut -d'|' -f5,6,7 hasil/ota_status_I4-T-OTA-04.log | grep -v "^#" | uniq
+ dari -> ke | alasan | potongan
+ IDLE -> OFFERED | - | 0/595
+ OFFERED -> DOWNLOADING | - | 0/595
+ DOWNLOADING -> VERIFYING | - | 595/595
+ VERIFYING -> READY_TO_BOOT | - | 595/595
+ READY_TO_BOOT -> REBOOTING | - | 595/595
+ REBOOTING -> SELF_TEST | - | 0/0
+ SELF_TEST -> ROLLED_BACK | self_test_gagal | 0/0
+ ROLLED_BACK -> CONFIRMED | rollback_selesai | 0/0
+
+## Nilai OTA disetel sesuai kontrak — 2026-12-15 16:51 UTC
+$ sudo grep -E '^OTA_' /etc/iot5/platform.env
+OTA_CHUNK_SIZE_BYTE=2048
+OTA_LAJU_CHUNK_PER_S=6
+OTA_TIMEOUT_UNDUH_S=300
+OTA_TIMEOUT_SELF_TEST_S=90
+OTA_MAKS_PUTARAN=3
+OTA_JEDA_PUTARAN_S=5
+{"basis_data":true,"mqtt_ingestion":true,"mqtt_ota":true,"ok":true,"versi_kontrak":"1.0","versi_platform":"1.0.0","waktu":"2026-12-15T16:51:23.633Z"}

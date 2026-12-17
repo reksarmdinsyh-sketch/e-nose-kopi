@@ -52,7 +52,7 @@ tulis("kampanye_ota.csv",
       "ORDER BY k.dibuat_pada, p.device_id")
 EOF
 
-[ -f ~/iot5/hasil/uji_acl.log ] && echo "   hasil/uji_acl.log ada" || echo "   (uji_acl.log belum ada: jalankan deploy/mosquitto/uji_acl.sh)"
+[ -f hasil/uji_acl.log ] && echo "   hasil/uji_acl.log ada" || echo "   (uji_acl.log belum ada: jalankan deploy/mosquitto/uji_acl.sh)"
 
 echo "== kemas"
 ARSIP=~/bukti_5C07_$(date -u +%Y%m%dT%H%MZ).tgz
