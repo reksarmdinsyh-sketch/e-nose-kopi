@@ -78,6 +78,9 @@ def main():
     p.add_argument("--timeout-unduh", type=int)
     p.add_argument("--timeout-self-test", type=int)
     p.add_argument("--tunggu", type=int, default=900, help="batas pemantauan (detik)")
+    p.add_argument("--putus-setelah", type=int, metavar="N",
+                   help="T-OTA-03: hentikan pengiriman potongan setelah N potongan diakui (kampanye dibatalkan "
+                        "di server), lalu tunggu perangkat FAILED unduh_tidak_lengkap karena timeout_unduh_s")
     p.add_argument("--api", default=os.environ.get("API_URL", "http://127.0.0.1:8081"))
     p.add_argument("--token", default=os.environ.get("ADMIN_TOKEN"))
     a = p.parse_args()
@@ -131,8 +134,25 @@ def main():
                   f"(periksa /etc/iot5/platform.env: OTA_{medan.upper()})")
 
     mulai, terakhir, selesai_pada = time.time(), None, None
+    putus_pada, pernah_failed = None, False
+    batas_putus = int(k.get("timeout_unduh_s") or 300) + 120
     while time.time() - mulai < a.tunggu:
         r = api(f"/api/ota/kampanye/{cid}")["perangkat"][0]
+        if a.putus_setelah and putus_pada is None and r["chunk_diterima"] >= a.putus_setelah:
+            api(f"/api/ota/kampanye/{cid}/batal", data={})
+            putus_pada = time.time()
+            print(f"  [{int(putus_pada - mulai):4d}s] PUTUS: server berhenti mengirim setelah {r['chunk_diterima']} potongan; "
+                  f"menunggu perangkat FAILED (unduh_tidak_lengkap) dalam ≤ {k.get('timeout_unduh_s')} s")
+        if putus_pada is not None:
+            pernah_failed = pernah_failed or r["state"] == "FAILED"
+            if r["state"] != (terakhir or (None,))[0]:
+                print(f"  [{int(time.time() - mulai):4d}s] {r['state']:<13} {r['chunk_diterima']}/{r['chunk_total']} "
+                      f"alasan={r['alasan'] or '-'}")
+                terakhir = (r["state"],)
+            if (pernah_failed and r["state"] == "IDLE") or time.time() - putus_pada > batas_putus:
+                break
+            time.sleep(2)
+            continue
         jejak = (r["state"], r["chunk_diterima"], r["hasil"], r["mandek"])
         if jejak != terakhir:
             print(f"  [{int(time.time() - mulai):4d}s] {r['state']:<13} {r['chunk_diterima']}/{r['chunk_total']} "

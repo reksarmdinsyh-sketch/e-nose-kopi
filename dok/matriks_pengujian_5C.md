@@ -14,7 +14,7 @@ bukti server = `hasil/server_20261208/` (VM Azure, data sintetis).
 | T-ING-04 | `device_id` muatan ≠ topik → ditolak | `hasil/server_20261208/uji_penolakan.log` | LULUS | LULUS |
 | T-ING-05 | Muatan > batas → ditolak tanpa diproses sebagian | `hasil/server_20261208/uji_penolakan.log` | LULUS | LULUS (5487 B > 4096 B) |
 | T-MQTT-04 | Dedup QoS 1: baris = pesan unik, sesi diputus | `hasil/server_20261208/bukti_dedup.log` | LULUS | LULUS (300 = 300) |
-| T-DB-01 | Batasan keunikan di basis data | `platform/basisdata/skema.sql` (`uq_*_dev_msg`) | BELUM | ada di skema |
+| T-DB-01 | Batasan keunikan di basis data | `platform/basisdata/skema.sql` (`UNIQUE KEY uq_*_dev_msg (device_id, msg_id)` di setiap tabel muatan) + `hasil/server_20261208/bukti_dedup.log` | LULUS — 300 pesan unik + 40 duplikat + 1 pemutusan paksa → 300 baris | ada di skema |
 | T-DB-02 | `mode`, `synthetic` tersimpan dan dipakai menyaring | `laporan_otomatis/query/*.sql` + `stat.json` | BELUM | penyaring ada di semua kueri |
 | T-DB-03 | Kueri agregasi berjendela waktu atas volume data uji | `hasil/server_20261215/uji_volume_db.log` | LULUS — 200.000 baris di VM: jendela 1 jam ≤ 25 ms, 24 jam ≤ 291 ms, 7 hari ≤ 5,2 s; D3 ≤ 23 ms | LULUS — 100.000 baris (`contoh_sandbox/uji_volume_db.log`) |
 | T-DSH-01 | Tiga keadaan perangkat terbedakan | tangkapan dasbor + rekaman | BELUM | terlihat (daring/luring terberitahu/hilang kontak) |
@@ -46,3 +46,18 @@ Langkah dan perintah tiap sesi: `dok/panduan_integrasi.md`.
 | I4 | Kampanye OTA gagal + rollback di papan | `kontrak/berita_acara_integrasi_I4_20261215.md` | LULUS — 1.2.0-failtest → ROLLED_BACK (self_test_gagal) → kembali 1.1.0 (15 Des) |
 | I5 | Laporan PDF atas periode I2–I4, data sintetis tersaring | berita acara I5 + PDF | BELUM |
 | I6 | Ketahanan: jaringan putus, broker mati, papan mati paksa | berita acara I6 | BELUM |
+
+## Uji OTA di papan 5A (matriks 5A, kampanye dijalankan 5C)
+
+Skenario T-OTA dinilai pada Kelas 5A (Tabel 10.1, rubrik 5A level 4 menuntut T-OTA-01..07),
+tetapi kampanyenya dijalankan server 5C. Perintah: `dok/panduan_integrasi.md` §T-OTA.
+
+| Kode | Skenario | Bukti | Status |
+|---|---|---|---|
+| T-OTA-01 | Pembaruan normal | `hasil/ota_status_I3-T-OTA-01.log` | LULUS (I3, 15 Des) |
+| T-OTA-02 | Hash salah | `hasil/ota_status_T-OTA-02.log` | BELUM — `--uji hash_salah` dengan biner 1.2.0-failtest |
+| T-OTA-03 | Unduhan terputus | `hasil/ota_status_T-OTA-03.log` | BELUM — `--putus-setelah 200 --timeout-unduh 60` |
+| T-OTA-04 | Gagal uji mandiri | `hasil/ota_status_I4-T-OTA-04.log` | LULUS (I4, 15 Des) |
+| T-OTA-05 | Gagal boot | `hasil/ota_status_T-OTA-05.log` | BELUM — perlu biner gagal-boot dari 5A |
+| T-OTA-06 | Turun versi ditolak | `hasil/ota_status_T-OTA-06.log` | BELUM — `--uji turun_versi` (biner 0.1.0 dari 5A atau entri `-tiruan`) |
+| T-OTA-07 | Potongan ganda | `hasil/ota_status_T-OTA-07.log` | BELUM — `--uji potongan_ganda` dengan versi lebih tinggi (mis. 1.1.1 dari 5A) |

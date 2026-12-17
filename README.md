@@ -16,8 +16,8 @@ dan laporan PDF otomatis dengan gnuplot + LaTeX.
 | Butir | Isi |
 |---|---|
 | Kelas / kelompok | 5C / Kelompok 7 |
-| Pasangan 5A | Kelompok 7 — repo `Coffee-Enose-IoT-Project` |
-| Tenant / perangkat | `kel-07` / `g07-b01` (device 1) — menunggu persetujuan 5A di M2 |
+| Pasangan 5A | Kelompok 7 (perwakilan kontrak: Yusuf); firmware ESP-IDF, tugas P1 (D1, 12 kelas) |
+| Tenant / perangkat | `kel-07` / `g07-b01` (device 1), disepakati 5A dan dibekukan 15 Des 2026 (I1) |
 | Anggota dan pembagian kerja **yang sebenarnya** | [ISI: nama — bagian yang dikerjakan] |
 
 ## 2. Perintah tunggal
@@ -76,27 +76,35 @@ Hash kueri dicatat di `dat/kueri_manifes.json`.
 
 ## 5. Butir yang belum selesai (status terbuka)
 
-- [x] Kontrak MQTT/OTA **v1.0 dibekukan 15 Des 2026** bersama 5A (berita acara I1).
-- [x] Tenggat laporan: **18 Desember 2026**. Tenant `kel-07`, perangkat `g07-b01`; broker = Mosquitto di VM Azure kelompok (boleh dipakai ulang, dikonfirmasi dosen).
-- [ ] Firmware 5A masih memakai topik/OTA ThingsBoard dan belum memuat model; perlu disesuaikan ke kontrak v1.0.
-- [x] Platform berjalan di VM Azure (port 8081, layanan `iot5-platform`) sejak 8 Des 2026.
-      Bukti uji server (data sintetis): `hasil/server_20261208/`.
-- [ ] Papan 5A `g07-b01` sudah pernah tersambung (fw 0.1.0, 11 Des 2026), tetapi muatannya masih
-      ditolak `nilai_tidak_diizinkan`; diagnosis per percobaan: `platform/alat_uji/cek_perangkat.py`.
-- [ ] T-OTA-01..07 yang dinilai harus dibuktikan pada papan 5A (sisi 5C sudah diuji
-      dengan simulator klien, lihat `hasil/contoh_sandbox/sim_ota_*.log`).
-- [ ] Uji integrasi I1–I6 dan berita acara belum dilaksanakan (perintah dan templat siap:
-      `dok/panduan_integrasi.md`; draf berita acara terbentuk otomatis).
+Selesai:
+- [x] Kontrak MQTT/OTA **v1.0 dibekukan 15 Des 2026** bersama 5A (berita acara I1). Pembekuan terlambat dari
+      urutan M2 karena panduan diterima ketika implementasi platform sudah berjalan (catatan §14.3, laporan Bab 4).
+- [x] Platform di VM Azure (port 8081, layanan `iot5-platform`) sejak 8 Des 2026; bukti uji server `hasil/server_20261208/`, `hasil/server_20261215/`.
+- [x] Papan 5A `g07-b01` tersambung, muatan `synthetic: false` tersimpan (1.372 pesan yang sempat ditolak karena pola `label` diproses ulang).
+- [x] I3 (OTA 0.1.0 → 1.1.0) dan I4 (1.2.0-failtest → rollback ke 1.1.0) LULUS 15 Des — berita acara I3, I4.
+- [x] T-DB-01, T-DB-03, T-OTS-01..03 LULUS.
 - [x] TLS: disepakati dengan 5A **tidak dipakai di v1.0** (keterbatasan, kontrak OTA §9).
-- [ ] Laporan akhir kelompok `dok/laporan.tex` masih kerangka.
+
+Terbuka (tenggat 18 Des 2026):
+- [ ] **I2** telemetri ≥ 30 menit dengan hitungan pesan 5A, **I6** ketahanan, lalu **I5** laporan resmi
+      (`laporan_resmi.sh`) yang sekaligus menutup T-REP-02/03, T-STA-01..03, T-DB-02.
+- [ ] Tangkapan dasbor D1–D6 (`dok/tangkapan_dasbor/`) untuk T-DSH-01..03.
+- [ ] Skenario OTA papan T-OTA-02/03/05/06/07 (matriks 5A; kampanye oleh 5C) — `dok/panduan_integrasi.md`.
+- [ ] Bukti VM dikumpulkan ke repo: `deploy/kumpulkan_bukti.sh` (ota_status I3/I4, registri, penghitung, surat mati, uji ACL).
+- [ ] Nama anggota, pembagian kerja, tanda tangan (README §1, laporan, berita acara).
+- [ ] Sandi MQTT `g07-b01` diganti setelah sesi integrasi (sempat terlihat di tangkapan layar terminal 15 Des, tidak masuk repo).
+- [ ] Konfirmasi 5A: token ThingsBoard di repo lama mereka sudah dicabut.
 
 ## 6. Pernyataan bertanda [PERLU VERIFIKASI]
 
 | Pernyataan | Mengapa belum dapat diverifikasi |
 |---|---|
-| Ukuran potongan OTA 2048 byte (≈2,7 KB base64) muat di penyangga klien MQTT firmware 5A | Dari kode 5A (`MQTT_BUF_SIZE` 12288 byte) diperkirakan muat, tetapi belum diuji di papan |
-| Laju 20 potongan/detik tidak membebani broker produksi | Baru diuji di broker lokal sandbox |
-| Pola ACL `iot5/+/%u/...` berlaku seperti diharapkan pada versi Mosquitto server | Belum diterapkan di server |
+| Rollback ketika firmware baru gagal boot (T-OTA-05) bekerja di papan 5A | Bergantung pada *app rollback* bootloader ESP-IDF di papan; perlu biner gagal-boot dari 5A |
+| Kinerja kueri pada volume data nyata jangka panjang | T-DB-03 diuji dengan 200.000 baris sintetis; data nyata baru beberapa ribu baris |
+
+Sudah terverifikasi (dulu bertanda): potongan 2048 B muat di penyangga MQTT papan (I3: 595/595 potongan);
+ACL `%u` berlaku di server (`deploy/mosquitto/uji_acl.sh`, 4/4); laju OTA diturunkan ke 6 potongan/s setelah
+I3 karena papan mengakui ±7–8/s (I4: 595 kiriman, 1 putaran).
 
 ## 7. Pernyataan kredensial
 
@@ -133,7 +141,8 @@ platform/
 laporan_otomatis/        query/*.sql, tools/*.py, gnuplot/*.gp, templat/, jalankan.sh, laporan_resmi.sh
 hasil/                   bukti pengujian (contoh_sandbox/ = data sintetis)
 dok/                     laporan akhir, matriks pengujian, panduan deploy, catatan migrasi
-deploy/                  konfigurasi Mosquitto (ACL), unit systemd, buat_arsip.sh, perbarui_platform.sh
+deploy/                  konfigurasi Mosquitto (ACL), unit systemd, buat_arsip.sh, perbarui_platform.sh,
+                         kumpulkan_bukti.sh (bukti VM → hasil/ + .tgz)
 ```
 
 ## Pengujian cepat (lingkungan lokal)

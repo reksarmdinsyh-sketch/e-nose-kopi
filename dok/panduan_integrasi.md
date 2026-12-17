@@ -122,6 +122,23 @@ python3 kampanye_ota.py --label T-OTA-07 --versi 1.1.1 --uji potongan_ganda     
 python3 kampanye_ota.py --label T-OTA-06 --versi 0.1.0 --berkas ~/fw/firmware-0.1.0.bin --uji turun_versi     # versi awal papan; setelah I3 papan di 1.1.0, jadi ini turun versi yang harus ditolak papan
 ```
 
+### Sisa skenario T-OTA (matriks 5A), setelah I4
+
+Papan sekarang 1.1.0 (slot B). Setiap kampanye ±2–4 menit; kabari 5A dulu agar log serial direkam.
+
+```bash
+# T-OTA-02 hash salah: manifes membawa SHA-256 salah; papan harus FAILED hash_tidak_cocok, tetap 1.1.0
+python3 platform/alat_uji/kampanye_ota.py --label T-OTA-02 --versi 1.2.0-failtest --kanal uji --uji hash_salah
+# T-OTA-03 unduhan terputus: server berhenti setelah 200 potongan; papan harus FAILED unduh_tidak_lengkap ≤ 60 s
+python3 platform/alat_uji/kampanye_ota.py --label T-OTA-03 --versi 1.2.0-failtest --kanal uji --putus-setelah 200 --timeout-unduh 60
+# T-OTA-06 turun versi: papan harus menolak di OFFERED (versi_turun), tanpa mengunduh
+python3 platform/alat_uji/kampanye_ota.py --label T-OTA-06 --versi 0.1.0 --berkas ~/fw/<biner-0.1.0>.bin --uji turun_versi
+# T-OTA-07 potongan ganda/acak: perlu versi lebih tinggi yang lulus uji mandiri (mis. 1.1.1 dari 5A)
+python3 platform/alat_uji/kampanye_ota.py --label T-OTA-07 --versi 1.1.1 --berkas ~/fw/<biner-1.1.1>.bin --uji potongan_ganda
+# T-OTA-05 gagal boot: biner -failtest yang gagal boot (watchdog/app rollback), dari 5A
+python3 platform/alat_uji/kampanye_ota.py --label T-OTA-05 --versi 1.3.0-failtest --berkas ~/fw/<biner-gagal-boot>.bin --kanal uji
+```
+
 ## I4. Kampanye OTA gagal + rollback di papan
 
 5A menyerahkan varian `-failtest` (self-test sengaja gagal), yang **hanya**
@@ -181,6 +198,15 @@ commit dari laptop (atau unggah ke Claude):
 cd ~/iot5 && tar czf ~/bukti_$(date -u +%Y%m%d).tgz hasil/ kontrak/berita_acara_integrasi_I* dok/laporan.pdf dok/nilai.tex dok/gbr dok/dat
 # di laptop (PowerShell)
 scp azureuser@85.211.192.117:~/bukti_*.tgz .
+```
+
+Atau satu perintah yang juga membangkitkan berkas wajib Listing 15.2
+(`penghitung_penerimaan.csv`, `surat_mati_contoh.csv`, `registri_firmware.csv`,
+`kampanye_ota.csv`, `bukti_dedup.log`) dan memindai rahasia:
+
+```bash
+cd ~/iot5 && . .venv/bin/activate && set -a; . /etc/iot5/platform.env; set +a
+./deploy/kumpulkan_bukti.sh
 ```
 
 Sebelum penyerahan akhir, buat arsip dan pindai rahasia:
