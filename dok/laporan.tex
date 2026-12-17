@@ -87,8 +87,11 @@ atas himpunan data D1~\cite{d1uci,ziyatdinov2015}): kontrak v1.0 dibekukan dan
 muatan papan diurai (I1); kampanye OTA 0.1.0~$\rightarrow$~1.1.0 mencapai
 \texttt{CONFIRMED} dengan 595/595 potongan (I3); firmware
 \texttt{1.2.0-failtest} gagal uji mandiri lalu papan kembali sendiri ke 1.1.0
-(I4). Ketiganya pada 15 Desember 2026 dan tercatat di berita acara
-(Lampiran~\ref{lamp:beritaacara}). \belum{hasil I2 (telemetri 30 menit), I5 (laporan resmi), dan I6 (ketahanan)}.
+(I4). Ketiganya pada 15 Desember 2026. Pada 17 Desember, di platform
+Railway, papan menerbitkan telemetri 31 menit: 1\,860 pesan inferensi dan 31
+pesan kesehatan tersimpan seluruhnya, tanpa msg\_id hilang (I2). Semua sesi
+tercatat di berita acara (Lampiran~\ref{lamp:beritaacara}).
+\belum{hasil I5 (laporan resmi) dan I6 (ketahanan)}.
 
 % =====================================================================
 \section{Ruang Lingkup dan Pembagian Kerja}
@@ -355,7 +358,7 @@ T-REP-01, T-SEC-02/03 & satu perintah, 0 galat pdflatex, tidak ada perintah tere
 \caption{Uji integrasi I1--I6.}
 \begin{tabularx}{\textwidth}{@{}llX@{}}\toprule Kode & Status & Bukti \\ \midrule
 I1 kontrak & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I1_20261215.md} \\
-I2 telemetri 30 menit & \belum{status} & berita acara I2, \berkas{hasil/sesi_I2_*/rekaman.jsonl} \\
+I2 telemetri 30 menit & LULUS (17 Des) & \berkas{kontrak/berita_acara_integrasi_I2_20261217.md}, \berkas{hasil/sesi_I2_20261217T154807Z/rekaman.jsonl} \\
 I3 OTA berhasil & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I3_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
 I4 OTA gagal + rollback & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I4_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
 I5 laporan PDF data asli & \belum{status} & \berkas{hasil/laporan_*.pdf} \\
@@ -430,7 +433,7 @@ median \latensiMedian{}\,ms, p95 \latensiPsembilanlima{}\,ms, maksimum \latensiM
 \item Server VM Azure tidak dapat dipakai sejak 17 Desember 2026 (langganan dinonaktifkan, kredit habis). Data basis data 8--15 Desember tertahan di disk VM; bukti I1, I3, dan I4 berupa berita acara dan transkrip terminal (\berkas{hasil/server_20261215/transkrip_I3_I4.txt}), bukan berkas log asli. Platform pengganti berjalan pada masa uji coba Railway (kredit \$5, 30 hari) dan berhenti bila kredit habis; broker dijangkau lewat TCP proxy Railway tanpa TLS, dengan akun per perangkat dan ACL tetap berlaku.
 \item Alarm (D6) baru dibuktikan dengan perangkat tiruan; papan 5A belum menerbitkan \texttt{event/alarm} selama integrasi.
 \item Model yang diuji pada mode replay hanya mencerminkan dataset UCI; akurasinya tidak sama dengan kemampuan mengenali gas nyata (Bagian 8.2 panduan).
-\item \belum{status I2, I5, I6 dan uji OTA T-OTA-02/03/05/06/07 di papan; perbarui sebelum penyerahan}
+\item \belum{status I5, I6 dan uji OTA T-OTA-02/03/05/06/07 di papan; perbarui sebelum penyerahan}
 \end{itemize}
 
 \paragraph{Pernyataan bertanda [PERLU VERIFIKASI].}
@@ -467,7 +470,8 @@ direktori \berkas{kontrak/}. Ringkasannya:
 I1 & 15 Des, 15:00--16:00 & Kontrak v1.0 dibekukan; muatan \texttt{g07-b01} diurai; 5 temuan. \berkas{kontrak/berita_acara_integrasi_I1_20261215.md} \\
 I3 & 15 Des, 16:32--16:35 & \texttt{ota-20261215-03}: 0.1.0 (slot A) $\rightarrow$ 1.1.0 (slot B), 595/595, \texttt{CONFIRMED}. \berkas{kontrak/berita_acara_integrasi_I3_20261215.md} \\
 I4 & 15 Des, 16:41--16:44 & \texttt{ota-20261215-04}: \texttt{1.2.0-failtest} $\rightarrow$ \texttt{ROLLED\_BACK} (\texttt{self\_test\_gagal}) $\rightarrow$ 1.1.0 (slot B). \berkas{kontrak/berita_acara_integrasi_I4_20261215.md} \\
-I2, I5, I6 & \belum{tanggal} & \belum{ringkasan} \\
+I2 & 17 Des, 15:48--16:19 & Telemetri 31 menit di Railway: inferensi 1\,860 terbit = 1\,860 tersimpan, kesehatan 31 = 31; urutan msg\_id 1165--3055 tanpa celah; 2 kirim ulang QoS~1 terdeduplikasi; selisih $-5$ pada jendela jam dijelaskan per msg\_id. \berkas{kontrak/berita_acara_integrasi_I2_20261217.md} \\
+I5, I6 & \belum{tanggal} & \belum{ringkasan} \\
 \bottomrule\end{tabularx}
 \end{table}
 

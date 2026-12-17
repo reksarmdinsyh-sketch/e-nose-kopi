@@ -90,7 +90,8 @@ Terbuka (tenggat 18 Des 2026):
       **Railway**: dasbor https://e-nose-kopi-production.up.railway.app, broker `caboose.proxy.rlwy.net:13537`
       (`dok/panduan_railway.md`, `deploy/railway/`). Cadangan tanpa Railway: laptop WSL (`dok/panduan_wsl.md`). Bukti I3/I4 asli tertahan
       di disk VM; transkrip: `hasil/server_20261215/transkrip_I3_I4.txt`. Amandemen alamat broker A1 menunggu persetujuan 5A.
-- [ ] **I2** telemetri ≥ 30 menit dengan hitungan pesan 5A, **I6** ketahanan, lalu **I5** laporan resmi
+- [x] **I2** LULUS 17 Des (1.860/1.860 inference, 31/31 health, 0 msg_id hilang) — `kontrak/berita_acara_integrasi_I2_20261217.md`.
+- [ ] **I6** ketahanan, lalu **I5** laporan resmi
       (`laporan_resmi.sh`) yang sekaligus menutup T-REP-02/03, T-STA-01..03, T-DB-02.
 - [ ] Tangkapan dasbor D1–D6 (`dok/tangkapan_dasbor/`) untuk T-DSH-01..03.
 - [ ] Skenario OTA papan T-OTA-02/03/05/06/07 (matriks 5A; kampanye oleh 5C) — `dok/panduan_integrasi.md`.

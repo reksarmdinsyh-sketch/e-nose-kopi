@@ -41,7 +41,7 @@ Langkah dan perintah tiap sesi: `dok/panduan_integrasi.md`.
 | Kode | Yang diuji | Bukti | Status |
 |---|---|---|---|
 | I1 | Kontrak diperiksa silang, satu muatan contoh diurai | `kontrak/berita_acara_integrasi_I1_20261215.md` | LULUS — kontrak v1.0 dibekukan 15 Des; muatan `g07-b01` tersimpan (tinggal nama & tanda tangan) |
-| I2 | Telemetri ≥ 30 menit, selisih dijelaskan dengan angka | berita acara I2 | BELUM |
+| I2 | Telemetri ≥ 30 menit, selisih dijelaskan dengan angka | `kontrak/berita_acara_integrasi_I2_20261217.md`, `hasil/sesi_I2_20261217T154807Z/` (17 Des: 1.860/1.860 inference, 31/31 health, 0 msg_id hilang) | LULUS |
 | I3 | Kampanye OTA berhasil di papan | `kontrak/berita_acara_integrasi_I3_20261215.md` | LULUS — 0.1.0 → 1.1.0, 595/595, CONFIRMED (15 Des) |
 | I4 | Kampanye OTA gagal + rollback di papan | `kontrak/berita_acara_integrasi_I4_20261215.md` | LULUS — 1.2.0-failtest → ROLLED_BACK (self_test_gagal) → kembali 1.1.0 (15 Des) |
 | I5 | Laporan PDF atas periode I2–I4, data sintetis tersaring | berita acara I5 + PDF | BELUM |
