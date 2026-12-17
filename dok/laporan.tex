@@ -449,7 +449,7 @@ median \latensiMedian{}\,ms, p95 \latensiPsembilanlima{}\,ms, maksimum \latensiM
 \item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat; berkas sumbernya disebut di samping angkanya atau di keterangan gambar.
 \item Pekerjaan yang belum selesai tercantum pada Bab 10.
 \item Pernyataan bertanda [PERLU VERIFIKASI] dan alasannya tercantum pada Bab 10.
-\item Arsip tidak memuat kredensial maupun kunci privat. Rahasia yang pernah ter-commit di riwayat proyek lama telah ditangani: kata sandi MySQL dan MQTT akun \texttt{enose} diganti pada 8 Desember 2026; token ThingsBoard di berkas PoC \isi{status konfirmasi 5A}. Sandi akun MQTT \texttt{g07-b01} sempat terlihat pada tangkapan layar terminal tanggal 15 Desember (tidak masuk repositori) dan \isi{diganti pada tanggal ...}.
+\item Arsip tidak memuat kredensial maupun kunci privat. Rahasia yang pernah ter-commit di riwayat proyek lama telah ditangani: kata sandi MySQL dan MQTT akun \texttt{enose} diganti pada 8 Desember 2026; token ThingsBoard di berkas PoC \isi{status konfirmasi 5A}. Sandi akun MQTT \texttt{g07-b01} sempat terlihat pada tangkapan layar terminal tanggal 15 Desember (tidak masuk repositori) dan diganti pada 17 Desember 2026 saat platform dipindah ke Railway (papan tersambung dengan sandi baru, sidik jari SHA-256[:8] dicocokkan dengan 5A).
 \end{enumerate}
 Alat bantu AI dipakai dalam penyusunan kode dan dokumen ini; setiap anggota telah
 memeriksa dan dapat menjelaskan bagian yang menjadi tanggung jawabnya.
@@ -476,6 +476,47 @@ I5, I6 & \belum{tanggal} & \belum{ringkasan} \\
 \end{table}
 
 \section{Tangkapan Layar Dasbor}\label{lamp:tangkapan}
-\belum{tangkapan D1--D6 dari \berkas{tangkapan_dasbor/}, tanpa alamat internal atau kredensial}
+Tangkapan diambil dari dasbor di Railway pada 17 Desember 2026 pukul
+22:49--22:52 WIB (15:49--15:52 UTC), yaitu selama sesi I2, tanpa token admin
+(berkas asli di \berkas{dok/tangkapan_dasbor/}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{tangkapan_dasbor/D1_D2_perangkat.png}
+\caption{D1/D2 Perangkat: \texttt{g07-b01} daring, firmware 1.1.1 slot A
+dilaporkan lewat telemetri (dengan waktu laporannya), mode replay, RSSI dan heap
+bebas. Empat perangkat tiruan terdaftar tetapi belum pernah tersambung
+(\emph{belum diketahui}).}\label{gbr:d1d2}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{tangkapan_dasbor/D3_inferensi.png}
+\caption{D3 Inferensi, jendela 1 jam: 824 hasil klasifikasi model P1-v1
+(sumbu~$y$ = indeks label), latensi inferensi $\pm$0{,}77~ms. Celah
+$\pm$22:30--22:37 WIB bertepatan dengan deploy ulang platform di Railway; lihat
+alarm pada Gambar~\ref{gbr:d6}.}\label{gbr:d3}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{tangkapan_dasbor/D5_penerimaan.png}
+\caption{D5 Penerimaan, jendela 1 hari: 875 pesan masuk, 874 diterima,
+0 ditolak, 1 duplikat QoS~1 dibuang (0{,}11\,\%). Penghitung beresolusi jam
+UTC, sehingga hanya satu batang (jam 22.00 WIB) yang terisi.}\label{gbr:d5}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{tangkapan_dasbor/D6_alarm.png}
+\caption{D6 Alarm: tidak ada alarm aktif; riwayat memuat satu peringatan
+\texttt{publish\_gagal\_beruntun} dari \texttt{g07-b01} (pemicu 178, ambang 5)
+pukul 22:36:31 WIB, yaitu saat papan tersambung kembali setelah broker tidak
+tersedia selama deploy ulang.}\label{gbr:d6}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{tangkapan_dasbor/D4_ota.png}
+\caption{D4 OTA di Railway: formulir kampanye dan unggah firmware. Registri dan
+riwayat kampanye kosong karena basis data Railway baru; riwayat kampanye I3/I4
+(15 Desember) tertahan di VM Azure dan dibuktikan lewat berita acara dan
+transkrip.}\label{gbr:d4}
+\end{figure}
 
 \end{document}

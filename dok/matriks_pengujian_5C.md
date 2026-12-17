@@ -17,9 +17,9 @@ bukti server = `hasil/server_20261208/` (VM Azure, data sintetis).
 | T-DB-01 | Batasan keunikan di basis data | `platform/basisdata/skema.sql` (`UNIQUE KEY uq_*_dev_msg (device_id, msg_id)` di setiap tabel muatan) + `hasil/server_20261208/bukti_dedup.log` | LULUS — 300 pesan unik + 40 duplikat + 1 pemutusan paksa → 300 baris | ada di skema |
 | T-DB-02 | `mode`, `synthetic` tersimpan dan dipakai menyaring | `laporan_otomatis/query/*.sql` + `stat.json` | BELUM | penyaring ada di semua kueri |
 | T-DB-03 | Kueri agregasi berjendela waktu atas volume data uji | `hasil/server_20261215/uji_volume_db.log` | LULUS — 200.000 baris di VM: jendela 1 jam ≤ 25 ms, 24 jam ≤ 291 ms, 7 hari ≤ 5,2 s; D3 ≤ 23 ms | LULUS — 100.000 baris (`contoh_sandbox/uji_volume_db.log`) |
-| T-DSH-01 | Tiga keadaan perangkat terbedakan | tangkapan dasbor + rekaman | BELUM | terlihat (daring/luring terberitahu/hilang kontak) |
-| T-DSH-02 | Versi firmware di dasbor dari telemetri | tangkapan dasbor | BELUM | ya (`perangkat.fw_version` dari muatan) |
-| T-DSH-03 | Kemajuan OTA per perangkat + deteksi mandek | tangkapan dasbor + rekaman | BELUM | LULUS — `sim_ota_08-mandek.log` |
+| T-DSH-01 | Tiga keadaan perangkat terbedakan | `dok/tangkapan_dasbor/D1_D2_perangkat.png` | SEBAGIAN — papan nyata hanya tertangkap *daring*; luring/hilang kontak butuh I6 (tidak dilaksanakan) | terlihat (daring/luring terberitahu/hilang kontak) |
+| T-DSH-02 | Versi firmware di dasbor dari telemetri | `dok/tangkapan_dasbor/D1_D2_perangkat.png` (1.1.1, slot A, 17 Des) | LULUS | ya (`perangkat.fw_version` dari muatan) |
+| T-DSH-03 | Kemajuan OTA per perangkat + deteksi mandek | `dok/tangkapan_dasbor/D4_ota.png`, `hasil/server_20261208/sim_ota_08-mandek.log` | SEBAGIAN — registri Railway kosong; mandek dibuktikan simulator 8 Des | LULUS — `sim_ota_08-mandek.log` |
 | T-OTS-01 | Manifes lolos pemeriksaan perangkat | `hasil/ota_status_I3-T-OTA-01.log` + berita acara I3 | LULUS — papan `g07-b01` menerima manifes 1.1.0 dan mencapai CONFIRMED (15 Des) | lolos simulator |
 | T-OTS-02 | Jumlah potongan dan hash total konsisten | berita acara I3 | LULUS — 595/595 potongan, SHA-256 total diverifikasi papan (VERIFYING → READY_TO_BOOT) | uji unit `potongan_tersusun_ulang_sama_dengan_hash_utuh` |
 | T-OTS-03 | Riwayat kampanye gagal tercatat | `hasil/registri_firmware.csv` (15 Des) + `server_20261208/` | LULUS — papan nyata: `ota-20261215-02` gagal (`tulis_flash_gagal`) dan `ota-20261215-04` rollback tercatat di registri | ya (6 kampanye gagal/rollback) |

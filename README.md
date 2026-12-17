@@ -93,11 +93,11 @@ Terbuka (tenggat 18 Des 2026):
 - [x] **I2** LULUS 17 Des (1.860/1.860 inference, 31/31 health, 0 msg_id hilang) — `kontrak/berita_acara_integrasi_I2_20261217.md`.
 - [ ] **I6** ketahanan, lalu **I5** laporan resmi
       (`laporan_resmi.sh`) yang sekaligus menutup T-REP-02/03, T-STA-01..03, T-DB-02.
-- [ ] Tangkapan dasbor D1–D6 (`dok/tangkapan_dasbor/`) untuk T-DSH-01..03.
+- [x] Tangkapan dasbor D1–D6 (`dok/tangkapan_dasbor/`, 17 Des selama I2) — T-DSH-02 LULUS, T-DSH-01/03 sebagian.
 - [ ] Skenario OTA papan T-OTA-02/03/05/06/07 (matriks 5A; kampanye oleh 5C) — `dok/panduan_integrasi.md`.
 - [ ] Bukti server pengganti dikumpulkan ke repo: `deploy/kumpulkan_bukti.sh` (registri, penghitung, surat mati, log OTA).
 - [ ] Nama anggota, pembagian kerja, tanda tangan (README §1, laporan, berita acara).
-- [ ] Sandi MQTT `g07-b01` diganti setelah sesi integrasi (sempat terlihat di tangkapan layar terminal 15 Des, tidak masuk repo).
+- [x] Sandi MQTT `g07-b01` diganti 17 Des saat pindah ke Railway (sandi lama sempat terlihat di tangkapan layar terminal 15 Des, tidak masuk repo).
 - [ ] Konfirmasi 5A: token ThingsBoard di repo lama mereka sudah dicabut.
 
 ## 6. Pernyataan bertanda [PERLU VERIFIKASI]
