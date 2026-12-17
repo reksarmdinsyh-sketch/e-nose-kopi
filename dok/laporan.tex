@@ -74,9 +74,9 @@ grafik dengan gnuplot.
 Platform berjalan di mesin virtual Azure sebagai layanan \texttt{iot5-platform}
 sejak 8 Desember 2026. Pada 17 Desember 2026 langganan \emph{Azure for Students}
 yang memuat VM dinonaktifkan karena kreditnya habis, sehingga platform dipindah ke
-laptop anggota 5C (WSL Ubuntu) dengan broker dibuka melalui terowongan TCP
-(\berkas{dok/panduan_wsl.md}); kontrak tidak berubah selain alamat broker
-(amandemen A1). Uji fungsional sisi platform dengan muatan buatan
+Railway (masa uji coba, region Asia Tenggara): satu kontainer berisi Mosquitto dan
+platform, ditambah layanan MySQL (\berkas{dok/panduan_railway.md}). Kontrak tidak
+berubah selain alamat broker (amandemen A1). Uji fungsional sisi platform dengan muatan buatan
 seluruhnya lulus: 12 dari 12 kasus penolakan dan penyuntikan
 (\berkas{hasil/server_20261208/uji_penolakan.log}), deduplikasi QoS~1 dengan
 pemutusan paksa (300 pesan unik menghasilkan 300 baris,
@@ -427,7 +427,7 @@ median \latensiMedian{}\,ms, p95 \latensiPsembilanlima{}\,ms, maksimum \latensiM
 \item Broker tidak memakai TLS pada kontrak v1.0 (keputusan bersama 5A--5C pada 11 Desember 2026, karena sertifikat dan konfigurasi TLS di kedua sisi tidak dapat diselesaikan dan diuji dalam tenggat); lalu lintas MQTT dan dasbor tanpa enkripsi. Mitigasi: akun per perangkat, ACL broker, login SSH hanya dengan kunci.
 \item Angka laju, ukuran muatan, dan ukuran potongan OTA adalah nilai kontrak; ketahanan broker pada laju itu baru diuji dengan satu perangkat sungguhan dan tiga perangkat tiruan.
 \item Uji volume basis data (T-DB-03) dijalankan dengan 200\,000 baris sintetis di server; kinerja pada volume data nyata yang lebih besar belum diukur (\berkas{hasil/server_20261215/uji_volume_db.log}).
-\item Server VM Azure tidak dapat dipakai sejak 17 Desember 2026 (langganan dinonaktifkan, kredit habis). Data basis data 8--15 Desember tertahan di disk VM; bukti I1, I3, dan I4 berupa berita acara dan transkrip terminal (\berkas{hasil/server_20261215/transkrip_I3_I4.txt}), bukan berkas log asli. Platform pengganti berjalan di laptop dan hanya tersedia selama laptop menyala; broker dijangkau lewat layanan terowongan pihak ketiga \texttt{bore.pub}.
+\item Server VM Azure tidak dapat dipakai sejak 17 Desember 2026 (langganan dinonaktifkan, kredit habis). Data basis data 8--15 Desember tertahan di disk VM; bukti I1, I3, dan I4 berupa berita acara dan transkrip terminal (\berkas{hasil/server_20261215/transkrip_I3_I4.txt}), bukan berkas log asli. Platform pengganti berjalan pada masa uji coba Railway (kredit \$5, 30 hari) dan berhenti bila kredit habis; broker dijangkau lewat TCP proxy Railway tanpa TLS, dengan akun per perangkat dan ACL tetap berlaku.
 \item Alarm (D6) baru dibuktikan dengan perangkat tiruan; papan 5A belum menerbitkan \texttt{event/alarm} selama integrasi.
 \item Model yang diuji pada mode replay hanya mencerminkan dataset UCI; akurasinya tidak sama dengan kemampuan mengenali gas nyata (Bagian 8.2 panduan).
 \item \belum{status I2, I5, I6 dan uji OTA T-OTA-02/03/05/06/07 di papan; perbarui sebelum penyerahan}

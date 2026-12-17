@@ -41,8 +41,28 @@ export MQTT_USER_INGEST=iot5-platform-ingest MQTT_USER_OTA=iot5-platform-ota MQT
 export API_ADDR="0.0.0.0:${PORT:-8081}"
 export DASBOR_DIR=dasbor/dist SKEMA_PATH=skema/muatan_v1.0.json
 export BATAS_MUATAN_BYTE=${BATAS_MUATAN_BYTE:-4096} WAJIB_TERDAFTAR=${WAJIB_TERDAFTAR:-1} ALARM_AKTIF_MENIT=${ALARM_AKTIF_MENIT:-10}
-if [ -d /data ]; then export FW_DIR=/data/firmware; else export FW_DIR=data_firmware; fi
-mkdir -p "$FW_DIR"
+# Penyimpanan: volume /data (bila dipasang) agar firmware, bukti, dan unduhan bertahan antar-deploy.
+if [ -d /data ]; then
+  export FW_DIR=/data/firmware UNDUH_DIR=/data/unduh
+  mkdir -p /data/hasil; rm -rf /app/hasil; ln -sfn /data/hasil /app/hasil
+else
+  export FW_DIR=data_firmware UNDUH_DIR=/app/unduh; mkdir -p /app/hasil
+fi
+mkdir -p "$FW_DIR" "$UNDUH_DIR"
+
+# Lingkungan alat uji untuk tab Console:  set -a; . /app/alat.env; set +a
+( umask 077; cat > /app/alat.env <<ENV
+DATABASE_URL=$DATABASE_URL
+MQTT_HOST=127.0.0.1
+MQTT_PORT=1883
+MQTT_USER=iot5-uji
+MQTT_PASS=$MQTT_PASS_UJI
+PENCATAT_PASS=$PENCATAT_PASS
+ADMIN_TOKEN=$ADMIN_TOKEN
+API_URL=http://127.0.0.1:${PORT:-8081}
+UNDUH_DIR=$UNDUH_DIR
+ENV
+)
 export OTA_CHUNK_SIZE_BYTE=${OTA_CHUNK_SIZE_BYTE:-2048} OTA_LAJU_CHUNK_PER_S=${OTA_LAJU_CHUNK_PER_S:-6}
 export OTA_TIMEOUT_UNDUH_S=${OTA_TIMEOUT_UNDUH_S:-300} OTA_TIMEOUT_SELF_TEST_S=${OTA_TIMEOUT_SELF_TEST_S:-90}
 export OTA_MAKS_PUTARAN=${OTA_MAKS_PUTARAN:-3} OTA_JEDA_PUTARAN_S=${OTA_JEDA_PUTARAN_S:-5}

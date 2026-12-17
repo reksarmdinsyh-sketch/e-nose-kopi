@@ -86,8 +86,9 @@ Selesai:
 - [x] TLS: disepakati dengan 5A **tidak dipakai di v1.0** (keterbatasan, kontrak OTA §9).
 
 Terbuka (tenggat 18 Des 2026):
-- [ ] **VM Azure mati sejak 17 Des** (langganan *Azure for Students* dinonaktifkan, kredit habis). Platform dipindah ke
-      laptop WSL: `dok/panduan_wsl.md` (`deploy/wsl/pasang_wsl.sh`, `deploy/wsl/nyalakan.sh`). Bukti I3/I4 asli tertahan
+- [x] **VM Azure mati sejak 17 Des** (langganan *Azure for Students* dinonaktifkan, kredit habis). Platform dipindah ke
+      **Railway**: dasbor https://e-nose-kopi-production.up.railway.app, broker `caboose.proxy.rlwy.net:13537`
+      (`dok/panduan_railway.md`, `deploy/railway/`). Cadangan tanpa Railway: laptop WSL (`dok/panduan_wsl.md`). Bukti I3/I4 asli tertahan
       di disk VM; transkrip: `hasil/server_20261215/transkrip_I3_I4.txt`. Amandemen alamat broker A1 menunggu persetujuan 5A.
 - [ ] **I2** telemetri ≥ 30 menit dengan hitungan pesan 5A, **I6** ketahanan, lalu **I5** laporan resmi
       (`laporan_resmi.sh`) yang sekaligus menutup T-REP-02/03, T-STA-01..03, T-DB-02.

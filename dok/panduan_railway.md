@@ -55,33 +55,32 @@ Layanan app → **Settings → Networking**:
 - Sandi: nilai `G07_PASS` → **DM pribadi**; sidik jari yang aman dibagikan:
   `grep ^G07_PASS ~/.iot5_railway_rahasia.env | cut -d= -f2 | tr -d '\n' | sha256sum | cut -c1-8`
 
-## 7. Alat uji dari laptop (WSL)
+## 7. Alat uji — langsung dari tab Console Railway
+
+Kontainer berisi semua alat uji dan rantai laporan (Python, gnuplot, LaTeX), dengan
+tata letak sama seperti repo (`/app`). Layanan app → tab **Console**, lalu:
 
 ```bash
-sudo apt install -y python3-venv mosquitto-clients
-cd ~/iot5 && python3 -m venv .venv && .venv/bin/pip install -q -r laporan_otomatis/requirements.txt
-```
-
-Buat `~/.iot5_railway.env` (izin 600) — semua nilainya dari Railway, jangan di-commit:
-
-```
-DATABASE_URL=<MySQL → Variables → MYSQL_PUBLIC_URL>
-MQTT_HOST=<host>.proxy.rlwy.net
-MQTT_PORT=<port TCP proxy>
-MQTT_USER=iot5-uji
-MQTT_PASS=<MQTT_PASS_UJI>
-PENCATAT_PASS=<PENCATAT_PASS>
-API_URL=https://<nama>.up.railway.app
-ADMIN_TOKEN=<ADMIN_TOKEN>
-```
-
-Lalu semua perintah panduan integrasi berlaku apa adanya:
-
-```bash
-cd ~/iot5 && . .venv/bin/activate && set -a; . ~/.iot5_railway.env; set +a
+cd /app && set -a; . /app/alat.env; set +a
 python3 platform/alat_uji/cek_perangkat.py --jam 1
 python3 platform/alat_uji/sesi_integrasi.py --kode I2 --durasi 1860
-python3 platform/alat_uji/kampanye_ota.py --label T-OTA-02 --versi 1.2.0-failtest --berkas ~/fw/simpul-p1-1.2.0-failtest.bin --kanal uji --uji hash_salah
+python3 platform/alat_uji/kampanye_ota.py --label T-OTA-02 --versi 1.2.0-failtest --kanal uji --uji hash_salah
+cd laporan_otomatis && ./laporan_resmi.sh <awal> <akhir>; cd /app
+./deploy/kumpulkan_bukti.sh      # .tgz bukti → diunduh lewat browser
+```
+
+Unduh hasil: `https://e-nose-kopi-production.up.railway.app/api/unduh/<nama-berkas>?token=<ADMIN_TOKEN>`
+(nama berkas dicetak `kumpulkan_bukti.sh`; token dari `iot5_railway_rahasia.txt` di laptop).
+
+**Pasang volume dulu** (klik kanan layanan app → *Attach Volume*, mount path `/data`):
+tanpa volume, `hasil/`, biner firmware, dan unduhan hilang setiap kali kontainer di-deploy ulang.
+
+Biner firmware 5A diunggah lewat API dari laptop (PowerShell), lalu kampanye dibuat di Console
+dengan `--versi` saja (tanpa `--berkas`):
+
+```powershell
+$t=((Get-Content $HOME\iot5_railway_rahasia.txt | Select-String '^ADMIN_TOKEN=').Line -split '=',2)[1]
+curl.exe -s -H "Authorization: Bearer $t" -F "fw_version=1.2.0-failtest" -F "kanal=uji" -F "catatan=dari 5A" -F "berkas=@simpul-p1-1.2.0-failtest.bin" https://e-nose-kopi-production.up.railway.app/api/firmware
 ```
 
 ## Keterbatasan

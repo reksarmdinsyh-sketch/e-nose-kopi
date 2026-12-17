@@ -24,7 +24,7 @@ mkdir -p hasil
 echo "== dari API"
 curl -fsS -H "Authorization: Bearer $ADMIN_TOKEN" "$API/api/ota/registri.csv" > hasil/registri_firmware.csv
 curl -fsS -H "Authorization: Bearer $ADMIN_TOKEN" "$API/api/surat-mati.csv?dari=2026-12-01T00:00:00Z" > hasil/surat_mati_contoh.csv
-[ -f hasil/bukti_dedup.log ] || cp hasil/server_20261208/bukti_dedup.log hasil/bukti_dedup.log
+[ -f hasil/bukti_dedup.log ] || cp hasil/server_20261208/bukti_dedup.log hasil/bukti_dedup.log 2>/dev/null || true
 
 echo "== dari basis data"
 "$PY" - <<'EOF'
@@ -55,7 +55,7 @@ EOF
 [ -f hasil/uji_acl.log ] && echo "   hasil/uji_acl.log ada" || echo "   (uji_acl.log belum ada: jalankan deploy/mosquitto/uji_acl.sh)"
 
 echo "== kemas"
-ARSIP=~/bukti_5C07_$(date -u +%Y%m%dT%H%MZ).tgz
+ARSIP="${UNDUH_DIR:-$HOME}/bukti_5C07_$(date -u +%Y%m%dT%H%MZ).tgz"
 tar czf "$ARSIP" --exclude='hasil/contoh_sandbox' --exclude='hasil/batal' hasil/ kontrak/berita_acara_integrasi_*.md \
     $(ls -d dok/laporan.pdf dok/nilai.tex dok/gbr dok/dat dok/gnuplot dok/tangkapan_dasbor 2>/dev/null)
 echo "   $ARSIP ($(du -h "$ARSIP" | cut -f1))"
@@ -65,4 +65,8 @@ if tar xzf "$ARSIP" -O 2>/dev/null | grep -aEq "(PASS|PASSWORD|SANDI|TOKEN)[A-Z_
 else
   echo "   bersih"
 fi
-echo "== unduh dari laptop (PowerShell): scp azureuser@85.211.192.117:$ARSIP ."
+if [ -n "${RAILWAY_PUBLIC_DOMAIN:-}" ]; then
+  echo "== unduh di browser: https://$RAILWAY_PUBLIC_DOMAIN/api/unduh/$(basename "$ARSIP")?token=<ADMIN_TOKEN>"
+else
+  echo "== unduh dari laptop: scp <server>:$ARSIP ."
+fi

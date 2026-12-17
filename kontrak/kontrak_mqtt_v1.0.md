@@ -213,9 +213,9 @@ Seluruh satuan tertulis di nama medan (`_ms`, `_us`, `_byte`, `_dbm`, `_c`,
 
 | Butir | Isi |
 |---|---|
-| Yang berubah | **Alamat broker saja**: `85.211.192.117:1883` → `bore.pub:<PORT>` (port dicetak `deploy/wsl/nyalakan.sh`, tersimpan di `~/iot5_alamat.txt`) |
+| Yang berubah | **Alamat broker saja**: `85.211.192.117:1883` → **`caboose.proxy.rlwy.net:13537`** (TCP proxy Railway ke Mosquitto port 1883). Dasbor: `https://e-nose-kopi-production.up.railway.app` |
 | Yang tidak berubah | Topik, nama medan, satuan, tipe, QoS, laju, ACL per perangkat, tanpa TLS — kontrak tetap **v1.0** (`schema_version` tetap `"1.0"`) |
-| Alasan | Langganan *Azure for Students* tempat VM berjalan dinonaktifkan 17 Des 2026 (kredit habis), VM tidak dapat dinyalakan. Platform dipindah ke laptop 5C (WSL Ubuntu); broker hanya mendengar 127.0.0.1 dan dibuka ke internet lewat terowongan TCP `bore` |
+| Alasan | Langganan *Azure for Students* tempat VM berjalan dinonaktifkan 17 Des 2026 (kredit habis), VM tidak dapat dinyalakan. Platform dipindah ke Railway (trial, region Southeast Asia/Singapura): satu kontainer berisi Mosquitto + platform (`deploy/railway/`), MySQL sebagai layanan Railway |
 | Masa transisi | Tidak ada: broker lama tidak dapat dijangkau sama sekali |
 | Akun | Akun `g07-b01` dibuat ulang dengan sandi baru (dikirim lewat DM pribadi, dicocokkan dengan sidik jari SHA-256) |
 | Disetujui | 5C: Kelompok 7 / 5A: [ISI: Yusuf, tanggal] |

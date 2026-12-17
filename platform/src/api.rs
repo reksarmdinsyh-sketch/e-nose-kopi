@@ -149,9 +149,44 @@ pub fn router(n: Negara) -> Router {
         .route("/api/ota/kampanye", get(daftar_kampanye))
         .route("/api/ota/kampanye/{id}", get(rinci_kampanye))
         .route("/api/ota/kampanye/{id}/log", get(log_kampanye))
+        .route("/api/unduh/{nama}", get(unduh_berkas))
         .merge(tulis)
         .fallback_service(statis)
         .with_state(n)
+}
+
+#[derive(Deserialize)]
+struct QUnduh {
+    token: Option<String>,
+}
+
+/// Unduh berkas bukti dari direktori UNDUH_DIR (mis. arsip dari kumpulkan_bukti.sh
+/// atau PDF laporan) lewat browser: /api/unduh/<nama>?token=<ADMIN_TOKEN>.
+/// Hanya nama berkas datar dengan karakter [A-Za-z0-9._-]; tanpa token admin ditolak.
+async fn unduh_berkas(State(n): State<Negara>, Path(nama): Path<String>, Query(q): Query<QUnduh>) -> Hasil {
+    let Some(benar) = n.cfg.admin_token.as_deref() else {
+        return Err((StatusCode::FORBIDDEN, "ADMIN_TOKEN belum diatur di server".into()));
+    };
+    let diberi = q.token.unwrap_or_default();
+    let sama = diberi.len() == benar.len() && diberi.bytes().zip(benar.bytes()).fold(0u8, |a, (x, y)| a | (x ^ y)) == 0;
+    if !sama {
+        return Err((StatusCode::UNAUTHORIZED, "token salah".into()));
+    }
+    if nama.is_empty() || nama.starts_with('.') || !nama.chars().all(|c| c.is_ascii_alphanumeric() || "._-".contains(c)) {
+        return Err((StatusCode::BAD_REQUEST, "nama berkas tidak sah".into()));
+    }
+    let dir = std::env::var("UNDUH_DIR").unwrap_or_else(|_| "unduh".into());
+    let isi = tokio::fs::read(format!("{dir}/{nama}"))
+        .await
+        .map_err(|_| (StatusCode::NOT_FOUND, format!("{nama} tidak ada di {dir}")))?;
+    Ok((
+        [
+            (axum::http::header::CONTENT_TYPE, "application/octet-stream".to_string()),
+            (axum::http::header::CONTENT_DISPOSITION, format!("attachment; filename=\"{nama}\"")),
+        ],
+        isi,
+    )
+        .into_response())
 }
 
 pub async fn layani(n: Negara) -> anyhow::Result<()> {
