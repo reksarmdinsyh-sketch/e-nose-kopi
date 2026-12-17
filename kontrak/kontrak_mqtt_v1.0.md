@@ -4,7 +4,7 @@
 |---|---|
 | Status | **BERLAKU — v1.0 dibekukan 15 Desember 2026 (sesi I1)**. Disusun 5C, jawaban dan persetujuan 5A tercatat di §11. Perubahan berikutnya hanya lewat §9. |
 | Dasar | Panduan Penugasan IoT 5A & 5C, Lampiran A dan Bagian 9 |
-| Pengusul 5C | [ISI NAMA PERWAKILAN 5C] |
+| Pengusul 5C | Reksa Putra Armediansyah (Kelompok 7) |
 | Penyetuju 5A | Yusuf (Kelompok 7 kelas 5A) |
 | Tenant kelompok | `kel-07` (Kelompok 7; ditetapkan internal karena dosen tidak menentukan; dipakai 5A sejak 11 Des 2026) |
 | Perangkat | `g07-b01` = papan Kelompok 7, device 1 |

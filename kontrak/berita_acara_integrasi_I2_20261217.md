@@ -6,7 +6,7 @@ Telemetri papan sungguhan selama ≥ 30 menit. Jumlah pesan yang diterbitkan 5A 
 |---|---|
 | Tanggal, waktu (UTC) | 2026-12-17, 15:48:07–16:19:07 UTC (22:48–23:19 WIB), 31,0 menit |
 | Peserta 5A | Yusuf (Kelompok 7, kelas 5A) — log serial papan (`hasil/i2/log_serial_i2.log` di repo 5A) — [ISI anggota lain] |
-| Peserta 5C | [ISI nama anggota Kelompok 7, kelas 5C] |
+| Peserta 5C | Reksa Putra Armediansyah, Faris Ahmad Holili (Kelompok 7, kelas 5C) |
 | Versi kontrak MQTT / OTA yang berlaku | v1.0 / v1.0, dengan amandemen A1 (alamat broker `caboose.proxy.rlwy.net:13537`) |
 | `device_id` yang dipakai | `g07-b01` (tenant `kel-07`), nomor boot `000567` (papan tidak restart selama sesi) |
 | Firmware papan | 1.1.1, slot A, mode `replay`; SHA-256 biner [ISI dari 5A] |
@@ -70,4 +70,4 @@ I2 **LULUS** (juga menutup T-MQTT-06: sesi kontinu ≥ 30 menit tanpa putus). Se
 
 | Perwakilan 5A | Perwakilan 5C |
 |---|---|
-| Yusuf | [ISI] |
+| Yusuf | Reksa Putra Armediansyah |

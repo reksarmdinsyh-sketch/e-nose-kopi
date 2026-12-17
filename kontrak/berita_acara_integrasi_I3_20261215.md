@@ -6,7 +6,7 @@ Kampanye OTA berhasil pada papan sungguhan (T-OTA-01).
 |---|---|
 | Tanggal, waktu (UTC) | 2026-12-15, ±16:32–16:35 UTC (23:32–23:35 WIB) |
 | Peserta 5A | Yusuf (Kelompok 7, kelas 5A) — perekaman log serial papan — [ISI anggota lain] |
-| Peserta 5C | [ISI nama anggota Kelompok 7, kelas 5C] |
+| Peserta 5C | Reksa Putra Armediansyah, Faris Ahmad Holili (Kelompok 7, kelas 5C) |
 | Versi kontrak MQTT / OTA yang berlaku | v1.0 / v1.0 (dibekukan 15 Des 2026) |
 | `device_id` yang dipakai | `g07-b01` (tenant `kel-07`) |
 | Kampanye | `ota-20261215-03`, kanal `rilis`, tanpa skenario uji |
@@ -41,4 +41,4 @@ Berkas log asli (`hasil/ota_status_*.log`, `hasil/registri_firmware.csv`) tertah
 
 | Perwakilan 5A | Perwakilan 5C |
 |---|---|
-| Yusuf | [ISI] |
+| Yusuf | Reksa Putra Armediansyah |

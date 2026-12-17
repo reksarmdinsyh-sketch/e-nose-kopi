@@ -18,7 +18,7 @@ dan laporan PDF otomatis dengan gnuplot + LaTeX.
 | Kelas / kelompok | 5C / Kelompok 7 |
 | Pasangan 5A | Kelompok 7 (perwakilan kontrak: Yusuf); firmware ESP-IDF, tugas P1 (D1, 12 kelas) |
 | Tenant / perangkat | `kel-07` / `g07-b01` (device 1), disepakati 5A dan dibekukan 15 Des 2026 (I1) |
-| Anggota dan pembagian kerja **yang sebenarnya** | [ISI: nama — bagian yang dikerjakan] |
+| Anggota dan pembagian kerja **yang sebenarnya** | Reksa Putra Armediansyah (2042241126) — server/deploy, broker, ingestion, basis data, server OTA, integrasi dengan 5A; Faris Ahmad Holili (2042241028) — dasbor, statistik, laporan otomatis, laporan LaTeX |
 
 ## 2. Perintah tunggal
 
@@ -53,7 +53,7 @@ systemd).
 | Node / dasbor | lihat `platform/dasbor/package-lock.json` (React 19, Vite 8, Recharts 3) | lock |
 | Python laporan | Python 3.12+, numpy, scipy, pymysql, paho-mqtt 2.x | `laporan_otomatis/requirements.txt` |
 | Basis data | [ISI versi MySQL/MariaDB di server] | `SELECT VERSION()` |
-| Broker | [ISI versi Mosquitto di server] | `mosquitto -h` |
+| Broker | Mosquitto 2.0.21 (Debian trixie, kontainer Railway) | `mosquitto -h` |
 | gnuplot | [ISI] — dicatat otomatis di halaman metadata laporan | `gnuplot --version` |
 | Distribusi TeX | [ISI] — dicatat otomatis di halaman metadata laporan | `pdflatex --version` |
 

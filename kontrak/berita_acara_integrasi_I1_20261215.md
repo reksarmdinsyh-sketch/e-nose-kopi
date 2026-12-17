@@ -6,7 +6,7 @@ Kontrak diperiksa silang dan dibekukan; muatan contoh dari papan diurai platform
 |---|---|
 | Tanggal, waktu (UTC) | 2026-12-15, 15:00–16:00 UTC (22:00–23:00 WIB); pembekuan lewat pesan tertulis 5A pukul ±15:59 UTC |
 | Peserta 5A | Yusuf (Kelompok 7, kelas 5A) — [ISI anggota lain] |
-| Peserta 5C | [ISI nama anggota Kelompok 7, kelas 5C] |
+| Peserta 5C | Reksa Putra Armediansyah, Faris Ahmad Holili (Kelompok 7, kelas 5C) |
 | Versi kontrak MQTT / OTA yang berlaku | **v1.0 / v1.0**, dibekukan 15 Des 2026 (`kontrak_mqtt_v1.0.md` §11, `kontrak_ota_v1.0.md` §11) |
 | `device_id` yang dipakai | `g07-b01` (tenant `kel-07`), alamat 5A 112.215.243.101 |
 | SHA-256 biner firmware yang berjalan | [ISI dari 5A]; `fw_version` dilaporkan `0.1.0`, slot A, `model_id` `P1-v1`, `model_sha256` `ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f` |
@@ -48,4 +48,4 @@ Kontrak diperiksa silang dan dibekukan; muatan contoh dari papan diurai platform
 
 | Perwakilan 5A | Perwakilan 5C |
 |---|---|
-| Yusuf | [ISI] |
+| Yusuf | Reksa Putra Armediansyah |
