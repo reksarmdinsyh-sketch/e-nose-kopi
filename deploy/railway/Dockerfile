@@ -34,5 +34,5 @@ COPY kontrak /app/kontrak
 COPY deploy /app/deploy
 COPY deploy/mosquitto/iot5_acl /app/iot5_acl
 COPY deploy/railway/mulai.sh deploy/railway/terapkan_skema.py /app/
-EXPOSE 8081 1883
+EXPOSE 8080 1883
 CMD ["bash", "/app/mulai.sh"]

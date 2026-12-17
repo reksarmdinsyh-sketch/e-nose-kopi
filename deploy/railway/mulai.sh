@@ -38,7 +38,9 @@ python3 /app/terapkan_skema.py
 # --- Lingkungan platform: nilai kontrak v1.0 sebagai bawaan
 export MQTT_HOST=127.0.0.1 MQTT_PORT=1883 MQTT_CA_FILE=
 export MQTT_USER_INGEST=iot5-platform-ingest MQTT_USER_OTA=iot5-platform-ota MQTT_CLIENT_PREFIX=iot5-platform
-export API_ADDR="0.0.0.0:${PORT:-8081}"
+# Port HTTP tetap 8080 (domain Railway diarahkan ke 8080). Variabel PORT dari Railway
+# TIDAK dipakai: Railway dapat mengisinya dengan 1883 (port TCP proxy broker) sehingga bentrok.
+export API_ADDR="0.0.0.0:${API_PORT:-8080}"
 export DASBOR_DIR=dasbor/dist SKEMA_PATH=skema/muatan_v1.0.json
 export BATAS_MUATAN_BYTE=${BATAS_MUATAN_BYTE:-4096} WAJIB_TERDAFTAR=${WAJIB_TERDAFTAR:-1} ALARM_AKTIF_MENIT=${ALARM_AKTIF_MENIT:-10}
 # Penyimpanan: volume /data (bila dipasang) agar firmware, bukti, dan unduhan bertahan antar-deploy.
@@ -59,7 +61,7 @@ MQTT_USER=iot5-uji
 MQTT_PASS=$MQTT_PASS_UJI
 PENCATAT_PASS=$PENCATAT_PASS
 ADMIN_TOKEN=$ADMIN_TOKEN
-API_URL=http://127.0.0.1:${PORT:-8081}
+API_URL=http://127.0.0.1:${API_PORT:-8080}
 UNDUH_DIR=$UNDUH_DIR
 ENV
 )
