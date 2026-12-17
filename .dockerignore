@@ -1,0 +1,9 @@
+**/target
+**/node_modules
+.venv
+hasil
+laporan_otomatis
+dok
+.git
+*.zip
+*.tgz
