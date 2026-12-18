@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # uji_acl.sh — bukti ACL bekerja (bagian dari T-SEC / Bagian 17.2).
-# Memakai akun uji dari ~/.iot5_uji.env (MQTT_PASS untuk iot5-uji,
-# PENCATAT_PASS untuk iot5-pencatat). Keluaran: ~/iot5/hasil/uji_acl.log
+# Memakai akun uji (MQTT_PASS untuk iot5-uji, PENCATAT_PASS untuk iot5-pencatat)
+# dari /app/alat.env (kontainer Railway) atau ~/.iot5_uji.env (VM).
+# Keluaran: <repo>/hasil/uji_acl.log
 set -uo pipefail
-. ~/.iot5_uji.env
+if [ -f /app/alat.env ]; then . /app/alat.env; else . ~/.iot5_uji.env; fi
 command -v mosquitto_pub >/dev/null || sudo apt-get install -y -q mosquitto-clients >/dev/null
-H=127.0.0.1; LOG=~/iot5/hasil/uji_acl.log; mkdir -p ~/iot5/hasil
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+H="${MQTT_HOST:-127.0.0.1}"; LOG="$REPO/hasil/uji_acl.log"; mkdir -p "$REPO/hasil"
 lulus=0; total=0
 cek() { # $1 keterangan  $2 topik  $3 harapan (sampai|ditolak)
   local tanda="acl-$(date +%s%N)"; total=$((total+1))
