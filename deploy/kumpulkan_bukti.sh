@@ -56,7 +56,7 @@ EOF
 
 echo "== kemas"
 ARSIP="${UNDUH_DIR:-$HOME}/bukti_5C07_$(date -u +%Y%m%dT%H%MZ).tgz"
-tar czf "$ARSIP" --exclude='hasil/contoh_sandbox' --exclude='hasil/batal' hasil/ kontrak/berita_acara_integrasi_*.md \
+tar czhf "$ARSIP" --exclude='hasil/contoh_sandbox' --exclude='hasil/batal' hasil/ kontrak/berita_acara_integrasi_*.md \
     $(ls -d dok/laporan.pdf dok/nilai.tex dok/gbr dok/dat dok/gnuplot dok/tangkapan_dasbor 2>/dev/null)
 echo "   $ARSIP ($(du -h "$ARSIP" | cut -f1))"
 echo "   pindai rahasia:"

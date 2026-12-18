@@ -52,10 +52,10 @@ systemd).
 | Rust / crate | lihat `platform/Cargo.lock` (rumqttc 0.24, sqlx 0.8, axum 0.8, jsonschema 0.65) | lock |
 | Node / dasbor | lihat `platform/dasbor/package-lock.json` (React 19, Vite 8, Recharts 3) | lock |
 | Python laporan | Python 3.12+, numpy, scipy, pymysql, paho-mqtt 2.x | `laporan_otomatis/requirements.txt` |
-| Basis data | [ISI versi MySQL/MariaDB di server] | `SELECT VERSION()` |
+| Basis data | MySQL 9.7.4 (layanan MySQL Railway) | `SELECT VERSION()` |
 | Broker | Mosquitto 2.0.21 (Debian trixie, kontainer Railway) | `mosquitto -h` |
-| gnuplot | [ISI] — dicatat otomatis di halaman metadata laporan | `gnuplot --version` |
-| Distribusi TeX | [ISI] — dicatat otomatis di halaman metadata laporan | `pdflatex --version` |
+| gnuplot | gnuplot 6.0 patchlevel 2 (dicatat otomatis di halaman metadata laporan) | `gnuplot --version` |
+| Distribusi TeX | pdfTeX 1.40.26, TeX Live 2025/Debian (dicatat otomatis) | `pdflatex --version` |
 
 ## 4. Peta berkas keluaran → angka di laporan
 
@@ -91,8 +91,8 @@ Terbuka (tenggat 18 Des 2026):
       (`dok/panduan_railway.md`, `deploy/railway/`). Cadangan tanpa Railway: laptop WSL (`dok/panduan_wsl.md`). Bukti I3/I4 asli tertahan
       di disk VM; transkrip: `hasil/server_20261215/transkrip_I3_I4.txt`. Amandemen alamat broker A1 menunggu persetujuan 5A.
 - [x] **I2** LULUS 17 Des (1.860/1.860 inference, 31/31 health, 0 msg_id hilang) — `kontrak/berita_acara_integrasi_I2_20261217.md`.
-- [ ] **I6** ketahanan, lalu **I5** laporan resmi
-      (`laporan_resmi.sh`) yang sekaligus menutup T-REP-02/03, T-STA-01..03, T-DB-02.
+- [x] **I5** LULUS 17 Des (periode 15:00–17:00 UTC; T-REP-02 identik, T-STA-02 28/28).
+- [ ] **I6** dan T-OTA-02/03/05/06/07 **tidak dilaksanakan** sebelum tenggat (laporan Bab 11, rencana di sana).
 - [x] Tangkapan dasbor D1–D6 (`dok/tangkapan_dasbor/`, 17 Des selama I2) — T-DSH-02 LULUS, T-DSH-01/03 sebagian.
 - [ ] Skenario OTA papan T-OTA-02/03/05/06/07 (matriks 5A; kampanye oleh 5C) — `dok/panduan_integrasi.md`.
 - [ ] Bukti server pengganti dikumpulkan ke repo: `deploy/kumpulkan_bukti.sh` (registri, penghitung, surat mati, log OTA).

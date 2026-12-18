@@ -91,7 +91,11 @@ muatan papan diurai (I1); kampanye OTA 0.1.0~$\rightarrow$~1.1.0 mencapai
 Railway, papan menerbitkan telemetri 31 menit: 1\,860 pesan inferensi dan 31
 pesan kesehatan tersimpan seluruhnya, tanpa msg\_id hilang (I2). Semua sesi
 tercatat di berita acara (Lampiran~\ref{lamp:beritaacara}).
-\belum{hasil I5 (laporan resmi) dan I6 (ketahanan)}.
+Rantai laporan resmi atas periode 17 Desember 15:00--17:00 UTC (I5)
+reproduktibel: dua jalan menghasilkan \texttt{stat.json} identik, dan 28 dari 28
+angka cocok dengan hitungan manual. Uji ketahanan I6 dan skenario OTA lanjutan
+(T-OTA-02, -03, -05, -06, -07) \textbf{tidak dilaksanakan} sebelum tenggat;
+alasannya dan rencananya ada di Bagian~\ref{sec:belum}.
 
 % =====================================================================
 \section{Ruang Lingkup dan Pembagian Kerja}
@@ -127,7 +131,7 @@ sendiri-sendiri.
   label/.style={font=\scriptsize, fill=white, inner sep=1pt},
   panah/.style={-{Stealth[length=2mm]}, thick}]
 \node[kotak, fill=blue!6] (papan) {Papan ESP32-S3\\(5A, \texttt{g07-b01})};
-\node[kotak, fill=gray!10, right=2.4cm of papan] (broker) {Broker Mosquitto\\VM Azure};
+\node[kotak, fill=gray!10, right=2.4cm of papan] (broker) {Broker Mosquitto\\(Railway)};
 \node[kotak, fill=violet!8, right=2.0cm of broker] (ing) {Ingestion\\validasi skema};
 \node[kotak, fill=violet!8, right=2.0cm of ing] (db) {Basis data\\MySQL};
 \node[kotak, fill=red!8, below=1.2cm of ing] (sm) {Surat mati};
@@ -177,7 +181,7 @@ papan tersambung (Bagian~\ref{sec:temuan}).
 \caption{Nilai kontrak yang disepakati.}
 \begin{tabularx}{\textwidth}{@{}lX@{}}\toprule Butir & Nilai \\ \midrule
 Pola topik & \texttt{iot5/kel-07/g07-b01/\{kategori\}/\{subtopik\}} \\
-Broker & \texttt{85.211.192.117}, port 1883 tanpa TLS; satu akun per papan + ACL \\
+Broker & \texttt{85.211.192.117}:1883 (VM Azure, s.d. 15 Des); sejak amandemen A1 (17 Des) \texttt{caboose.proxy.rlwy.net}:13537 (TCP proxy Railway ke port 1883); tanpa TLS; satu akun per papan + ACL \\
 Laju kirim & inference $\le$ 1/s; raw $\le$ 10/s (QoS 0); health 1/menit; alarm jeda $\ge$ 10 s per jenis \\
 Ukuran muatan maksimum & 4096 byte \\
 Jenis alarm & \texttt{sensor\_di\_luar\_rentang}, \texttt{ambang\_gas}, \texttt{pemanasan\_belum\_selesai}, \texttt{heap\_rendah}, \texttt{publish\_gagal\_beruntun}, \texttt{inferensi\_lambat} \\
@@ -257,7 +261,7 @@ pesan di luar periode dan tidak berubah antarjalan (prasyarat T-REP-02).
 
 % =====================================================================
 \section{Dasbor}
-Dasbor (\url{http://85.211.192.117:8081}) adalah alat operasional, bukan sumber
+Dasbor (\url{https://e-nose-kopi-production.up.railway.app}; sebelum 17 Desember di VM Azure) adalah alat operasional, bukan sumber
 angka laporan. Tangkapan layarnya ada di Lampiran~\ref{lamp:tangkapan}.
 \begin{itemize}[leftmargin=*,itemsep=0pt]
 \item \textbf{D1}: tiga keadaan perangkat dari \texttt{state/online}: daring,
@@ -334,7 +338,8 @@ Nilai $p$ besar tidak disimpulkan sebagai ``tidak ada perbedaan''.
 \texttt{stat.json} tidak memuat waktu pembangkitan, kuncinya terurut, dan
 bootstrap memakai benih tetap. Dua jalan atas periode yang sama di server
 menghasilkan \texttt{stat.json} yang identik byte demi byte
-(\belum{hash dua jalan resmi, berkas \berkas{hasil/stat_*.json.sha256}}).
+(jalan resmi I5, 17 Desember 2026: kedua jalan berhash SHA-256
+\texttt{cb5a9db2\ldots89388d69}; \berkas{hasil/laporan_resmi/reproduksi_20261217T170007Z.txt}).
 Hash PDF dapat berbeda karena PDF memuat waktu pembangkitan.
 
 % =====================================================================
@@ -361,8 +366,8 @@ I1 kontrak & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I1_20261215
 I2 telemetri 30 menit & LULUS (17 Des) & \berkas{kontrak/berita_acara_integrasi_I2_20261217.md}, \berkas{hasil/sesi_I2_20261217T154807Z/rekaman.jsonl} \\
 I3 OTA berhasil & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I3_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
 I4 OTA gagal + rollback & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I4_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
-I5 laporan PDF data asli & \belum{status} & \berkas{hasil/laporan_*.pdf} \\
-I6 ketahanan & \belum{status} & berita acara I6 \\
+I5 laporan PDF data asli & LULUS (17 Des) & \berkas{hasil/laporan_resmi/} (PDF otomatis, \texttt{stat.json}, \texttt{periksa\_manual.md}: 28/28 cocok) \\
+I6 ketahanan & TIDAK DILAKSANAKAN & Bagian~\ref{sec:belum} \\
 \bottomrule\end{tabularx}
 \end{table}
 
@@ -418,14 +423,60 @@ median \latensiMedian{}\,ms, p95 \latensiPsembilanlima{}\,ms, maksimum \latensiM
 
 \textbf{Kampanye OTA.} \jumlahKampanye{} kampanye, \otaBerhasil{} berhasil,
 \otaGagal{} gagal sebelum boot, \otaRollback{} rollback.
+\ifnum\jumlahKampanye=0
+Tidak ada kampanye OTA dalam periode ini, sehingga diagram waktu OTA tidak
+dibangkitkan. Kampanye I3 dan I4 (15 Desember) berjalan di server Azure, yang
+basis datanya tidak dapat diakses lagi (Bagian~\ref{sec:belum}).
+\else
 \gambarResmi{ota_timeline}{Diagram waktu kampanye OTA.}{gbr:ota}
+\fi
+
+\textbf{Ketersediaan perangkat} ada di Tabel~\ref{tab:ketersediaan}, dan
+\textbf{sebaran hasil klasifikasi} di Tabel~\ref{tab:klasifikasi} serta
+Gambar~\ref{gbr:klasifikasi}.
+\begin{table}[htbp]\centering\small
+\caption{Ketersediaan per perangkat dalam periode resmi. \textsuperscript{*}episode terakhir masih berlangsung di akhir periode (lama terpotong).}\label{tab:ketersediaan}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Perangkat & Daring (\%) & Cakupan (\%) & Episode luring & Hilang kontak & Rerata luring (s) & Maks luring (s) \\ \midrule
+\barisKetersediaan
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Frekuensi label klasifikasi \texttt{g07-b01} dalam periode resmi (mode replay).}\label{tab:klasifikasi}
+\begin{tabular}{@{}llrr@{}}\toprule
+Perangkat & Label & Frekuensi & Proporsi (\%) \\ \midrule
+\barisSebaranKlasifikasi
+\bottomrule\end{tabular}
+\end{table}
+\gambarResmi{sebaran_klasifikasi}{Sebaran label per perangkat.}{gbr:klasifikasi}
 
 \textbf{Pembandingan antarperangkat.} \teksPembandingan
 
-\belum{pembahasan: apa arti angka-angka di atas, termasuk selisih jumlah pesan terbit 5A vs baris tersimpan 5C}
+\paragraph{Pembahasan.}
+Periode resmi mencakup seluruh sesi I2 (15:48--16:19 UTC). Penerimaan bersih:
+tidak ada pesan ditolak, dan \pesanDuplikat{} pesan dibuang sebagai duplikat
+QoS~1. Selisih jumlah pesan antara 5A dan 5C diperiksa per msg\_id pada sesi I2.
+Dalam jendela uptime yang sama dengan log serial papan, 1\,860 pesan inferensi
+diterbitkan dan 1\,860 tersimpan, 31 pesan kesehatan diterbitkan dan 31
+tersimpan. Urutan msg\_id 1165--3055 tidak bercelah, jadi tidak ada pesan yang
+hilang. Selisih $-5$ pada tabel jendela jam berasal dari lima pesan yang tiba
+dalam jeda 5~s setelah rekaman ditutup, dan bukan pesan ganda
+(\berkas{kontrak/berita_acara_integrasi_I2_20261217.md}).
+
+Kelatenan median $\pm$1{,}1~s dihitung sebagai \texttt{ts\_terima} dikurangi
+\texttt{ts\_perangkat}. Nilai itu sudah mencakup selisih jam antara papan (NTP)
+dan server, perjalanan melalui TCP proxy Railway, dan antrean ingestion; angka
+ini bukan waktu jaringan murni. Ketersediaan dihitung terhadap seluruh periode
+2~jam, termasuk waktu sebelum papan pertama kali tersambung ke platform Railway
+pukul 15:36 UTC. Karena itu, persentase daring lebih rendah daripada keadaan
+selama sesi I2, yang berjalan tanpa putus. Sebaran label mengikuti urutan
+pemutaran ulang dataset D1 pada mode replay. Sebaran ini bukan ukuran akurasi
+model, dan pembandingan antarperangkat tidak dapat diuji karena hanya ada satu
+papan nyata.
 
 % =====================================================================
-\section{Keterbatasan dan Butir Belum Selesai}
+\section{Keterbatasan dan Butir Belum Selesai}\label{sec:belum}
 \begin{itemize}[leftmargin=*,itemsep=0pt]
 \item Broker tidak memakai TLS pada kontrak v1.0 (keputusan bersama 5A--5C pada 11 Desember 2026, karena sertifikat dan konfigurasi TLS di kedua sisi tidak dapat diselesaikan dan diuji dalam tenggat); lalu lintas MQTT dan dasbor tanpa enkripsi. Mitigasi: akun per perangkat, ACL broker, login SSH hanya dengan kunci.
 \item Angka laju, ukuran muatan, dan ukuran potongan OTA adalah nilai kontrak; ketahanan broker pada laju itu baru diuji dengan satu perangkat sungguhan dan tiga perangkat tiruan.
@@ -433,13 +484,32 @@ median \latensiMedian{}\,ms, p95 \latensiPsembilanlima{}\,ms, maksimum \latensiM
 \item Server VM Azure tidak dapat dipakai sejak 17 Desember 2026 (langganan dinonaktifkan, kredit habis). Data basis data 8--15 Desember tertahan di disk VM; bukti I1, I3, dan I4 berupa berita acara dan transkrip terminal (\berkas{hasil/server_20261215/transkrip_I3_I4.txt}), bukan berkas log asli. Platform pengganti berjalan pada masa uji coba Railway (kredit \$5, 30 hari) dan berhenti bila kredit habis; broker dijangkau lewat TCP proxy Railway tanpa TLS, dengan akun per perangkat dan ACL tetap berlaku.
 \item Alarm (D6) baru dibuktikan dengan perangkat tiruan; papan 5A belum menerbitkan \texttt{event/alarm} selama integrasi.
 \item Model yang diuji pada mode replay hanya mencerminkan dataset UCI; akurasinya tidak sama dengan kemampuan mengenali gas nyata (Bagian 8.2 panduan).
-\item \belum{status I5, I6 dan uji OTA T-OTA-02/03/05/06/07 di papan; perbarui sebelum penyerahan}
+\item \textbf{Uji yang tidak dilaksanakan (Bagian 14.3 panduan).}
+  \emph{Sudah berjalan:} I1--I5, kampanye OTA berhasil (T-OTA-01, I3) dan
+  rollback setelah uji mandiri gagal (T-OTA-04, I4).
+  \emph{Belum:} I6 (jaringan diputus, broker dihentikan lalu dihidupkan, papan
+  dimatikan paksa) dan kampanye OTA untuk T-OTA-02 (hash salah), T-OTA-03
+  (unduhan terputus), T-OTA-05 (gagal boot), T-OTA-06 (penurunan versi), dan
+  T-OTA-07 (potongan ganda). Akibatnya, keadaan \emph{luring
+  terberitahu} dan \emph{hilang kontak} papan nyata belum terekam di dasbor
+  (T-DSH-01 sebagian).
+  \emph{Penyebab:} server Azure tidak dapat dipakai sejak 17 Desember, sehingga
+  platform harus dipindah ke Railway pada hari yang sama. Registri firmware di
+  Railway masih kosong, dan sisa waktu sebelum tenggat 18 Desember dipakai untuk
+  I2 dan I5.
+  \emph{Rencana:} I6 dijalankan dengan \berkas{platform/alat_uji/sesi_integrasi.py
+  --kode I6} (rekaman $\pm$15~menit, lalu broker di-restart dan dihitung celah
+  msg\_id per gangguan). Biner 5A diunggah ulang, lalu T-OTA-02/03 dijalankan
+  dengan \berkas{kampanye_ota.py} (\texttt{--uji hash\_salah},
+  \texttt{--putus-setelah}). T-OTA-05/06/07 menunggu biner gagal-boot, 0.1.0,
+  dan versi di atas 1.1.1 dari 5A (untuk T-OTA-05, -06, dan -07). Usulan tenggat: satu minggu setelah
+  penyerahan, selama kredit Railway masih ada.
 \end{itemize}
 
 \paragraph{Pernyataan bertanda [PERLU VERIFIKASI].}
 \begin{itemize}[leftmargin=*,itemsep=0pt]
 \item Rollback saat firmware baru gagal boot (T-OTA-05) bergantung pada dukungan
-  \emph{app rollback} di bootloader papan 5A --- \belum{belum diuji di papan; perlu firmware gagal-boot dari 5A}.
+  \emph{app rollback} di bootloader papan 5A --- belum diuji di papan, karena firmware gagal-boot dari 5A belum tersedia (lihat butir di atas).
 \end{itemize}
 
 % =====================================================================
@@ -449,7 +519,7 @@ median \latensiMedian{}\,ms, p95 \latensiPsembilanlima{}\,ms, maksimum \latensiM
 \item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat; berkas sumbernya disebut di samping angkanya atau di keterangan gambar.
 \item Pekerjaan yang belum selesai tercantum pada Bab 10.
 \item Pernyataan bertanda [PERLU VERIFIKASI] dan alasannya tercantum pada Bab 10.
-\item Arsip tidak memuat kredensial maupun kunci privat. Rahasia yang pernah ter-commit di riwayat proyek lama telah ditangani: kata sandi MySQL dan MQTT akun \texttt{enose} diganti pada 8 Desember 2026; token ThingsBoard di berkas PoC \isi{status konfirmasi 5A}. Sandi akun MQTT \texttt{g07-b01} sempat terlihat pada tangkapan layar terminal tanggal 15 Desember (tidak masuk repositori) dan diganti pada 17 Desember 2026 saat platform dipindah ke Railway (papan tersambung dengan sandi baru, sidik jari SHA-256[:8] dicocokkan dengan 5A).
+\item Arsip tidak memuat kredensial maupun kunci privat. Rahasia yang pernah ter-commit di riwayat proyek lama telah ditangani: kata sandi MySQL dan MQTT akun \texttt{enose} diganti pada 8 Desember 2026; pencabutan token ThingsBoard di berkas PoC milik 5A belum dikonfirmasi 5A saat laporan ini diserahkan. Sandi akun MQTT \texttt{g07-b01} sempat terlihat pada tangkapan layar terminal tanggal 15 Desember (tidak masuk repositori) dan diganti pada 17 Desember 2026 saat platform dipindah ke Railway (papan tersambung dengan sandi baru, sidik jari SHA-256[:8] dicocokkan dengan 5A).
 \end{enumerate}
 Alat bantu AI dipakai dalam penyusunan kode dan dokumen ini; setiap anggota telah
 memeriksa dan dapat menjelaskan bagian yang menjadi tanggung jawabnya.
@@ -471,7 +541,8 @@ I1 & 15 Des, 15:00--16:00 & Kontrak v1.0 dibekukan; muatan \texttt{g07-b01} diur
 I3 & 15 Des, 16:32--16:35 & \texttt{ota-20261215-03}: 0.1.0 (slot A) $\rightarrow$ 1.1.0 (slot B), 595/595, \texttt{CONFIRMED}. \berkas{kontrak/berita_acara_integrasi_I3_20261215.md} \\
 I4 & 15 Des, 16:41--16:44 & \texttt{ota-20261215-04}: \texttt{1.2.0-failtest} $\rightarrow$ \texttt{ROLLED\_BACK} (\texttt{self\_test\_gagal}) $\rightarrow$ 1.1.0 (slot B). \berkas{kontrak/berita_acara_integrasi_I4_20261215.md} \\
 I2 & 17 Des, 15:48--16:19 & Telemetri 31 menit di Railway: inferensi 1\,860 terbit = 1\,860 tersimpan, kesehatan 31 = 31; urutan msg\_id 1165--3055 tanpa celah; 2 kirim ulang QoS~1 terdeduplikasi; selisih $-5$ pada jendela jam dijelaskan per msg\_id. \berkas{kontrak/berita_acara_integrasi_I2_20261217.md} \\
-I5, I6 & \belum{tanggal} & \belum{ringkasan} \\
+I5 & 17 Des, 17:00 & Rantai laporan resmi atas 15:00--17:00 UTC: 2 jalan, \texttt{stat.json} identik (T-REP-02); 28/28 angka cocok dengan hitungan manual (T-STA-02); data sintetis 0 baris. \berkas{hasil/laporan_resmi/} \\
+I6 & -- & Tidak dilaksanakan (Bagian~\ref{sec:belum}). \\
 \bottomrule\end{tabularx}
 \end{table}
 
