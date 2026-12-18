@@ -1,0 +1,9 @@
+# T-REP-02 reproduktibilitas — periode 2026-12-17T15:00:00Z .. 2026-12-17T17:00:00Z — 20261217T170007Z 
+stat.json jalan 1 : cb5a9db221d2ad2c37c1d66eeff2e994ed4515797218dcf4e1c38bf189388d69
+stat.json jalan 2 : cb5a9db221d2ad2c37c1d66eeff2e994ed4515797218dcf4e1c38bf189388d69
+kesimpulan        : LULUS — identik byte demi byte
+PDF (berbeda karena memuat waktu pembangkitan):
+db69a44c6251acbd0e35a5967b155f56b40e8090883f72a748c86da69990ad51  hasil/laporan_20261217.pdf
+eec64a541f1387bf91e7abd3a4dc3ccfb367ebf80e89808933151c119c0cae4c  hasil/laporan_20261217.pdf
+**Kesimpulan:** 28 dari 28 butir cocok — LULUS.
+rincian: /app/laporan_otomatis/hasil/periksa_manual.md

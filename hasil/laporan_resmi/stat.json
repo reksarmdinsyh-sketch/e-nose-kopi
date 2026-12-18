@@ -1,0 +1,259 @@
+{
+ "alarm_terbaru": [
+  {
+   "device_id": "g07-b01",
+   "jenis": "publish_gagal_beruntun",
+   "pesan_bersih": "Publikasi MQTT sempat gagal beruntun sebelum pulih",
+   "t_epoch": "1797521791.989",
+   "tingkat": "peringatan"
+  }
+ ],
+ "kelatenan": {
+  "catatan": "hanya baris ts_sync = true; nilai negatif menandakan selisih jam perangkat-platform",
+  "gambar_ada": true,
+  "jumlah_negatif": 0,
+  "maks_ms": 5484.0,
+  "median_ms": 1058.0,
+  "min_ms": 64.0,
+  "n": 2359,
+  "p95_ms": 1763.0
+ },
+ "kesehatan_penerimaan": {
+  "alasan_penolakan": [],
+  "gambar_ada": true,
+  "jumlah_jam": 2,
+  "per_perangkat": [
+   {
+    "device_id": "g07-b01",
+    "diterima": 2963,
+    "ditolak": 0,
+    "duplikat": 3,
+    "jenis": "fisik",
+    "laju_penolakan": 0.0,
+    "masuk": 2966
+   }
+  ],
+  "total": {
+   "diterima": 2963,
+   "ditolak": 0,
+   "duplikat": 3,
+   "laju_duplikat": 0.001011,
+   "laju_penolakan": 0.0,
+   "masuk": 2966
+  }
+ },
+ "ketersediaan": {
+  "gambar_ada": true,
+  "per_perangkat": [
+   {
+    "cakupan_pengamatan": 0.758477,
+    "detik_daring": 3389.0,
+    "detik_hilang_kontak": 2072.0,
+    "detik_luring_terberitahu": 0.0,
+    "detik_tidak_diketahui": 1739.0,
+    "device_id": "g07-b01",
+    "episode_hilang_kontak": 2,
+    "episode_luring": 2,
+    "episode_terakhir_terpotong_periode": true,
+    "indeks": 1,
+    "lama_luring_maks_s": 2070.9,
+    "lama_luring_rerata_s": 1036.0,
+    "proporsi_daring": 0.620586
+   }
+  ]
+ },
+ "metadata": {
+  "baris_inferensi": {
+   "dikecualikan_rentang": 0,
+   "dikecualikan_sintetis": 0,
+   "dipakai": 2904,
+   "total": 2904
+  },
+  "kueri": [
+   {
+    "berkas": "query/01_penerimaan_per_jam.sql",
+    "jumlah_baris": 2,
+    "keluaran": "dat/kueri_01_penerimaan_per_jam.tsv",
+    "sha256": "ed2b0bb315c6c2d23ee3eec1967c52539fddfb229cfc9fc26c0a559ea2e17baa"
+   },
+   {
+    "berkas": "query/02_penerimaan_per_perangkat.sql",
+    "jumlah_baris": 1,
+    "keluaran": "dat/kueri_02_penerimaan_per_perangkat.tsv",
+    "sha256": "99062889fce5219aea264bb0476d4e4ce0d57184422fe0ca74e59db33ac11033"
+   },
+   {
+    "berkas": "query/03_alasan_penolakan.sql",
+    "jumlah_baris": 0,
+    "keluaran": "dat/kueri_03_alasan_penolakan.tsv",
+    "sha256": "b8ace33a854d93a44bb4dd9e05ea22f21fc2c46a7c56f80aa869e8a6d2a6df26"
+   },
+   {
+    "berkas": "query/04_kejadian_online.sql",
+    "jumlah_baris": 5,
+    "keluaran": "dat/kueri_04_kejadian_online.tsv",
+    "sha256": "fd9c953d425287ffd01860099af93f3310c15ca5a2e064992cee6422757cdf4d"
+   },
+   {
+    "berkas": "query/05_inferensi_klasifikasi.sql",
+    "jumlah_baris": 2904,
+    "keluaran": "dat/kueri_05_inferensi_klasifikasi.tsv",
+    "sha256": "a21eebc800ab147a1579a2d5ec546d3a30c6cd7fae8db38b807b3ed3e818e482"
+   },
+   {
+    "berkas": "query/06_inferensi_regresi.sql",
+    "jumlah_baris": 0,
+    "keluaran": "dat/kueri_06_inferensi_regresi.tsv",
+    "sha256": "2f15bff8a4b36e1746e3f126541f147713633121c9ec4f98db19e7c8daaa453e"
+   },
+   {
+    "berkas": "query/07_latensi.sql",
+    "jumlah_baris": 2359,
+    "keluaran": "dat/kueri_07_latensi.tsv",
+    "sha256": "2f315ea4f205bc40c2c2beba2c4cebfe0e89779ef4530dd7c776a118195d8413"
+   },
+   {
+    "berkas": "query/08_ota_kampanye.sql",
+    "jumlah_baris": 0,
+    "keluaran": "dat/kueri_08_ota_kampanye.tsv",
+    "sha256": "e6c9bc5f3114aa4ab3509751fbecc12ba1286928256e45aab0170e82792e1e0e"
+   },
+   {
+    "berkas": "query/09_ota_status.sql",
+    "jumlah_baris": 0,
+    "keluaran": "dat/kueri_09_ota_status.tsv",
+    "sha256": "eb16609bce7c237bdc513ed2af878f05e8aa9559a68054c65bf9c073b46412f2"
+   },
+   {
+    "berkas": "query/10_jumlah_baris.sql",
+    "jumlah_baris": 1,
+    "keluaran": "dat/kueri_10_jumlah_baris.tsv",
+    "sha256": "2c5665f880d51aec92821720d8ab971b6d3ad54375c77c4cd2eef4041adb1e23"
+   },
+   {
+    "berkas": "query/11_alarm_terbaru.sql",
+    "jumlah_baris": 1,
+    "keluaran": "dat/kueri_11_alarm_terbaru.tsv",
+    "sha256": "db1821e71964e89b6ecd4bfaacd5291f102b635a0c2d2e347a5f6fdbe31ad731"
+   },
+   {
+    "berkas": "query/12_perangkat.sql",
+    "jumlah_baris": 1,
+    "keluaran": "dat/kueri_12_perangkat.tsv",
+    "sha256": "813d43ce4bb5627e5f1af0d2f0fe4a57beb403d51873219e0376398fe58ae227"
+   }
+  ],
+  "numpy": "2.5.3",
+  "perangkat": [
+   {
+    "device_id": "g07-b01",
+    "indeks": 1,
+    "jenis": "fisik",
+    "tenant": "kel-07"
+   }
+  ],
+  "periode_akhir": "2026-12-17T17:00:00Z",
+  "periode_akhir_efektif": "2026-12-17T17:00:00Z",
+  "periode_awal": "2026-12-17T15:00:00Z",
+  "periode_belum_selesai": false,
+  "python": "3.13.5",
+  "scipy": "1.18.1",
+  "sertakan_sintetis": false,
+  "versi_basis_data": "9.7.4",
+  "versi_statistik": "1.0.0"
+ },
+ "ota": {
+  "baris_diagram": [],
+  "gambar_ada": false,
+  "jumlah_kampanye": 0,
+  "kampanye": [],
+  "lama_rerata_per_keadaan_s": {},
+  "n_per_keadaan": {},
+  "total": {
+   "berhasil": 0,
+   "berjalan": 0,
+   "gagal": 0,
+   "mandek": 0,
+   "rollback": 0,
+   "target": 0
+  }
+ },
+ "pembandingan": {
+  "alpha": 0.05,
+  "benih": 20262027,
+  "jumlah_pembandingan": 0,
+  "koreksi": "Bonferroni",
+  "minimal_n_per_perangkat": 20,
+  "panjang_blok_bootstrap": 10,
+  "penjarangan_tiap": 10,
+  "uji": [
+   {
+    "fw_version": "1.1.1",
+    "jenis": "klasifikasi",
+    "mode": "replay",
+    "n_per_perangkat": {
+     "g07-b01": 291
+    },
+    "perangkat": [
+     "g07-b01"
+    ],
+    "status": "tidak diuji: kurang dari 2 perangkat dengan ≥ 20 pengamatan setelah penjarangan"
+   }
+  ],
+  "ulangan_bootstrap": 1000
+ },
+ "sebaran_inferensi": {
+  "gambar_klasifikasi_ada": true,
+  "gambar_regresi_ada": false,
+  "gas": [],
+  "klasifikasi": {
+   "g07-b01": {
+    "frekuensi": {
+     "ace-0.1": 362,
+     "ace-0.1-eth-0.3": 362,
+     "ace-0.3": 364,
+     "ace-1-eth-0.1": 725,
+     "eth-0.1": 363,
+     "eth-1": 728
+    },
+    "indeks": 1,
+    "n": 2904,
+    "proporsi": {
+     "ace-0.1": 0.1247,
+     "ace-0.1-eth-0.3": 0.1247,
+     "ace-0.3": 0.1253,
+     "ace-1-eth-0.1": 0.2497,
+     "eth-0.1": 0.125,
+     "eth-1": 0.2507
+    }
+   }
+  },
+  "label": [
+   {
+    "kode": "L1",
+    "label": "ace-0.1"
+   },
+   {
+    "kode": "L2",
+    "label": "ace-0.1-eth-0.3"
+   },
+   {
+    "kode": "L3",
+    "label": "ace-0.3"
+   },
+   {
+    "kode": "L4",
+    "label": "ace-1-eth-0.1"
+   },
+   {
+    "kode": "L5",
+    "label": "eth-0.1"
+   },
+   {
+    "kode": "L6",
+    "label": "eth-1"
+   }
+  ],
+  "regresi": {}
+ }
+}
