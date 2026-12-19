@@ -217,6 +217,7 @@ perangkat bertanda `tiruan`, dan tercatat jelas di registri.
 | 1.0-draf | 2 Des 2026 | 5C: Kelompok 7 | Draf usulan 5C dari Lampiran B panduan. |
 | 1.0-draf | 11 Des 2026 | 5A: Yusuf / 5C: Kelompok 7 | `chunk_size_byte` 2048, satu ack per potongan, `timeout_unduh_s` 300, `timeout_self_test_s` 90, tanpa TLS. |
 | **1.0** | **15 Des 2026** | 5A: Yusuf / 5C: Kelompok 7 | **Dibekukan (I1)**: ketetapan §11. |
+| 1.0 + A2 | 19 Des 2026 | 5A: Yusuf (permintaan) / 5C: Kelompok 7 | Amandemen A2 (§12): laju 5 potongan/s, jeda antarputaran 15 s, maksimum 6 putaran, `timeout_unduh_s` 600 untuk kampanye uji. |
 
 ## 11. Ketetapan pembekuan (I1, 15 Desember 2026)
 
@@ -228,3 +229,19 @@ perangkat bertanda `tiruan`, dan tercatat jelas di registri.
 | Verifikasi akhir | `fw_sha256` menentukan; `fw_crc32` opsional (tetap dikirim server). |
 | Ukuran maksimum | 4.194.304 byte (ukuran slot OTA papan); batas registri 5C diselaraskan (`BATAS_FIRMWARE_BYTE`). |
 | Waktu | `timeout_unduh_s` 300, `timeout_self_test_s` 90 (WiFi + MQTT butuh 30–40 s setelah boot). |
+
+## 12. Amandemen A2 (19 Desember 2026, 22:10 WIB)
+
+Diminta 5A setelah kampanye `ota-20261219-04` macet: MQTT papan putus dua kali (±8 s) karena jaringan, dan 11 potongan (seq 400–410) tidak pernah sampai dalam 3 putaran.
+
+| Butir | Sebelum (v1.0) | Sesudah (A2) | Cara diterapkan |
+|---|---|---|---|
+| Laju kirim | 6 potongan/s (`OTA_LAJU_CHUNK_PER_S`, I3) | **5 potongan/s** | variabel lingkungan Railway |
+| Jeda setelah tiap putaran | 5 s | **15 s** | `OTA_JEDA_PUTARAN_S` |
+| Putaran maksimum | 3 | **6** | `OTA_MAKS_PUTARAN` |
+| `timeout_unduh_s` | 300 | **600** untuk kampanye uji | parameter kampanye (`--timeout-unduh 600`) |
+
+Permintaan 5A untuk mengirim ulang hanya selama papan online belum diterapkan, karena butuh perubahan kode server. Sebagai gantinya dipakai putaran yang lebih banyak dengan jeda yang lebih panjang. Saran 5C ke 5A: pakai `clean_session=false` dengan client id tetap, supaya broker menyimpan potongan QoS 1 selama putus singkat.
+
+Berlaku untuk kampanye `ota-20261219-06` (T-OTA-05) dan `ota-20261219-07` (T-OTA-07). Persetujuan tertulis 5A: [ISI nama, tanggal].
+

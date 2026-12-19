@@ -1,0 +1,22 @@
+[
+  {
+    "fw_version": "1.2.1",
+    "fw_version_code": 10201,
+    "berkas": "simpul-p1-1.2.1.bin",
+    "fw_size_byte": 1225120,
+    "fw_sha256": "98a9eccc60bc21514415fd22c5a8f95018610d832e1a7242c33ea210cc4b611a",
+    "fw_crc32": "fea64f98",
+    "chunk_size_byte": 2048,
+    "chunk_count": 599
+  },
+  {
+    "fw_version": "1.2.2-bootfail",
+    "fw_version_code": 10202,
+    "berkas": "simpul-p1-1.2.2-bootfail.bin",
+    "fw_size_byte": 427120,
+    "fw_sha256": "26037fff6463be51910055c8e58d8ecdef6dabff6eee01a7d32514e9c01655f5",
+    "fw_crc32": "5b07d557",
+    "chunk_size_byte": 2048,
+    "chunk_count": 209
+  }
+]

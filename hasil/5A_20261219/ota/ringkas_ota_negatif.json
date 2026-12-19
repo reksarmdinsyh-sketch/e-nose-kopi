@@ -1,0 +1,253 @@
+[
+ {
+  "kampanye": "ota-20261219-01",
+  "keadaan": [
+   {
+    "jam": "21:50:34",
+    "ke": "FAILED",
+    "alasan": "versi_turun"
+   },
+   {
+    "jam": "21:50:34",
+    "ke": "IDLE",
+    "alasan": "kampanye_dibatalkan"
+   }
+  ]
+ },
+ {
+  "kampanye": "ota-20261219-02",
+  "keadaan": [
+   {
+    "jam": "21:53:14",
+    "ke": "OFFERED",
+    "alasan": null
+   },
+   {
+    "jam": "21:53:19",
+    "ke": "DOWNLOADING",
+    "alasan": null
+   },
+   {
+    "jam": "21:55:32",
+    "ke": "VERIFYING",
+    "alasan": null
+   },
+   {
+    "jam": "21:55:33",
+    "ke": "FAILED",
+    "alasan": "hash_tidak_cocok"
+   },
+   {
+    "jam": "21:55:33",
+    "ke": "IDLE",
+    "alasan": "kampanye_dibatalkan"
+   }
+  ],
+  "versi": "1.2.0-failtest",
+  "ukuran_byte": 1218096,
+  "potongan": 595,
+  "potongan_diterima": 595,
+  "mqtt_putus_saat_unduh": 1
+ },
+ {
+  "kampanye": "ota-20261219-03",
+  "keadaan": [
+   {
+    "jam": "21:56:46",
+    "ke": "OFFERED",
+    "alasan": null
+   },
+   {
+    "jam": "21:56:50",
+    "ke": "DOWNLOADING",
+    "alasan": null
+   },
+   {
+    "jam": "21:57:51",
+    "ke": "FAILED",
+    "alasan": "unduh_tidak_lengkap"
+   },
+   {
+    "jam": "21:57:51",
+    "ke": "IDLE",
+    "alasan": "kampanye_dibatalkan"
+   }
+  ],
+  "versi": "1.2.0-failtest",
+  "ukuran_byte": 1218096,
+  "potongan": 595,
+  "mqtt_putus_saat_unduh": 1,
+  "potongan_diterima": 181
+ },
+ {
+  "kampanye": "ota-20261219-04",
+  "keadaan": [
+   {
+    "jam": "22:00:22",
+    "ke": "OFFERED",
+    "alasan": null
+   },
+   {
+    "jam": "22:00:27",
+    "ke": "DOWNLOADING",
+    "alasan": null
+   },
+   {
+    "jam": "22:05:27",
+    "ke": "FAILED",
+    "alasan": "unduh_tidak_lengkap"
+   },
+   {
+    "jam": "22:05:27",
+    "ke": "IDLE",
+    "alasan": "kampanye_dibatalkan"
+   }
+  ],
+  "versi": "1.2.0-failtest",
+  "ukuran_byte": 1218096,
+  "potongan": 595,
+  "potongan_diterima": 584,
+  "mqtt_putus_saat_unduh": 2
+ },
+ {
+  "kampanye": "ota-20261219-05",
+  "keadaan": [
+   {
+    "jam": "22:09:22",
+    "ke": "OFFERED",
+    "alasan": null
+   },
+   {
+    "jam": "22:09:27",
+    "ke": "DOWNLOADING",
+    "alasan": null
+   }
+  ],
+  "versi": "1.2.0-failtest",
+  "ukuran_byte": 1218096,
+  "potongan": 595,
+  "potongan_diterima": 400,
+  "mqtt_putus_saat_unduh": 1,
+  "brownout": 5
+ },
+ {
+  "kampanye": "ota-20261219-06",
+  "keadaan": [
+   {
+    "jam": "22:18:50",
+    "ke": "OFFERED",
+    "alasan": null
+   },
+   {
+    "jam": "22:18:52",
+    "ke": "DOWNLOADING",
+    "alasan": null
+   },
+   {
+    "jam": "22:19:34",
+    "ke": "VERIFYING",
+    "alasan": null
+   },
+   {
+    "jam": "22:19:34",
+    "ke": "READY_TO_BOOT",
+    "alasan": null
+   },
+   {
+    "jam": "22:19:34",
+    "ke": "REBOOTING",
+    "alasan": null
+   },
+   {
+    "jam": "22:19:44",
+    "ke": "ROLLED_BACK",
+    "alasan": "boot_gagal_watchdog"
+   },
+   {
+    "jam": "22:19:44",
+    "ke": "CONFIRMED",
+    "alasan": "rollback_selesai"
+   },
+   {
+    "jam": "22:19:44",
+    "ke": "IDLE",
+    "alasan": "kampanye_selesai"
+   }
+  ],
+  "versi": "1.2.2-bootfail",
+  "ukuran_byte": 427120,
+  "potongan": 209,
+  "potongan_diterima": 209,
+  "boot": [
+   {
+    "jam": "22:19:38",
+    "fw": "1.2.2-bootfail",
+    "slot": "B",
+    "nomor": 646
+   },
+   {
+    "jam": "22:19:39",
+    "fw": "1.1.1",
+    "slot": "A",
+    "nomor": 647
+   }
+  ]
+ },
+ {
+  "kampanye": "ota-20261219-07",
+  "keadaan": [
+   {
+    "jam": "22:20:20",
+    "ke": "OFFERED",
+    "alasan": null
+   },
+   {
+    "jam": "22:20:25",
+    "ke": "DOWNLOADING",
+    "alasan": null
+   },
+   {
+    "jam": "22:24:14",
+    "ke": "VERIFYING",
+    "alasan": null
+   },
+   {
+    "jam": "22:24:14",
+    "ke": "READY_TO_BOOT",
+    "alasan": null
+   },
+   {
+    "jam": "22:24:14",
+    "ke": "REBOOTING",
+    "alasan": null
+   },
+   {
+    "jam": "22:24:24",
+    "ke": "SELF_TEST",
+    "alasan": null
+   },
+   {
+    "jam": "22:24:24",
+    "ke": "CONFIRMED",
+    "alasan": null
+   },
+   {
+    "jam": "22:24:24",
+    "ke": "IDLE",
+    "alasan": "kampanye_selesai"
+   }
+  ],
+  "versi": "1.2.1",
+  "ukuran_byte": 1225120,
+  "potongan": 599,
+  "potongan_diterima": 599,
+  "boot": [
+   {
+    "jam": "22:24:18",
+    "fw": "1.2.1",
+    "slot": "B",
+    "nomor": 648
+   }
+  ]
+ }
+]

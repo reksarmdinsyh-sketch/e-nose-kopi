@@ -1,0 +1,53 @@
+{
+  "log": "log_serial_i6.log",
+  "kejadian": [
+    {
+      "awal_dari": "wifi",
+      "putus_wib": "21:03:29.623",
+      "pulih_wib": "21:06:17.536",
+      "lama_putus_s": 167.9
+    },
+    {
+      "awal_dari": "mqtt",
+      "putus_wib": "21:08:53.607",
+      "pulih_wib": "21:09:01.246",
+      "lama_putus_s": 7.6
+    },
+    {
+      "awal_dari": "daya",
+      "putus_wib": "21:09:29.572",
+      "usb_dicolok_wib": "21:11:29.355",
+      "pulih_wib": "21:11:40.007",
+      "lama_putus_s": 130.4
+    },
+    {
+      "awal_dari": "mqtt",
+      "putus_wib": "21:18:20.968",
+      "pulih_wib": "21:18:28.821",
+      "lama_putus_s": 7.9
+    }
+  ],
+  "boot_ulang": [
+    {
+      "jam_wib": "21:12:36",
+      "kumulatif_sebelum": [
+        1636,
+        1449,
+        1444,
+        167
+      ]
+    }
+  ],
+  "total_inferensi": {
+    "lama_s": 2060,
+    "terbit": 1861,
+    "puback": 1855,
+    "gagal": 175
+  },
+  "hitungan_akhir": [
+    666,
+    647,
+    646,
+    9
+  ]
+}

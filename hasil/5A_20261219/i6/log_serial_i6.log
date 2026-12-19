@@ -1,0 +1,283 @@
+2026-12-19 20:45:18.586 ## Uji I6 papan g07-b01 mulai, rencana 90 menit, zona waktu 07:00:00
+2026-12-19 20:45:22.637 ## COM4 dibuka
+2026-12-19 20:45:32.629 HITUNG uptime_s=242 inference=235/235/1 raw=0/0/0 health=4/4/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:46:33.200 HITUNG uptime_s=303 inference=295/294/1 raw=0/0/0 health=5/5/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:47:33.875 HITUNG uptime_s=363 inference=355/354/1 raw=0/0/0 health=6/6/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:48:34.402 HITUNG uptime_s=424 inference=415/415/1 raw=0/0/0 health=7/7/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:49:35.035 HITUNG uptime_s=485 inference=475/475/1 raw=0/0/0 health=8/8/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:50:35.618 HITUNG uptime_s=545 inference=535/535/1 raw=0/0/0 health=9/9/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:51:36.329 HITUNG uptime_s=606 inference=595/595/1 raw=0/0/0 health=10/10/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:52:36.866 HITUNG uptime_s=666 inference=655/655/1 raw=0/0/0 health=11/11/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:53:37.533 HITUNG uptime_s=727 inference=715/715/1 raw=0/0/0 health=12/12/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:54:38.156 HITUNG uptime_s=788 inference=775/775/1 raw=0/0/0 health=13/13/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:55:38.747 HITUNG uptime_s=848 inference=835/835/1 raw=0/0/0 health=14/14/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:56:39.290 HITUNG uptime_s=909 inference=895/895/1 raw=0/0/0 health=15/15/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:57:39.963 HITUNG uptime_s=970 inference=955/955/1 raw=0/0/0 health=16/16/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:58:40.536 HITUNG uptime_s=1030 inference=1015/1015/1 raw=0/0/0 health=17/17/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 20:59:41.089 HITUNG uptime_s=1091 inference=1075/1075/1 raw=0/0/0 health=18/18/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:00:41.744 HITUNG uptime_s=1151 inference=1135/1135/1 raw=0/0/0 health=19/19/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:01:42.376 HITUNG uptime_s=1212 inference=1195/1195/1 raw=0/0/0 health=20/20/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:02:42.912 HITUNG uptime_s=1273 inference=1255/1255/1 raw=0/0/0 health=21/21/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:03:29.512 I (1320189) wifi:state: run -> init (0x1c0)
+2026-12-19 21:03:29.623 I (1320189) wifi:pm stop, total sleep time: 1050355974 us / 1316602451 us
+2026-12-19 21:03:29.623 I (1320189) wifi:<ba-del>idx:0, tid:0
+2026-12-19 21:03:29.623 E (1320199) transport_base: tcp_read error, errno=Software caused connection abort
+2026-12-19 21:03:29.623 E (1320199) mqtt_client: esp_mqtt_handle_transport_read_error: transport_read() error: errno=113
+2026-12-19 21:03:29.623 W (1320209) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 0, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:03:29.623 E (1320229) mqtt_client: mqtt_process_receive: mqtt_message_receive() returned -2
+2026-12-19 21:03:29.623 W (1320239) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:03:30.521 W (1321159) simpul_p1::jaringan: WiFi terputus
+2026-12-19 21:03:43.558 HITUNG uptime_s=1333 inference=1302/1301/14 raw=0/0/0 health=22/22/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:03:44.101 E (1334739) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:03:44.101 E (1334739) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:03:44.101 E (1334739) mqtt_client: Error transport connect
+2026-12-19 21:03:44.101 W (1334749) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:03:44.101 W (1334769) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:03:48.079 W (1338589) simpul_p1::jaringan: WiFi gagal tersambung (ESP_ERR_TIMEOUT), coba lagi 2 detik
+2026-12-19 21:03:50.427 W (1341089) simpul_p1::jaringan: Pindai: 17 jaringan 2,4 GHz terlihat, jaringan tujuan TIDAK terlihat (mungkin hanya 5 GHz, terlalu jauh, atau nama berbeda)
+2026-12-19 21:03:58.692 E (1349269) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:03:58.692 E (1349269) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:03:58.692 E (1349269) mqtt_client: Error transport connect
+2026-12-19 21:03:58.692 W (1349279) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:03:58.692 W (1349299) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:04:09.867 W (1360529) simpul_p1::jaringan: WiFi gagal tersambung (ESP_ERR_TIMEOUT), coba lagi 4 detik
+2026-12-19 21:04:12.466 W (1363029) simpul_p1::jaringan: Pindai: 22 jaringan 2,4 GHz terlihat, jaringan tujuan TIDAK terlihat (mungkin hanya 5 GHz, terlalu jauh, atau nama berbeda)
+2026-12-19 21:04:13.133 E (1363799) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:04:13.133 E (1363799) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:04:13.133 E (1363799) mqtt_client: Error transport connect
+2026-12-19 21:04:13.243 W (1363809) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:04:13.243 W (1363829) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:04:27.757 E (1378329) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:04:27.757 E (1378329) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:04:27.757 E (1378329) mqtt_client: Error transport connect
+2026-12-19 21:04:27.757 W (1378339) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:04:27.757 W (1378359) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:04:33.814 W (1384469) simpul_p1::jaringan: WiFi gagal tersambung (ESP_ERR_TIMEOUT), coba lagi 8 detik
+2026-12-19 21:04:36.401 W (1386969) simpul_p1::jaringan: Pindai: 15 jaringan 2,4 GHz terlihat, jaringan tujuan TIDAK terlihat (mungkin hanya 5 GHz, terlalu jauh, atau nama berbeda)
+2026-12-19 21:04:42.215 E (1392859) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:04:42.215 E (1392859) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:04:42.215 E (1392859) mqtt_client: Error transport connect
+2026-12-19 21:04:42.215 W (1392869) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:04:42.215 W (1392889) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:04:44.112 HITUNG uptime_s=1394 inference=1302/1301/74 raw=0/0/0 health=22/22/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:04:56.795 E (1407389) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:04:56.795 E (1407389) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:04:56.795 E (1407389) mqtt_client: Error transport connect
+2026-12-19 21:04:56.795 W (1407399) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:04:56.795 W (1407419) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:05:01.727 W (1412399) simpul_p1::jaringan: WiFi gagal tersambung (ESP_ERR_TIMEOUT), coba lagi 16 detik
+2026-12-19 21:05:04.290 W (1414899) simpul_p1::jaringan: Pindai: 11 jaringan 2,4 GHz terlihat, jaringan tujuan TIDAK terlihat (mungkin hanya 5 GHz, terlalu jauh, atau nama berbeda)
+2026-12-19 21:05:11.244 E (1421919) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:05:11.244 E (1421919) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:05:11.355 E (1421919) mqtt_client: Error transport connect
+2026-12-19 21:05:11.355 W (1421929) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:05:11.355 W (1421949) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:05:25.821 E (1436449) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:05:25.821 E (1436449) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:05:25.821 E (1436449) mqtt_client: Error transport connect
+2026-12-19 21:05:25.821 W (1436459) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:05:25.821 W (1436479) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:05:37.687 W (1448339) simpul_p1::jaringan: WiFi gagal tersambung (ESP_ERR_TIMEOUT), coba lagi 32 detik
+2026-12-19 21:05:40.205 W (1450839) simpul_p1::jaringan: Pindai: jaringan tujuan terlihat, kanal 1, sinyal -11 dBm, keamanan Some(WPA2Personal)
+2026-12-19 21:05:40.318 E (1450979) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:05:40.318 E (1450979) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:05:40.318 E (1450979) mqtt_client: Error transport connect
+2026-12-19 21:05:40.438 W (1450989) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:05:40.438 W (1451009) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:05:44.736 HITUNG uptime_s=1454 inference=1302/1301/134 raw=0/0/0 health=22/22/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:05:54.895 E (1465509) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:05:54.895 E (1465509) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:05:54.895 E (1465509) mqtt_client: Error transport connect
+2026-12-19 21:05:54.895 W (1465519) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:05:54.895 W (1465539) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:06:09.363 E (1480039) esp-tls: couldn't get hostname for :caboose.proxy.rlwy.net: getaddrinfo() returns 202, addrinfo=0x0
+2026-12-19 21:06:09.363 E (1480039) transport_base: Failed to open a new connection: 32769
+2026-12-19 21:06:09.479 E (1480039) mqtt_client: Error transport connect
+2026-12-19 21:06:09.479 W (1480049) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32769, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 113 }
+2026-12-19 21:06:09.479 W (1480069) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:06:14.638 I (1485259) wifi:new:<1,0>, old:<6,0>, ap:<255,255>, sta:<1,0>, prof:1, snd_ch_cfg:0x0
+2026-12-19 21:06:14.638 I (1485269) wifi:state: init -> auth (0xb0)
+2026-12-19 21:06:14.638 I (1485269) wifi:state: auth -> assoc (0x0)
+2026-12-19 21:06:14.638 I (1485289) wifi:state: assoc -> run (0x10)
+2026-12-19 21:06:14.754 I (1485319) wifi:security: WPA2-PSK, phy: bgn, rssi: -9, cipher(pairwise:0x3, group:0x3), pmf:0
+2026-12-19 21:06:14.754 I (1485319) wifi:pm start, type: 1
+2026-12-19 21:06:14.754 I (1485329) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+2026-12-19 21:06:14.754 I (1485329) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+2026-12-19 21:06:14.754 I (1485339) wifi:<ba-add>idx:0 (ifx:0, <mac>), tid:0, ssn:0, winSize:64
+2026-12-19 21:06:14.754 I (1485409) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+2026-12-19 21:06:14.754 I (1485409) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+2026-12-19 21:06:15.753 I (1486379) esp_netif_handlers: sta ip: 10.181.29.91, mask: 255.255.255.0, gw: 10.181.29.209
+2026-12-19 21:06:15.753 I (1486379) simpul_p1::jaringan: WiFi tersambung, sinyal -9 dBm
+2026-12-19 21:06:17.536 I (1488179) simpul_p1::jaringan: MQTT tersambung ulang
+2026-12-19 21:06:18.082 I (1488729) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/offer
+2026-12-19 21:06:18.082 I (1488729) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/chunk
+2026-12-19 21:06:18.082 I (1488729) simpul_p1::ota: OTA: IDLE > IDLE
+2026-12-19 21:06:45.374 HITUNG uptime_s=1515 inference=1329/1328/167 raw=0/0/0 health=23/23/0 alarm=1/1/0 online=2/2/0 status=2/2/0 ack=0/0/0
+2026-12-19 21:07:45.912 HITUNG uptime_s=1576 inference=1389/1388/167 raw=0/0/0 health=24/24/0 alarm=1/1/0 online=2/2/0 status=2/2/0 ack=0/0/0
+2026-12-19 21:08:46.530 HITUNG uptime_s=1636 inference=1449/1444/167 raw=0/0/0 health=25/25/0 alarm=1/1/0 online=2/2/0 status=2/2/0 ack=0/0/0
+2026-12-19 21:08:53.493 E (1644179) transport_base: poll_write select error 104, errno = Connection reset by peer, fd = 54
+2026-12-19 21:08:53.607 W (1644179) transport_base: Poll timeout or error, errno=Connection already in progress, fd=54, timeout_ms=10000
+2026-12-19 21:08:53.607 E (1644189) mqtt_client: Writing failed: errno=119
+2026-12-19 21:08:53.607 W (1644189) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 0, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 104 }
+2026-12-19 21:08:53.607 E (1644209) mqtt_client: Error to resend data
+2026-12-19 21:08:53.607 W (1644219) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:09:01.246 I (1651839) simpul_p1::jaringan: MQTT tersambung ulang
+2026-12-19 21:09:01.706 I (1652319) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/offer
+2026-12-19 21:09:01.706 I (1652319) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/chunk
+2026-12-19 21:09:01.706 I (1652319) simpul_p1::ota: OTA: IDLE > IDLE
+2026-12-19 21:09:29.572 ## COM4 hilang (USB dicabut)
+2026-12-19 21:11:29.355 ## COM4 muncul lagi (USB dicolok)
+2026-12-19 21:11:35.092 ## COM4 dibuka
+2026-12-19 21:11:35.494 �ESP-ROM:esp32s3-20210327
+2026-12-19 21:11:35.494 Build:Mar 27 2021
+2026-12-19 21:11:35.494 rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+2026-12-19 21:11:35.494 SPIWP:0xee
+2026-12-19 21:11:35.494 mode:DIO, clock div:2
+2026-12-19 21:11:35.494 load:0x3fce2820,len:0x14f0
+2026-12-19 21:11:35.494 load:0x403c8700,len:0xd24
+2026-12-19 21:11:35.494 load:0x403cb700,len:0x2f44
+2026-12-19 21:11:35.494 entry 0x403c8924
+2026-12-19 21:11:35.494 I (29) boot: ESP-IDF v5.5.5 2nd stage bootloader
+2026-12-19 21:11:35.494 I (29) boot: compile time Dec 12 2026 01:15:19
+2026-12-19 21:11:35.494 I (30) boot: Multicore bootloader
+2026-12-19 21:11:35.494 I (30) boot: chip revision: v0.2
+2026-12-19 21:11:35.494 I (33) boot: efuse block revision: v1.4
+2026-12-19 21:11:35.494 I (36) boot.esp32s3: Boot SPI Speed : 40MHz
+2026-12-19 21:11:35.494 I (40) boot.esp32s3: SPI Mode       : DIO
+2026-12-19 21:11:35.494 I (44) boot.esp32s3: SPI Flash Size : 16MB
+2026-12-19 21:11:35.494 I (48) boot: Enabling RNG early entropy source...
+2026-12-19 21:11:35.494 I (52) boot: Partition Table:
+2026-12-19 21:11:35.494 I (55) boot: ## Label            Usage          Type ST Offset   Length
+2026-12-19 21:11:35.494 I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+2026-12-19 21:11:35.494 I (68) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+2026-12-19 21:11:35.494 I (74) boot:  2 phy_init         RF data          01 01 00011000 00001000
+2026-12-19 21:11:35.494 I (81) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+2026-12-19 21:11:35.494 I (87) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+2026-12-19 21:11:35.494 I (94) boot:  5 berkas           Unknown data     01 82 00820000 007e0000
+2026-12-19 21:11:35.494 I (100) boot: End of partition table
+2026-12-19 21:11:35.494 I (104) esp_image: segment 0: paddr=00020020 vaddr=3c0e0020 size=32f38h (208696) map
+2026-12-19 21:11:35.494 I (164) esp_image: segment 1: paddr=00052f60 vaddr=3fc98c00 size=053c0h ( 21440) load
+2026-12-19 21:11:35.494 I (170) esp_image: segment 2: paddr=00058328 vaddr=40374000 size=07cf0h ( 31984) load
+2026-12-19 21:11:35.494 I (180) esp_image: segment 3: paddr=00060020 vaddr=42000020 size=de284h (909956) map
+2026-12-19 21:11:35.694 I (409) esp_image: segment 4: paddr=0013e2ac vaddr=4037bcf0 size=0cea8h ( 52904) load
+2026-12-19 21:11:35.694 I (425) esp_image: segment 5: paddr=0014b15c vaddr=50000000 size=00020h (    32) load
+2026-12-19 21:11:35.694 I (433) boot: Loaded app from partition at offset 0x20000
+2026-12-19 21:11:35.694 I (434) boot: Disabling RNG early entropy source...
+2026-12-19 21:11:35.694 I (444) cpu_start: Multicore app
+2026-12-19 21:11:35.694 I (452) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+2026-12-19 21:11:35.694 I (453) cpu_start: Pro cpu start user code
+2026-12-19 21:11:35.694 I (454) cpu_start: cpu freq: 160000000 Hz
+2026-12-19 21:11:35.694 I (455) app_init: Application information:
+2026-12-19 21:11:35.694 I (459) app_init: Project name:     libespidf
+2026-12-19 21:11:35.694 I (463) app_init: App version:      dd1f612-dirty
+2026-12-19 21:11:35.694 I (467) app_init: Compile time:     Dec 12 2026 01:13:56
+2026-12-19 21:11:35.694 I (472) app_init: ELF file SHA256:  1282ca5ce...
+2026-12-19 21:11:35.694 I (477) app_init: ESP-IDF:          v5.5.5
+2026-12-19 21:11:35.694 I (480) efuse_init: Min chip rev:     v0.0
+2026-12-19 21:11:35.694 I (484) efuse_init: Max chip rev:     v0.99
+2026-12-19 21:11:35.694 I (488) efuse_init: Chip rev:         v0.2
+2026-12-19 21:11:35.694 I (492) heap_init: Initializing. RAM available for dynamic allocation:
+2026-12-19 21:11:35.694 I (498) heap_init: At 3FCA2440 len 000472D0 (284 KiB): RAM
+2026-12-19 21:11:35.694 I (503) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+2026-12-19 21:11:35.694 I (509) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+2026-12-19 21:11:35.694 I (514) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+2026-12-19 21:11:35.694 I (521) spi_flash: detected chip: generic
+2026-12-19 21:11:35.694 I (523) spi_flash: flash io: dio
+2026-12-19 21:11:35.694 W (526) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`
+2026-12-19 21:11:35.694 I (536) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+2026-12-19 21:11:35.694 I (542) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+2026-12-19 21:11:35.694 I (549) main_task: Started on CPU0
+2026-12-19 21:11:35.694 I (569) main_task: Calling app_main()
+2026-12-19 21:11:35.694 I (599) esp_idf_svc::nvs: EspNvs dropped
+2026-12-19 21:11:35.694 I (599) simpul_p1: g07-b01 fw 1.1.1 slot A boot ke-571
+2026-12-19 21:11:35.694 ===MULAI_REPLAY===
+2026-12-19 21:11:35.694 exp,batch,label_acuan,label_prediksi,benar,waktu_us,s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11
+2026-12-19 21:11:35.814 167,day-4-afternoon,ace-0.3,ace-0.3,1,1446,0.39149022,2.5914369,2.4444516,-4.2287188,5.3261704,5.167141,0.06322479,-1.752417,-5.249455,-0.009109974,-0.6312666,-4.100336
+2026-12-19 21:11:35.814 168,day-4-afternoon,eth-0.1,eth-0.1,1,786,7.3858376,7.831744,-1.1350057,-8.074924,-2.228044,-4.508851,-10.35911,-8.36471,5.931931,12.248545,6.4381638,-5.102533
+2026-12-19 21:11:35.814 169,day-4-afternoon,ace-0.1-eth-0.3,ace-0.1-eth-0.3,1,784,-13.612534,4.9499035,10.437048,5.0532,-12.558245,3.1602077,-4.52297,3.5656812,-7.384768,-5.230918,8.529423,7.623638
+2026-12-19 21:11:35.814 171,day-4-afternoon,ace-0.1,ace-0.1,1,786,9.2616,9.086743,-1.7974713,-6.629057,5.094264,-1.0325963,-2.3991244,-4.1125193,-1.3840051,1.118917,-0.79084134,-6.4236026
+2026-12-19 21:11:35.814 172,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,785,-30.25291,-4.751769,25.43417,19.83872,-4.2996097,21.05201,27.957281,29.895258,-41.14031,-55.638702,-12.066429,23.64273
+2026-12-19 21:11:35.814 178,day-4-afternoon,ace-1-eth-0.1,ace-1-eth-0.1,1,786,-8.556546,2.2780159,6.2993965,7.0357523,1.2845662,11.759255,12.104135,13.623535,-20.602434,-26.592522,-5.8329268,7.0976434
+2026-12-19 21:11:35.814 179,day-4-afternoon,ace-0.1-eth-1,eth-1,0,784,-51.504116,1.8795042,29.746231,28.147078,-40.73726,11.035922,8.560055,23.449896,-25.940407,-35.992367,11.462754,39.618004
+2026-12-19 21:11:35.814 181,day-4-afternoon,ace-0.1-eth-1,eth-1,0,785,-57.15228,-2.383512,33.61932,26.941044,-34.113876,10.688217,6.7835417,22.018026,-28.525688,-29.28237,14.180988,37.04444
+2026-12-19 21:11:35.814 ===SELESAI_REPLAY===
+2026-12-19 21:11:35.814 I (729) esp_idf_svc::nvs: EspNvs dropped
+2026-12-19 21:11:35.814 I (729) pp: pp rom version: e7ae62f
+2026-12-19 21:11:35.814 I (729) net80211: net80211 rom version: e7ae62f
+2026-12-19 21:11:35.930 I (739) esp_idf_svc::nvs: EspNvs dropped
+2026-12-19 21:11:35.930 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.3","label_idx":4,"latensi_inferensi_us":761,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-000571-000000001","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.003606,0.032542,0.028093,0.000036,0.501324,0.427615,0.002597,0.000423,0.000013,0.002416,0.001297,0.00004],"sumber_cuplikan":"D1:day-4-afternoon:exp167","synthetic":false,"ts":"1970-01-01T00:00:00Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":220}
+2026-12-19 21:11:35.930 I (749) wifi:wifi driver task: 3fcab8f0, prio:23, stack:6656, core=0
+2026-12-19 21:11:35.930 I (799) wifi:wifi firmware version: b9f67df
+2026-12-19 21:11:35.930 I (799) wifi:wifi certification version: v7.0
+2026-12-19 21:11:35.930 I (809) wifi:config NVS flash: disabled
+2026-12-19 21:11:35.930 I (809) wifi:config nano formatting: disabled
+2026-12-19 21:11:35.930 I (809) wifi:Init data frame dynamic rx buffer num: 32
+2026-12-19 21:11:35.930 I (819) wifi:Init static rx mgmt buffer num: 5
+2026-12-19 21:11:35.930 I (819) wifi:Init management short buffer num: 32
+2026-12-19 21:11:35.930 I (829) wifi:Init dynamic tx buffer num: 32
+2026-12-19 21:11:35.930 I (829) wifi:Init static tx FG buffer num: 2
+2026-12-19 21:11:35.930 I (839) wifi:Init static rx buffer size: 1600
+2026-12-19 21:11:35.930 I (839) wifi:Init static rx buffer num: 10
+2026-12-19 21:11:36.039 I (839) wifi:Init dynamic rx buffer num: 32
+2026-12-19 21:11:36.039 I (849) wifi_init: rx ba win: 6
+2026-12-19 21:11:36.039 I (849) wifi_init: accept mbox: 6
+2026-12-19 21:11:36.039 I (849) wifi_init: tcpip mbox: 32
+2026-12-19 21:11:36.039 I (859) wifi_init: udp mbox: 6
+2026-12-19 21:11:36.039 I (859) wifi_init: tcp mbox: 6
+2026-12-19 21:11:36.039 I (859) wifi_init: tcp tx win: 5760
+2026-12-19 21:11:36.039 I (859) wifi_init: tcp rx win: 5760
+2026-12-19 21:11:36.039 I (869) wifi_init: tcp mss: 1440
+2026-12-19 21:11:36.039 I (869) wifi_init: WiFi IRAM OP enabled
+2026-12-19 21:11:36.039 I (869) wifi_init: WiFi RX IRAM OP enabled
+2026-12-19 21:11:36.039 I (879) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+2026-12-19 21:11:36.039 I (939) wifi:mode : sta (<mac>)
+2026-12-19 21:11:36.039 I (939) wifi:enable tsf
+2026-12-19 21:11:36.039 I (939) esp_idf_svc::sntp: Initializing
+2026-12-19 21:11:36.039 I (939) esp_idf_svc::sntp: Initialization complete
+2026-12-19 21:11:36.931 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-0.1","label_idx":9,"latensi_inferensi_us":826,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-000571-000000002","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.007544,0.011783,2e-6,0.0,1e-6,0.0,0.0,0.0,0.001763,0.975984,0.002924,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp168","synthetic":false,"ts":"1970-01-01T00:00:01Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":1227}
+2026-12-19 21:11:37.922 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.1-eth-0.3","label_idx":2,"latensi_inferensi_us":773,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-000571-000000003","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.003396,0.820418,0.003766,0.0,0.000567,0.0,0.000851,0.0,0.0,0.121777,0.049225],"sumber_cuplikan":"D1:day-4-afternoon:exp169","synthetic":false,"ts":"1970-01-01T00:00:02Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":2237}
+2026-12-19 21:11:38.601 I (3419) wifi:state: init -> auth (0xb0)
+2026-12-19 21:11:38.601 I (3429) wifi:state: auth -> assoc (0x0)
+2026-12-19 21:11:38.601 I (3449) wifi:state: assoc -> run (0x10)
+2026-12-19 21:11:38.601 I (3469) wifi:security: WPA2-PSK, phy: bgn, rssi: -16, cipher(pairwise:0x3, group:0x3), pmf:0
+2026-12-19 21:11:38.601 I (3479) wifi:pm start, type: 1
+2026-12-19 21:11:38.601 I (3479) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+2026-12-19 21:11:38.601 I (3489) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+2026-12-19 21:11:38.601 I (3499) wifi:<ba-add>idx:0 (ifx:0, <mac>), tid:0, ssn:0, winSize:64
+2026-12-19 21:11:38.712 I (3539) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us
+2026-12-19 21:11:38.712 I (3539) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+2026-12-19 21:11:38.965 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-0.1","label_idx":0,"latensi_inferensi_us":811,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-000571-000000004","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.538941,0.452483,8e-6,0.0,0.00835,0.000018,5e-6,1e-6,0.000013,0.000157,0.000023,0.0],"sumber_cuplikan":"D1:day-4-afternoon:exp171","synthetic":false,"ts":"1970-01-01T00:00:03Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":3247}
+2026-12-19 21:11:39.650 I (4529) esp_netif_handlers: sta ip: 10.181.29.91, mask: 255.255.255.0, gw: 10.181.29.209
+2026-12-19 21:11:39.650 I (4529) simpul_p1::jaringan: WiFi tersambung, sinyal -16 dBm
+2026-12-19 21:11:39.897 I (4779) simpul_p1::jaringan: Klien MQTT dimulai ke caboose.proxy.rlwy.net:13537 (tanpa TLS)
+2026-12-19 21:11:40.007 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":813,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-000571-000000006","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.009977,0.000037,0.0,0.000125,0.124385,0.863813,0.0,0.0,0.0,0.001663],"sumber_cuplikan":"D1:day-4-afternoon:exp172","synthetic":false,"ts":"1970-01-01T00:00:04Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":4267}
+2026-12-19 21:11:40.007 I (4899) simpul_p1::jaringan: MQTT tersambung ke broker
+2026-12-19 21:11:41.019 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"ace-1-eth-0.1","label_idx":7,"latensi_inferensi_us":776,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-000571-000000007","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,9e-6,0.000479,0.001,3e-6,0.112539,0.158885,0.726022,0.0,0.0,0.0,0.001064],"sumber_cuplikan":"D1:day-4-afternoon:exp178","synthetic":false,"ts":"1970-01-01T00:00:05Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":5277}
+2026-12-19 21:11:41.019 I (5849) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/offer
+2026-12-19 21:11:41.019 I (5849) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/chunk
+2026-12-19 21:11:41.019 I (5859) simpul_p1::ota: OTA: IDLE > IDLE
+2026-12-19 21:11:42.027 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":784,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-000571-000000011","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.000052,0.00001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.999938],"sumber_cuplikan":"D1:day-4-afternoon:exp179","synthetic":false,"ts":"1970-01-01T00:00:06Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":6297}
+2026-12-19 21:11:43.022 PESAN iot5/kel-07/g07-b01/telemetry/inference {"device_id":"g07-b01","fw_version":"1.1.1","label":"eth-1","label_idx":11,"latensi_inferensi_us":778,"mode":"replay","model_id":"P1-v1","model_sha256":"ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f","msg_id":"g07-b01-000571-000000012","nilai":null,"nilai_satuan":null,"schema_version":"1.0","skor":[0.0,0.0,0.031518,0.00004,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.968442],"sumber_cuplikan":"D1:day-4-afternoon:exp181","synthetic":false,"ts":"1970-01-01T00:00:07Z","ts_sync":false,"tugas":"klasifikasi","uptime_ms":7307}
+2026-12-19 21:11:43.022 ===SELESAI_SIKLUS_PESAN===
+2026-12-19 21:12:06.219 I (31119) simpul_p1::jaringan: Jam sudah sinkron (SNTP)
+2026-12-19 21:12:36.496 HITUNG uptime_s=60 inference=55/55/1 raw=0/0/0 health=1/1/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:13:37.094 HITUNG uptime_s=121 inference=115/115/1 raw=0/0/0 health=2/2/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:14:37.713 HITUNG uptime_s=182 inference=175/175/1 raw=0/0/0 health=3/3/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:15:38.390 HITUNG uptime_s=242 inference=235/235/1 raw=0/0/0 health=4/4/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:16:39.002 HITUNG uptime_s=303 inference=295/295/1 raw=0/0/0 health=5/5/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:17:39.587 HITUNG uptime_s=363 inference=355/355/1 raw=0/0/0 health=6/6/0 alarm=0/0/0 online=1/1/0 status=1/1/0 ack=0/0/0
+2026-12-19 21:18:20.968 E (405819) mqtt_client: esp_mqtt_handle_transport_read_error: transport_read(): EOF
+2026-12-19 21:18:20.968 E (405819) mqtt_client: esp_mqtt_handle_transport_read_error: transport_read() error: errno=128
+2026-12-19 21:18:20.968 W (405819) simpul_p1::jaringan: Galat MQTT: MQTT error: esp_mqtt_error_codes { esp_tls_last_esp_err: 32776, esp_tls_stack_err: 0, esp_tls_cert_verify_flags: 0, error_type: 1, connect_return_code: 0, esp_transport_sock_errno: 0 }
+2026-12-19 21:18:20.968 E (405839) mqtt_client: mqtt_process_receive: mqtt_message_receive() returned -2
+2026-12-19 21:18:20.968 W (405849) simpul_p1::jaringan: MQTT terputus
+2026-12-19 21:18:28.821 I (413679) simpul_p1::jaringan: MQTT tersambung ulang
+2026-12-19 21:18:29.060 I (413959) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/offer
+2026-12-19 21:18:29.060 I (413959) simpul_p1::jaringan: Berlangganan iot5/kel-07/g07-b01/ota/chunk
+2026-12-19 21:18:29.060 I (413959) simpul_p1::ota: OTA: IDLE > IDLE
+2026-12-19 21:18:40.220 HITUNG uptime_s=424 inference=407/407/9 raw=0/0/0 health=7/7/0 alarm=1/1/0 online=2/2/0 status=2/2/0 ack=0/0/0
+2026-12-19 21:19:40.824 HITUNG uptime_s=485 inference=467/467/9 raw=0/0/0 health=8/8/0 alarm=1/1/0 online=2/2/0 status=2/2/0 ack=0/0/0
+2026-12-19 21:20:41.396 HITUNG uptime_s=545 inference=527/527/9 raw=0/0/0 health=9/9/0 alarm=1/1/0 online=2/2/0 status=2/2/0 ack=0/0/0
+2026-12-19 21:21:41.987 HITUNG uptime_s=606 inference=587/587/9 raw=0/0/0 health=10/10/0 alarm=1/1/0 online=2/2/0 status=2/2/0 ack=0/0/0
+2026-12-19 21:22:42.618 HITUNG uptime_s=666 inference=647/646/9 raw=0/0/0 health=11/11/0 alarm=1/1/0 online=2/2/0 status=2/2/0 ack=0/0/0
+2026-12-19 21:22:48.382 ## Perekaman selesai

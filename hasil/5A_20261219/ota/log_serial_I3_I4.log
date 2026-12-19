@@ -1,0 +1,72 @@
+# Log serial papan g07-b01 selama kampanye OTA 5C, 15-12-2026 (±23.33-23.53 WIB).
+# Disaring: baris OTA, boot, dan slot. Baris WiFi (nama jaringan) dibuang.
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+I (432) boot: Loaded app from partition at offset 0x20000
+I (597) simpul_p1: g07-b01 fw 0.1.0 slot A boot ke-558
+I (5857) simpul_p1::ota: OTA: IDLE > IDLE
+I (21797) simpul_p1::ota: OTA: IDLE > OFFERED
+I (22257) simpul_p1::ota: OTA: kampanye ota-20261215-01, versi 1.1.0, 60000 byte dalam 30 potongan ke ota_1
+I (22267) simpul_p1::ota: OTA: OFFERED > DOWNLOADING
+I (26417) simpul_p1::ota: OTA: 30/30 potongan diterima
+I (26417) simpul_p1::ota: OTA: DOWNLOADING > VERIFYING
+E (26437) simpul_p1::ota: OTA: image tidak dapat ditandai untuk boot: ESP_ERR_OTA_VALIDATE_FAILED
+I (26447) simpul_p1::ota: OTA: VERIFYING > FAILED (tulis_flash_gagal)
+I (26457) simpul_p1::ota: OTA: FAILED > IDLE (kampanye_dibatalkan)
+I (133217) simpul_p1::ota: OTA: IDLE > OFFERED
+I (133677) simpul_p1::ota: OTA: kampanye ota-20261215-02, versi 1.1.0, 60000 byte dalam 30 potongan ke ota_1
+I (133687) simpul_p1::ota: OTA: OFFERED > DOWNLOADING
+I (139087) simpul_p1::ota: OTA: 30/30 potongan diterima
+I (139087) simpul_p1::ota: OTA: DOWNLOADING > VERIFYING
+E (139157) simpul_p1::ota: OTA: image tidak dapat ditandai untuk boot: ESP_ERR_OTA_VALIDATE_FAILED
+I (139157) simpul_p1::ota: OTA: VERIFYING > FAILED (tulis_flash_gagal)
+I (139167) simpul_p1::ota: OTA: FAILED > IDLE (kampanye_dibatalkan)
+I (259177) simpul_p1::ota: OTA: IDLE > OFFERED
+I (263777) simpul_p1::ota: OTA: kampanye ota-20261215-03, versi 1.1.0, 1218416 byte dalam 595 potongan ke ota_1
+I (263777) simpul_p1::ota: OTA: OFFERED > DOWNLOADING
+I (278397) simpul_p1::ota: OTA: 100/595 potongan diterima
+I (292167) simpul_p1::ota: OTA: 200/595 potongan diterima
+I (305677) simpul_p1::ota: OTA: 300/595 potongan diterima
+I (318607) simpul_p1::ota: OTA: 400/595 potongan diterima
+I (332307) simpul_p1::ota: OTA: 500/595 potongan diterima
+I (345207) simpul_p1::ota: OTA: 595/595 potongan diterima
+I (345207) simpul_p1::ota: OTA: DOWNLOADING > VERIFYING
+I (346037) simpul_p1::ota: OTA: VERIFYING > READY_TO_BOOT
+I (346047) simpul_p1::ota: OTA: READY_TO_BOOT > REBOOTING
+I (346057) simpul_p1::ota: OTA: firmware 1.1.0 sah, mulai ulang ke ota_1
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+I (455) boot: Loaded app from partition at offset 0x420000
+I (621) simpul_p1: g07-b01 fw 1.1.0 slot B boot ke-559
+I (751) simpul_p1::ota: OTA: boot pertama dari slot baru, uji mandiri paling lama 60 detik
+I (5981) simpul_p1::ota: OTA: REBOOTING > SELF_TEST
+I (6021) simpul_p1::ota: OTA: uji mandiri lulus, firmware 1.1.0 dikonfirmasi
+I (6021) simpul_p1::ota: OTA: SELF_TEST > CONFIRMED
+I (6021) simpul_p1::ota: OTA: CONFIRMED > IDLE (kampanye_selesai)
+I (6091) simpul_p1::ota: OTA: IDLE > IDLE
+I (421801) simpul_p1::ota: OTA: IDLE > OFFERED
+I (425961) simpul_p1::ota: OTA: kampanye ota-20261215-04, versi 1.2.0-failtest, 1218096 byte dalam 595 potongan ke ota_0
+I (425961) simpul_p1::ota: OTA: OFFERED > DOWNLOADING
+I (443721) simpul_p1::ota: OTA: 100/595 potongan diterima
+I (460161) simpul_p1::ota: OTA: 200/595 potongan diterima
+I (477181) simpul_p1::ota: OTA: 300/595 potongan diterima
+I (493391) simpul_p1::ota: OTA: 400/595 potongan diterima
+I (509981) simpul_p1::ota: OTA: 500/595 potongan diterima
+I (525831) simpul_p1::ota: OTA: 595/595 potongan diterima
+I (525831) simpul_p1::ota: OTA: DOWNLOADING > VERIFYING
+I (526541) simpul_p1::ota: OTA: VERIFYING > READY_TO_BOOT
+I (526551) simpul_p1::ota: OTA: READY_TO_BOOT > REBOOTING
+I (526551) simpul_p1::ota: OTA: firmware 1.2.0-failtest sah, mulai ulang ke ota_0
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+I (452) boot: Loaded app from partition at offset 0x20000
+I (617) simpul_p1: g07-b01 fw 1.2.0-failtest slot A boot ke-560
+I (747) simpul_p1::ota: OTA: boot pertama dari slot baru, uji mandiri paling lama 60 detik
+I (5977) simpul_p1::ota: OTA: REBOOTING > SELF_TEST
+W (5977) simpul_p1::ota: OTA: firmware failtest, uji mandiri sengaja digagalkan
+W (5977) simpul_p1::ota: OTA: uji mandiri gagal (self_test_gagal), kembali ke firmware 1.1.0
+I (5997) simpul_p1::ota: OTA: SELF_TEST > ROLLED_BACK (self_test_gagal)
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+I (434) boot: Loaded app from partition at offset 0x420000
+I (599) simpul_p1: g07-b01 fw 1.1.0 slot B boot ke-561
+W (959) simpul_p1::ota: OTA: firmware baru dibatalkan (self_test_gagal), papan kembali ke slot lama
+I (6079) simpul_p1::ota: OTA: ROLLED_BACK > CONFIRMED (rollback_selesai)
+I (6089) simpul_p1::ota: OTA: CONFIRMED > IDLE (kampanye_selesai)
+# 50 baris 'Antrean OTA penuh' (potongan ulang yang datang saat papan memverifikasi/mulai ulang) diringkas.

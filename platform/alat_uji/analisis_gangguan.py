@@ -174,7 +174,10 @@ def main():
         if g["restart"]:
             g["hilang"] = None
         else:
-            lo, hi = min(x[2], y[2]), max(x[2], y[2])
+            # Pesan antrean bisa tiba lebih dulu dengan nomor lebih kecil; batas atas
+            # diambil dari nomor terbesar yang tiba dalam 30 s setelah celah.
+            sesudah = [b[2] for b in papan if b[1] == y[1] and y[0] <= b[0] <= y[0] + timedelta(seconds=30)]
+            lo, hi = x[2], max(sesudah + [y[2]])
             g["hilang"] = sorted(n for n in hilang_per_boot.get(x[1], ()) if lo < n < hi)
         g["antre"] = [b for b in papan if b[0] >= y[0] and b[1] == y[1] and b[4] is not None and b[5]
                       and x[0] - timedelta(seconds=a.jeda) <= b[4] < y[0] - timedelta(seconds=a.jeda)]
