@@ -36,3 +36,11 @@ IoT5_5C_07_M*.sha256.txt
 # Lingkungan Python (VM / laptop)
 .venv/
 venv/
+dok/laporan.aux
+dok/laporan.bbl
+dok/laporan.blg
+dok/laporan.fdb_latexmk
+dok/laporan.fls
+dok/laporan.log
+dok/laporan.out
+dok/laporan.toc
