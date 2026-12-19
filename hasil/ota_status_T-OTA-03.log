@@ -1,0 +1,8 @@
+# T-OTA-03 — kampanye ota-20261219-03, firmware 1.2.0-failtest (kanal uji, sha256 43ab56a45e79b71994c783ea19ddb7178516ce6f7ed78fd916db9fc0ba0f45e8), perangkat g07-b01
+# skenario uji server: -
+# hasil akhir: gagal, alasan: unduh_tidak_lengkap, fw 1.1.1 -> 1.1.1, potongan 181/595, terkirim 351, putaran 1, pernah mandek: False
+# riwayat ota/status kampanye ota-20261219-03
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-19T14:57:07.837Z | 2026-12-19T14:57:06Z(true) | g07-b01 | g07-b01-000638-000000996 | IDLE -> OFFERED | - | 0/595 | 1.1.1 -> 1.2.0-failtest | A->B | false
+2026-12-19T14:57:11.975Z | 2026-12-19T14:57:10Z(true) | g07-b01 | g07-b01-000638-000000997 | OFFERED -> DOWNLOADING | - | 0/595 | 1.1.1 -> 1.2.0-failtest | A->B | false
+2026-12-19T14:58:11.572Z | 2026-12-19T14:58:11Z(true) | g07-b01 | g07-b01-000638-000001242 | DOWNLOADING -> FAILED | unduh_tidak_lengkap | 181/595 | 1.1.1 -> 1.2.0-failtest | A->B | false

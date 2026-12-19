@@ -91,10 +91,10 @@ Terbuka (tenggat 18 Des 2026):
       (`dok/panduan_railway.md`, `deploy/railway/`). Cadangan tanpa Railway: laptop WSL (`dok/panduan_wsl.md`). Bukti I3/I4 asli tertahan
       di disk VM; transkrip: `hasil/server_20261215/transkrip_I3_I4.txt`. Amandemen alamat broker A1 menunggu persetujuan 5A.
 - [x] **I2** LULUS 17 Des (1.860/1.860 inference, 31/31 health, 0 msg_id hilang) — `kontrak/berita_acara_integrasi_I2_20261217.md`.
-- [x] **I5** LULUS 17 Des (periode 15:00–17:00 UTC; T-REP-02 identik, T-STA-02 28/28).
-- [ ] **I6** dan T-OTA-02/03/05/06/07 **tidak dilaksanakan** sebelum tenggat (laporan Bab 11, rencana di sana).
+- [x] **I5** LULUS 17 Des dan final 19 Des (periode 17 Des 15:00 – 19 Des 16:00 UTC; T-REP-02 identik `e1c15bb7…`, T-STA-02 28/28).
+- [x] **I6** LULUS 19 Des — `kontrak/berita_acara_integrasi_I6_20261219.md`.
+- [x] **T-OTA-02/03/05/06/07** LULUS 19 Des — `kontrak/berita_acara_uji_ota_20261219.md`; amandemen A2 kontrak OTA.
 - [x] Tangkapan dasbor D1–D6 (`dok/tangkapan_dasbor/`, 17 Des selama I2) — T-DSH-02 LULUS, T-DSH-01/03 sebagian.
-- [ ] Skenario OTA papan T-OTA-02/03/05/06/07 (matriks 5A; kampanye oleh 5C) — `dok/panduan_integrasi.md`.
 - [ ] Bukti server pengganti dikumpulkan ke repo: `deploy/kumpulkan_bukti.sh` (registri, penghitung, surat mati, log OTA).
 - [ ] Nama anggota, pembagian kerja, tanda tangan (README §1, laporan, berita acara).
 - [x] Sandi MQTT `g07-b01` diganti 17 Des saat pindah ke Railway (sandi lama sempat terlihat di tangkapan layar terminal 15 Des, tidak masuk repo).
@@ -104,7 +104,7 @@ Terbuka (tenggat 18 Des 2026):
 
 | Pernyataan | Mengapa belum dapat diverifikasi |
 |---|---|
-| Rollback ketika firmware baru gagal boot (T-OTA-05) bekerja di papan 5A | Bergantung pada *app rollback* bootloader ESP-IDF di papan; perlu biner gagal-boot dari 5A |
+| Rollback ketika firmware baru gagal boot (T-OTA-05) bekerja di papan 5A | TERVERIFIKASI 19 Des (`ota-20261219-06`, `boot_gagal_watchdog`) |
 | Kinerja kueri pada volume data nyata jangka panjang | T-DB-03 diuji dengan 200.000 baris sintetis; data nyata baru beberapa ribu baris |
 
 Sudah terverifikasi (dulu bertanda): potongan 2048 B muat di penyangga MQTT papan (I3: 595/595 potongan);

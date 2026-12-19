@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  19 DEC 2026 22:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  19 DEC 2026 23:05
 entering extended mode
 **laporan.tex
 (./laporan.tex
@@ -935,6 +935,12 @@ Underfull \hbox (badness 2205) in paragraph at lines 329--338
  uji chi-kuadrat in-de-pen-densi
  []
 
+
+Underfull \hbox (badness 1590) in paragraph at lines 340--346
+\T1/pcr/m/n/10.95 hasil / laporan _ resmi / reproduksi _ 20261217T170007Z . txt
+$\T1/ptm/m/n/10.95 . Jalan resmi fi-nal, 19
+ []
+
 [7]
 Underfull \hbox (badness 6094) in paragraph at lines 354--354
 []\T1/ptm/m/n/10.95 Tabel 6: |Ringkasan uji fung-sional di server. Rin-cian sta
@@ -942,118 +948,137 @@ Underfull \hbox (badness 6094) in paragraph at lines 354--354
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 360--360
+Underfull \hbox (badness 10000) in paragraph at lines 361--361
 []|\T1/ptm/m/n/10 T-ING-01..05, T-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 360--360
+Underfull \hbox (badness 10000) in paragraph at lines 361--361
+[]|\T1/ptm/m/n/10 ACL bro-ker (Rail-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 361--361
+[]|\T1/ptm/m/n/10 4/4: akun uji di-to-lak mener-bitkan
+ []
+
+
+Underfull \hbox (badness 2495) in paragraph at lines 361--361
+\T1/pcr/m/n/10 ota/offer\T1/ptm/m/n/10 , \T1/pcr/m/n/10 ota/chunk\T1/ptm/m/n/10
+ , dan di ten-ant
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 361--361
 []|\T1/ptm/m/n/10 T-REP-01, T-SEC-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _ I1 _ 20261215 .
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _ I1 _
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _ I2 _ 20261217 .
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-\T1/pcr/m/n/10 md$\T1/ptm/m/n/10 , $\T1/pcr/m/n/10 hasil / sesi _ I2 _ 20261217
-T154807Z / rekaman .
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+\T1/pcr/m/n/10 I2 _ 20261217 . md$\T1/ptm/m/n/10 , $\T1/pcr/m/n/10 hasil / sesi
+ _ I2 _
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _ I3 _ 20261215 .
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _ I3 _
  []
 
 
-Underfull \hbox (badness 6332) in paragraph at lines 374--374
-\T1/pcr/m/n/10 md$\T1/ptm/m/n/10 , tran-skrip $\T1/pcr/m/n/10 hasil / server _ 
-20261215 / transkrip _
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+\T1/pcr/m/n/10 20261215 . md$\T1/ptm/m/n/10 , tran-skrip $\T1/pcr/m/n/10 hasil 
+/ server _
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _ I4 _ 20261215 .
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _ I4 _
  []
 
 
-Underfull \hbox (badness 6332) in paragraph at lines 374--374
-\T1/pcr/m/n/10 md$\T1/ptm/m/n/10 , tran-skrip $\T1/pcr/m/n/10 hasil / server _ 
-20261215 / transkrip _
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+\T1/pcr/m/n/10 20261215 . md$\T1/ptm/m/n/10 , tran-skrip $\T1/pcr/m/n/10 hasil 
+/ server _
  []
 
 
-Underfull \hbox (badness 4940) in paragraph at lines 374--374
-[]|$\T1/pcr/m/n/10 hasil / laporan _ resmi/$ \T1/ptm/m/n/10 (PDF otoma-tis, \T1
-/pcr/m/n/10 stat.json\T1/ptm/m/n/10 ,
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+[]|$\T1/pcr/m/n/10 hasil / laporan _ resmi/$ \T1/ptm/m/n/10 (PDF otoma-tis
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _ I6 _ 20261219 .
+Underfull \hbox (badness 5787) in paragraph at lines 375--375
+\T1/pcr/m/n/10 laporan_20261219.pdf \T1/ptm/m/n/10 atas pe-ri-ode I2--I6 dan
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-\T1/pcr/m/n/10 md$\T1/ptm/m/n/10 , $\T1/pcr/m/n/10 hasil / sesi _ I6 _ 20261219
-T140051Z/$\T1/ptm/m/n/10 ,
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ integrasi _
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ uji _ ota _ 20261219 . md$\T1/ptm
-/m/n/10 ,
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+\T1/pcr/m/n/10 I6 _ 20261219 . md$\T1/ptm/m/n/10 , $\T1/pcr/m/n/10 hasil / sesi
+ _ I6 _
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 374--374
-\T1/pcr/m/n/10 hasil / ota _ status _ T -[] OTA -[] 0* . log$\T1/ptm/m/n/10 , $
-\T1/pcr/m/n/10 hasil / 5A _
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+[]|$\T1/pcr/m/n/10 kontrak / berita _ acara _ uji _ ota _ 20261219 .
  []
 
 
-Underfull \hbox (badness 1484) in paragraph at lines 387--387
+Underfull \hbox (badness 10000) in paragraph at lines 375--375
+\T1/pcr/m/n/10 md$\T1/ptm/m/n/10 , $\T1/pcr/m/n/10 hasil / ota _ status _ T -[]
+ OTA -[] 0* . log$\T1/ptm/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 388--388
 []|\T1/ptm/m/n/10 Platform: pe-san ter-akhir $\OMS/ztmcm/m/n/10 !$
  []
 
 
-Underfull \hbox (badness 3536) in paragraph at lines 387--387
+Underfull \hbox (badness 3536) in paragraph at lines 388--388
 []|\T1/ptm/m/n/10 21:09:48 $\OMS/ztmcm/m/n/10 !$ \T1/ptm/m/n/10 21:11:54 (boot
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 398--398
+Underfull \hbox (badness 10000) in paragraph at lines 399--399
 []|\T1/ptm/m/n/10 tenggat un-duh 60 s habis pada 181/595: \T1/pcr/m/n/10 FAILED
 
  []
 
 
-Underfull \hbox (badness 1226) in paragraph at lines 414--425
+Underfull \hbox (badness 1226) in paragraph at lines 415--426
 \T1/ptm/m/n/10.95 trak \T1/pcr/m/n/10.95 ^[a-z0-9_-]{1,32}$ \T1/ptm/m/n/10.95 t
 idak men-gizinkan-nya, se-hingga 1372 pe-san in-fer-ensi di-to-lak
  []
 
-
-Underfull \hbox (badness 2460) in paragraph at lines 425--431
+[8] [9]
+Underfull \hbox (badness 2460) in paragraph at lines 426--432
 []\T1/ptm/b/n/10.95 Biner tiruan di reg-istri. \T1/ptm/m/n/10.95 Kam-pa-nye I3 
 per-tama (\T1/pcr/m/n/10.95 ota-20261215-02\T1/ptm/m/n/10.95 ) men-girim biner
  []
 
 
-Underfull \hbox (badness 1275) in paragraph at lines 425--431
+Underfull \hbox (badness 1275) in paragraph at lines 426--432
 \T1/ptm/m/it/10.95 tiruan \T1/ptm/m/n/10.95 1.1.0 dari uji sim-u-la-tor karena 
 nomor versinya ben-trok. Pa-pan meno-laknya den-gan
  []
 
-[8] [9]
-Underfull \hbox (badness 1616) in paragraph at lines 435--441
+
+Underfull \hbox (badness 1616) in paragraph at lines 436--442
 []\T1/ptm/b/n/10.95 Batas uji mandiri. \T1/ptm/m/n/10.95 5A men-e-mukan dari lo
 g se-rial bahwa man-i-fes I3 dan I4 mem-bawa
  []
@@ -1061,147 +1086,157 @@ g se-rial bahwa man-i-fes I3 dan I4 mem-bawa
 <gbr/penerimaan_jam.pdf, id=217, 369.38pt x 212.795pt>
 File: gbr/penerimaan_jam.pdf Graphic file (type pdf)
 <use gbr/penerimaan_jam.pdf>
-Package pdftex.def Info: gbr/penerimaan_jam.pdf  used on input line 454.
+Package pdftex.def Info: gbr/penerimaan_jam.pdf  used on input line 455.
 (pdftex.def)             Requested size: 409.71692pt x 236.03313pt.
 <gbr/latensi_cdf.pdf, id=218, 369.38pt x 212.795pt>
 File: gbr/latensi_cdf.pdf Graphic file (type pdf)
 <use gbr/latensi_cdf.pdf>
-Package pdftex.def Info: gbr/latensi_cdf.pdf  used on input line 458.
+Package pdftex.def Info: gbr/latensi_cdf.pdf  used on input line 459.
 (pdftex.def)             Requested size: 409.71692pt x 236.03313pt.
-[10 <./gbr/penerimaan_jam.pdf>]
-<gbr/sebaran_klasifikasi.pdf, id=240, 369.38pt x 212.795pt>
+<gbr/ota_timeline.pdf, id=219, 397.485pt x 255.95625pt>
+File: gbr/ota_timeline.pdf Graphic file (type pdf)
+<use gbr/ota_timeline.pdf>
+Package pdftex.def Info: gbr/ota_timeline.pdf  used on input line 468.
+(pdftex.def)             Requested size: 409.71692pt x 263.84096pt.
+<gbr/sebaran_klasifikasi.pdf, id=223, 369.38pt x 212.795pt>
 File: gbr/sebaran_klasifikasi.pdf Graphic file (type pdf)
 <use gbr/sebaran_klasifikasi.pdf>
-Package pdftex.def Info: gbr/sebaran_klasifikasi.pdf  used on input line 488.
+Package pdftex.def Info: gbr/sebaran_klasifikasi.pdf  used on input line 489.
 (pdftex.def)             Requested size: 409.71692pt x 236.03313pt.
- [11 <./gbr/latensi_cdf.pdf>] [12 <./gbr/sebaran_klasifikasi.pdf>] (./laporan.b
-bl
+[10] [11 <./gbr/penerimaan_jam.pdf> <./gbr/latensi_cdf.pdf
+
+pdfTeX warning: pdflatex (file ./gbr/latensi_cdf.pdf): PDF inclusion: multiple 
+pdfs with page group included in a single page
+>] [12 <./gbr/ota_timeline.pdf> <./gbr/sebaran_klasifikasi.pdf
+
+pdfTeX warning: pdflatex (file ./gbr/sebaran_klasifikasi.pdf): PDF inclusion: m
+ultiple pdfs with page group included in a single page
+>] [13] (./laporan.bbl
 Underfull \hbox (badness 1052) in paragraph at lines 15--21
 []\T1/ptm/m/n/10.95 Espressif Sys-tems.  ESP-IDF pro-gram-ming guide: Over the 
 air up-dates (OTA) -- ESP32-
  []
 
-[13]
+
 Underfull \hbox (badness 3058) in paragraph at lines 23--27
 []\T1/ptm/m/n/10.95 gnuplot de-vel-op-ment team.  gnu-plot doc-u-men-ta-tion.  
 []$\T1/pcr/m/n/10.95 http : / / www . gnuplot . info /
  []
 
-)
-Underfull \hbox (badness 5908) in paragraph at lines 576--576
+[14])
+Underfull \hbox (badness 5908) in paragraph at lines 582--582
 []|\T1/ptm/m/n/10 15 Des, 15:00--
  []
 
 
-Underfull \hbox (badness 5908) in paragraph at lines 576--576
+Underfull \hbox (badness 5908) in paragraph at lines 582--582
 []|\T1/ptm/m/n/10 15 Des, 16:32--
  []
 
 
-Underfull \hbox (badness 5908) in paragraph at lines 576--576
+Underfull \hbox (badness 5908) in paragraph at lines 582--582
 []|\T1/ptm/m/n/10 15 Des, 16:41--
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 576--576
+Underfull \hbox (badness 10000) in paragraph at lines 582--582
 []|\T1/pcr/m/n/10 ota-20261215-04\T1/ptm/m/n/10 : \T1/pcr/m/n/10 1.2.0-failtest
  $\OMS/ztmcm/m/n/10 !$ \T1/pcr/m/n/10 ROLLED_BACK
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 576--576
+Underfull \hbox (badness 10000) in paragraph at lines 582--582
 \T1/ptm/m/n/10 (\T1/pcr/m/n/10 self_test_gagal\T1/ptm/m/n/10 ) $\OMS/ztmcm/m/n/
 10 !$ \T1/ptm/m/n/10 1.1.0 (slot B). $\T1/pcr/m/n/10 kontrak / berita _ acara _
 
  []
 
 
-Underfull \hbox (badness 5908) in paragraph at lines 576--576
+Underfull \hbox (badness 5908) in paragraph at lines 582--582
 []|\T1/ptm/m/n/10 17 Des, 15:48--
  []
 
 
-Underfull \hbox (badness 5908) in paragraph at lines 576--576
+Underfull \hbox (badness 5908) in paragraph at lines 582--582
 []|\T1/ptm/m/n/10 19 Des, 14:00--
  []
 
 
-Underfull \hbox (badness 5908) in paragraph at lines 576--576
+Underfull \hbox (badness 5908) in paragraph at lines 582--582
 []|\T1/ptm/m/n/10 19 Des, 14:50--
  []
 
 
-Underfull \hbox (badness 1184) in paragraph at lines 565--578
+Underfull \hbox (badness 1184) in paragraph at lines 571--584
 \T1/ptm/m/n/10.95 Berita acara lengkap yang di-tan-datan-gani per-wak-i-lan ke-
 dua ke-las ada di di-rek-tori $\T1/pcr/m/n/10.95 kontrak/$\T1/ptm/m/n/10.95 .
  []
 
-<tangkapan_dasbor/D1_D2_perangkat.png, id=352, 1154.51324pt x 551.05875pt>
+<tangkapan_dasbor/D1_D2_perangkat.png, id=373, 1154.51324pt x 551.05875pt>
 File: tangkapan_dasbor/D1_D2_perangkat.png Graphic file (type png)
 <use tangkapan_dasbor/D1_D2_perangkat.png>
 Package pdftex.def Info: tangkapan_dasbor/D1_D2_perangkat.png  used on input li
-ne 585.
+ne 591.
 (pdftex.def)             Requested size: 455.24411pt x 217.29164pt.
-[14]
-<tangkapan_dasbor/D3_inferensi.png, id=367, 1154.51324pt x 546.843pt>
+<tangkapan_dasbor/D3_inferensi.png, id=375, 1154.51324pt x 546.843pt>
 File: tangkapan_dasbor/D3_inferensi.png Graphic file (type png)
 <use tangkapan_dasbor/D3_inferensi.png>
 Package pdftex.def Info: tangkapan_dasbor/D3_inferensi.png  used on input line 
-593.
+599.
 (pdftex.def)             Requested size: 455.24411pt x 215.6293pt.
-<tangkapan_dasbor/D5_penerimaan.png, id=370, 1154.51324pt x 576.35326pt>
+<tangkapan_dasbor/D5_penerimaan.png, id=378, 1154.51324pt x 576.35326pt>
 File: tangkapan_dasbor/D5_penerimaan.png Graphic file (type png)
 <use tangkapan_dasbor/D5_penerimaan.png>
 Package pdftex.def Info: tangkapan_dasbor/D5_penerimaan.png  used on input line
- 601.
+ 607.
 (pdftex.def)             Requested size: 455.24411pt x 227.26569pt.
-<tangkapan_dasbor/D6_alarm.png, id=371, 1154.51324pt x 545.6385pt>
+<tangkapan_dasbor/D6_alarm.png, id=379, 1154.51324pt x 545.6385pt>
 File: tangkapan_dasbor/D6_alarm.png Graphic file (type png)
 <use tangkapan_dasbor/D6_alarm.png>
-Package pdftex.def Info: tangkapan_dasbor/D6_alarm.png  used on input line 608.
+Package pdftex.def Info: tangkapan_dasbor/D6_alarm.png  used on input line 614.
 
 (pdftex.def)             Requested size: 455.24411pt x 215.15434pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 612--612
-[]\T1/ptm/m/n/10.95 Gambar 8: |D6 Alarm: tidak ada alarm ak-tif; ri-wayat memua
+Underfull \hbox (badness 10000) in paragraph at lines 618--618
+[]\T1/ptm/m/n/10.95 Gambar 9: |D6 Alarm: tidak ada alarm ak-tif; ri-wayat memua
 t satu peringatan
  []
 
 
-Underfull \hbox (badness 1360) in paragraph at lines 612--612
+Underfull \hbox (badness 1360) in paragraph at lines 618--618
 \T1/pcr/m/n/10.95 publish_gagal_beruntun \T1/ptm/m/n/10.95 dari \T1/pcr/m/n/10.
 95 g07-b01 \T1/ptm/m/n/10.95 (pemicu 178, am-bang 5) pukul 22:36:31 WIB,
  []
 
-<tangkapan_dasbor/D4_ota.png, id=372, 1154.51324pt x 581.7735pt>
+<tangkapan_dasbor/D4_ota.png, id=380, 1154.51324pt x 581.7735pt>
 File: tangkapan_dasbor/D4_ota.png Graphic file (type png)
 <use tangkapan_dasbor/D4_ota.png>
-Package pdftex.def Info: tangkapan_dasbor/D4_ota.png  used on input line 616.
+Package pdftex.def Info: tangkapan_dasbor/D4_ota.png  used on input line 622.
 (pdftex.def)             Requested size: 455.24411pt x 229.40298pt.
-<tangkapan_dasbor/D4_ota_riwayat_20261219.png, id=373, 1154.51324pt x 523.9575p
+<tangkapan_dasbor/D4_ota_riwayat_20261219.png, id=381, 1154.51324pt x 523.9575p
 t>
 File: tangkapan_dasbor/D4_ota_riwayat_20261219.png Graphic file (type png)
 <use tangkapan_dasbor/D4_ota_riwayat_20261219.png>
 Package pdftex.def Info: tangkapan_dasbor/D4_ota_riwayat_20261219.png  used on 
-input line 624.
+input line 630.
 (pdftex.def)             Requested size: 455.24411pt x 206.60516pt.
-<tangkapan_dasbor/D1_D2_perangkat_20261219.png, id=374, 1154.51324pt x 537.207p
+<tangkapan_dasbor/D1_D2_perangkat_20261219.png, id=382, 1154.51324pt x 537.207p
 t>
 File: tangkapan_dasbor/D1_D2_perangkat_20261219.png Graphic file (type png)
 <use tangkapan_dasbor/D1_D2_perangkat_20261219.png>
 Package pdftex.def Info: tangkapan_dasbor/D1_D2_perangkat_20261219.png  used on
- input line 632.
+ input line 638.
 (pdftex.def)             Requested size: 455.24411pt x 211.82967pt.
-<tangkapan_dasbor/I6_D3_inferensi.png, id=375, 1154.51324pt x 446.8695pt>
+<tangkapan_dasbor/I6_D3_inferensi.png, id=383, 1154.51324pt x 446.8695pt>
 File: tangkapan_dasbor/I6_D3_inferensi.png Graphic file (type png)
 <use tangkapan_dasbor/I6_D3_inferensi.png>
 Package pdftex.def Info: tangkapan_dasbor/I6_D3_inferensi.png  used on input li
-ne 638.
+ne 644.
 (pdftex.def)             Requested size: 455.24411pt x 176.20808pt.
-[15 <./tangkapan_dasbor/D1_D2_perangkat.png>] [16 <./tangkapan_dasbor/D3_infere
-nsi.png> <./tangkapan_dasbor/D5_penerimaan.png>] [17 <./tangkapan_dasbor/D6_ala
-rm.png> <./tangkapan_dasbor/D4_ota.png>] [18 <./tangkapan_dasbor/D4_ota_riwayat
-_20261219.png> <./tangkapan_dasbor/D1_D2_perangkat_20261219.png>] [19 <./tangka
+[15] [16 <./tangkapan_dasbor/D1_D2_perangkat.png> <./tangkapan_dasbor/D3_infere
+nsi.png>] [17 <./tangkapan_dasbor/D5_penerimaan.png> <./tangkapan_dasbor/D6_ala
+rm.png>] [18 <./tangkapan_dasbor/D4_ota.png> <./tangkapan_dasbor/D4_ota_riwayat
+_20261219.png>] [19 <./tangkapan_dasbor/D1_D2_perangkat_20261219.png> <./tangka
 pan_dasbor/I6_D3_inferensi.png>] (./laporan.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -1211,10 +1246,10 @@ Package rerunfilecheck Info: File `laporan.out' has not changed.
 (rerunfilecheck)             Checksum: A0184268A79B0CD0207563EA435D198B;4278.
  ) 
 Here is how much of TeX's memory you used:
- 23720 strings out of 476106
- 439509 string characters out of 5793933
- 1945975 words of memory out of 5000000
- 45211 multiletter control sequences out of 15000+600000
+ 23730 strings out of 476106
+ 439758 string characters out of 5793933
+ 1946975 words of memory out of 5000000
+ 45219 multiletter control sequences out of 15000+600000
  618671 words of font info for 128 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  84i,14n,87p,635b,864s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1226,10 +1261,10 @@ ve/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/share/texlive/texmf-dist
 urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a
 .pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on laporan.pdf (19 pages, 999196 bytes).
+Output written on laporan.pdf (19 pages, 1013360 bytes).
 PDF statistics:
- 476 PDF objects out of 1000 (max. 8388607)
- 379 compressed objects within 4 object streams
- 93 named destinations out of 1000 (max. 500000)
- 276 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 486 PDF objects out of 1000 (max. 8388607)
+ 386 compressed objects within 4 object streams
+ 95 named destinations out of 1000 (max. 500000)
+ 281 words of extra memory for PDF output out of 10000 (max. 10000000)
 

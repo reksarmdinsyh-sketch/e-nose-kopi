@@ -1,1 +1,2 @@
 id,ts_terima,topik,tenant,device_id,alasan,rincian,versi_skema_diharapkan,ukuran_byte,muatan_utuh,diproses_ulang_pada,hasil_proses_ulang
+1,2026-12-19T13:16:06.270Z,iot5/kel-07/t07-b01/telemetry/raw,kel-07,t07-b01,medan_hilang,schema_version,1.0,37,"{""uji_acl"":""acl-1797686165220036542""}",,

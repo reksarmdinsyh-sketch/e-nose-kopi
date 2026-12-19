@@ -1,0 +1,9 @@
+# T-OTA-02 — kampanye ota-20261219-02, firmware 1.2.0-failtest (kanal uji, sha256 43ab56a45e79b71994c783ea19ddb7178516ce6f7ed78fd916db9fc0ba0f45e8), perangkat g07-b01
+# skenario uji server: hash_salah
+# hasil akhir: gagal, alasan: hash_tidak_cocok, fw 1.1.1 -> 1.1.1, potongan 595/595, terkirim 771, putaran 2, pernah mandek: False
+# riwayat ota/status kampanye ota-20261219-02
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-19T14:53:36.085Z | 2026-12-19T14:53:34Z(true) | g07-b01 | g07-b01-000638-000000183 | IDLE -> OFFERED | - | 0/595 | 1.1.1 -> 1.2.0-failtest | A->B | false
+2026-12-19T14:53:39.346Z | 2026-12-19T14:53:39Z(true) | g07-b01 | g07-b01-000638-000000184 | OFFERED -> DOWNLOADING | - | 0/595 | 1.1.1 -> 1.2.0-failtest | A->B | false
+2026-12-19T14:55:53.167Z | 2026-12-19T14:55:52Z(true) | g07-b01 | g07-b01-000638-000000919 | DOWNLOADING -> VERIFYING | - | 595/595 | 1.1.1 -> 1.2.0-failtest | A->B | false
+2026-12-19T14:55:53.246Z | 2026-12-19T14:55:52Z(true) | g07-b01 | g07-b01-000638-000000920 | VERIFYING -> FAILED | hash_tidak_cocok | 595/595 | 1.1.1 -> 1.2.0-failtest | A->B | false

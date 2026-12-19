@@ -23,15 +23,16 @@ bukti server = `hasil/server_20261208/` (VM Azure, data sintetis).
 | T-OTS-01 | Manifes lolos pemeriksaan perangkat | `hasil/ota_status_I3-T-OTA-01.log` + berita acara I3 | LULUS — papan `g07-b01` menerima manifes 1.1.0 dan mencapai CONFIRMED (15 Des) | lolos simulator |
 | T-OTS-02 | Jumlah potongan dan hash total konsisten | berita acara I3 | LULUS — 595/595 potongan, SHA-256 total diverifikasi papan (VERIFYING → READY_TO_BOOT) | uji unit `potongan_tersusun_ulang_sama_dengan_hash_utuh` |
 | T-OTS-03 | Riwayat kampanye gagal tercatat | `hasil/registri_firmware.csv` (15 Des) + `server_20261208/` | LULUS — papan nyata: `ota-20261215-02` gagal (`tulis_flash_gagal`) dan `ota-20261215-04` rollback tercatat di registri | ya (6 kampanye gagal/rollback) |
-| T-STA-01 | Enam kelompok statistik terisi dari data nyata | `hasil/laporan_resmi/stat.json` | SEBAGIAN — penerimaan, ketersediaan, klasifikasi, kelatenan terisi; regresi dan OTA kosong di periode I5 | terisi dari data sintetis |
-| T-STA-02 | Angka PDF cocok dengan hitungan manual atas `.dat` | `hasil/laporan_resmi/periksa_manual.md` | LULUS — I5 17 Des: 28/28 cocok | LULUS 45/45 atas laporan server 8 Des (`server_20261208/periksa_manual_T-STA-02.md`) |
+| T-STA-01 | Enam kelompok statistik terisi dari data nyata | `hasil/laporan_resmi/stat.json` | SEBAGIAN — penerimaan, ketersediaan, klasifikasi, kelatenan, OTA (8 kampanye) terisi; regresi kosong (model P1 klasifikasi saja) | terisi dari data sintetis |
+| T-STA-02 | Angka PDF cocok dengan hitungan manual atas `.dat` | `hasil/laporan_resmi/periksa_manual.md` | LULUS — I5 17 Des dan 19 Des: 28/28 cocok | LULUS 45/45 atas laporan server 8 Des (`server_20261208/periksa_manual_T-STA-02.md`) |
 | T-STA-03 | Uji hipotesis lengkap (asumsi, efek, selang) | `dok/laporan.pdf` | TIDAK DAPAT DIUJI pada data nyata — hanya 1 papan (butuh ≥ 2 perangkat) | ya di laporan otomatis sintetis |
 | T-REP-01 | Rantai laporan satu perintah | `hasil/server_20261208/laporan/log_pembangkitan_*.txt` | LULUS | LULUS |
-| T-REP-02 | Dua jalan atas periode sama → statistik sama | `hasil/laporan_resmi/reproduksi_20261217T170007Z.txt` | LULUS — I5: `stat.json` identik (`cb5a9db2…`) | LULUS (hash identik) |
+| T-REP-02 | Dua jalan atas periode sama → statistik sama | `hasil/laporan_resmi/reproduksi_20261219T160318Z.txt` (dan `_20261217T170007Z`) | LULUS — I5 final: `stat.json` identik (`e1c15bb7…`) | LULUS (hash identik) |
 | T-REP-03 | Halaman metadata lengkap | `hasil/laporan_resmi/laporan_20261217.pdf` | LULUS — versi MySQL 9.7.4, gnuplot 6.0.2, pdfTeX, Python/NumPy/SciPy, hash kueri | ada |
 | T-SEC-01 | Karakter khusus LaTeX tidak merusak PDF | `hasil/server_20261208/uji_penolakan.log` + `laporan/` | LULUS | LULUS (ditolak pola / dibersihkan + disandikan) |
 | T-SEC-02 | Pola perintah shell tidak dieksekusi | `hasil/server_20261208/laporan/log_pembangkitan_*.txt` | LULUS | LULUS (berkas penanda tidak tercipta) |
 | T-SEC-03 | pdflatex tanpa shell escape | `laporan_otomatis/jalankan.sh` | LULUS | ya (`-no-shell-escape`, `openin_any=p`) |
+| ACL broker | Akun uji tidak dapat menerbitkan `ota/offer`, `ota/chunk`, atau di tenant lain | `hasil/uji_acl.log` (Railway, 19 Des 13:16 UTC) | LULUS — 4/4 | – |
 | T-SEC-04 | Arsip dan riwayat commit bebas kredensial | keluaran pemindaian | **GAGAL** pada riwayat lama — lihat README §7 | rotasi rahasia wajib |
 
 ## Integrasi bersama (C.3)
@@ -44,7 +45,7 @@ Langkah dan perintah tiap sesi: `dok/panduan_integrasi.md`.
 | I2 | Telemetri ≥ 30 menit, selisih dijelaskan dengan angka | `kontrak/berita_acara_integrasi_I2_20261217.md`, `hasil/sesi_I2_20261217T154807Z/` (17 Des: 1.860/1.860 inference, 31/31 health, 0 msg_id hilang) | LULUS |
 | I3 | Kampanye OTA berhasil di papan | `kontrak/berita_acara_integrasi_I3_20261215.md` | LULUS — 0.1.0 → 1.1.0, 595/595, CONFIRMED (15 Des) |
 | I4 | Kampanye OTA gagal + rollback di papan | `kontrak/berita_acara_integrasi_I4_20261215.md` | LULUS — 1.2.0-failtest → ROLLED_BACK (self_test_gagal) → kembali 1.1.0 (15 Des) |
-| I5 | Laporan PDF atas periode I2–I4, data sintetis tersaring | `hasil/laporan_resmi/` (periode 17 Des 15:00–17:00 UTC) | LULUS — mencakup I2; data I3/I4 tertahan di VM Azure |
+| I5 | Laporan PDF atas periode I2–I4, data sintetis tersaring | `hasil/laporan_resmi/laporan_20261219.pdf` (periode 17 Des 15:00 – 19 Des 16:00 UTC) | LULUS — mencakup I2, I6, 8 kampanye OTA; data I3/I4 tertahan di VM Azure |
 | I6 | Ketahanan: jaringan putus, broker mati, papan mati paksa | `kontrak/berita_acara_integrasi_I6_20261219.md`, `hasil/analisis_I6_20261219T1359Z.md` | LULUS (19 Des) — hilang 167 = 167, 8 = 8 dengan log 5A |
 
 ## Uji OTA di papan 5A (matriks 5A, kampanye dijalankan 5C)

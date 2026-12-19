@@ -1,0 +1,8 @@
+# T-OTA-03b — kampanye ota-20261219-08, firmware 1.2.2-bootfail (kanal uji, sha256 26037fff6463be51910055c8e58d8ecdef6dabff6eee01a7d32514e9c01655f5), perangkat g07-b01
+# skenario uji server: -
+# hasil akhir: gagal, alasan: dibatalkan_server, fw 1.2.1 -> 1.2.1, potongan 100/209, terkirim 101, putaran 1, pernah mandek: False
+# riwayat ota/status kampanye ota-20261219-08
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-19T15:57:16.829Z | 2026-12-19T15:57:16Z(true) | g07-b01 | g07-b01-000648-000001962 | IDLE -> OFFERED | - | 0/209 | 1.2.1 -> 1.2.2-bootfail | B->A | false
+2026-12-19T15:57:18.034Z | 2026-12-19T15:57:17Z(true) | g07-b01 | g07-b01-000648-000001963 | OFFERED -> DOWNLOADING | - | 0/209 | 1.2.1 -> 1.2.2-bootfail | B->A | false
+2026-12-19T15:59:18.478Z | 2026-12-19T15:59:17Z(true) | g07-b01 | g07-b01-000648-000002197 | DOWNLOADING -> FAILED | unduh_tidak_lengkap | 112/209 | 1.2.1 -> 1.2.2-bootfail | B->A | false

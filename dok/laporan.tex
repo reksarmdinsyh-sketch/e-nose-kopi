@@ -91,7 +91,7 @@ muatan papan diurai (I1); kampanye OTA 0.1.0~$\rightarrow$~1.1.0 mencapai
 Railway, papan menerbitkan telemetri 31 menit: 1\,860 pesan inferensi dan 31
 pesan kesehatan tersimpan seluruhnya, tanpa msg\_id hilang (I2). Semua sesi
 tercatat di berita acara (Lampiran~\ref{lamp:beritaacara}).
-Rantai laporan resmi atas periode 17 Desember 15:00--17:00 UTC (I5)
+Rantai laporan resmi (I5), terakhir atas periode 17 Desember 15:00 UTC sampai 19 Desember 16:00 UTC,
 reproduktibel: dua jalan menghasilkan \texttt{stat.json} identik, dan 28 dari 28
 angka cocok dengan hitungan manual. Pada 19 Desember, uji ketahanan I6 lulus:
 papan dan platform pulih sendiri dari WiFi diputus, daya dicabut, dan broker
@@ -341,7 +341,7 @@ Nilai $p$ besar tidak disimpulkan sebagai ``tidak ada perbedaan''.
 bootstrap memakai benih tetap. Dua jalan atas periode yang sama di server
 menghasilkan \texttt{stat.json} yang identik byte demi byte
 (jalan resmi I5, 17 Desember 2026: kedua jalan berhash SHA-256
-\texttt{cb5a9db2\ldots89388d69}; \berkas{hasil/laporan_resmi/reproduksi_20261217T170007Z.txt}).
+\texttt{cb5a9db2\ldots89388d69}; \berkas{hasil/laporan_resmi/reproduksi_20261217T170007Z.txt}. Jalan resmi final, 19 Desember, atas 17 Des 15:00 -- 19 Des 16:00 UTC: kedua jalan berhash \texttt{e1c15bb7\ldots676987dc}; \berkas{hasil/laporan_resmi/reproduksi_20261219T160318Z.txt}).
 Hash PDF dapat berbeda karena PDF memuat waktu pembangkitan.
 
 % =====================================================================
@@ -356,6 +356,7 @@ Seluruh muatannya bertanda \texttt{synthetic: true}.
 T-ING-01..05, T-SEC-01/02 & 12/12 kasus lulus (termasuk 4 kasus tambahan) & \berkas{hasil/server_20261208/uji_penolakan.log} \\
 T-MQTT-04 & 300 pesan unik, 40 duplikat sengaja, 1 pemutusan paksa $\rightarrow$ 300 baris & \berkas{hasil/server_20261208/bukti_dedup.log} \\
 Server OTA (simulator) & 8/8 skenario: berhasil, hash salah, unduhan putus, uji mandiri gagal, boot gagal, turun versi, potongan ganda, mandek & \berkas{hasil/server_20261208/sim_ota_ringkasan.log} \\
+ACL broker (Railway) & 4/4: akun uji ditolak menerbitkan \texttt{ota/offer}, \texttt{ota/chunk}, dan di tenant lain & \berkas{hasil/uji_acl.log} \\
 T-REP-01, T-SEC-02/03 & satu perintah, 0 galat pdflatex, tidak ada perintah tereksekusi & \berkas{hasil/server_20261208/laporan/log_pembangkitan_*.txt} \\
 \bottomrule\end{tabularx}
 \end{table}
@@ -368,7 +369,7 @@ I1 kontrak & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I1_20261215
 I2 telemetri 30 menit & LULUS (17 Des) & \berkas{kontrak/berita_acara_integrasi_I2_20261217.md}, \berkas{hasil/sesi_I2_20261217T154807Z/rekaman.jsonl} \\
 I3 OTA berhasil & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I3_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
 I4 OTA gagal + rollback & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I4_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
-I5 laporan PDF data asli & LULUS (17 Des) & \berkas{hasil/laporan_resmi/} (PDF otomatis, \texttt{stat.json}, \texttt{periksa\_manual.md}: 28/28 cocok) \\
+I5 laporan PDF data asli & LULUS (17 dan 19 Des) & \berkas{hasil/laporan_resmi/} (PDF otomatis \texttt{laporan\_20261219.pdf} atas periode I2--I6 dan uji OTA, \texttt{stat.json}, \texttt{periksa\_manual.md}: 28/28 cocok) \\
 I6 ketahanan & LULUS (19 Des) & \berkas{kontrak/berita_acara_integrasi_I6_20261219.md}, \berkas{hasil/sesi_I6_20261219T140051Z/}, \berkas{hasil/5A_20261219/i6/} \\
 T-OTA-02..07 & LULUS (19 Des)\textsuperscript{a} & \berkas{kontrak/berita_acara_uji_ota_20261219.md}, \berkas{hasil/ota_status_T-OTA-0*.log}, \berkas{hasil/5A_20261219/ota/} \\
 \bottomrule\end{tabularx}
@@ -490,26 +491,31 @@ Perangkat & Label & Frekuensi & Proporsi (\%) \\ \midrule
 \textbf{Pembandingan antarperangkat.} \teksPembandingan
 
 \paragraph{Pembahasan.}
-Periode resmi mencakup seluruh sesi I2 (15:48--16:19 UTC). Penerimaan bersih:
-tidak ada pesan ditolak, dan \pesanDuplikat{} pesan dibuang sebagai duplikat
-QoS~1. Selisih jumlah pesan antara 5A dan 5C diperiksa per msg\_id pada sesi I2.
-Dalam jendela uptime yang sama dengan log serial papan, 1\,860 pesan inferensi
-diterbitkan dan 1\,860 tersimpan, 31 pesan kesehatan diterbitkan dan 31
-tersimpan. Urutan msg\_id 1165--3055 tidak bercelah, jadi tidak ada pesan yang
-hilang. Selisih $-5$ pada tabel jendela jam berasal dari lima pesan yang tiba
-dalam jeda 5~s setelah rekaman ditutup, dan bukan pesan ganda
-(\berkas{kontrak/berita_acara_integrasi_I2_20261217.md}).
+Periode resmi (17 Desember 15:00 UTC sampai 19 Desember 16:00 UTC) mencakup I2,
+I6, dan kedelapan kampanye OTA di Railway. Tidak ada pesan yang ditolak. Sebanyak
+\pesanDuplikat{} pesan (\lajuDuplikat\,\%) dibuang sebagai duplikat QoS~1;
+hampir semuanya terjadi pada 19 Desember pukul 14 dan 15 UTC, yaitu saat I6 dan
+uji OTA, ketika papan berulang kali putus lalu mengirim ulang pesan yang belum
+di-PUBACK (\berkas{hasil/penghitung_penerimaan.csv}). Selisih pesan antara 5A
+dan 5C diperiksa per msg\_id: pada I2, 1\,860 pesan inferensi dan 31 pesan
+kesehatan diterbitkan dan semuanya tersimpan, dengan urutan msg\_id 1165--3055
+tanpa celah. Pada I6, pesan yang hilang hanya terjadi selama gangguan, dan
+jumlahnya cocok persis dengan log papan (Bagian~\ref{sec:i6ota}).
 
 Kelatenan median $\pm$1{,}1~s dihitung sebagai \texttt{ts\_terima} dikurangi
 \texttt{ts\_perangkat}. Nilai itu sudah mencakup selisih jam antara papan (NTP)
 dan server, perjalanan melalui TCP proxy Railway, dan antrean ingestion; angka
-ini bukan waktu jaringan murni. Ketersediaan dihitung terhadap seluruh periode
-2~jam, termasuk waktu sebelum papan pertama kali tersambung ke platform Railway
-pukul 15:36 UTC. Karena itu, persentase daring lebih rendah daripada keadaan
-selama sesi I2, yang berjalan tanpa putus. Sebaran label mengikuti urutan
-pemutaran ulang dataset D1 pada mode replay. Sebaran ini bukan ukuran akurasi
-model, dan pembandingan antarperangkat tidak dapat diuji karena hanya ada satu
-papan nyata.
+ini bukan waktu jaringan murni. Kelatenan maksimum $\pm$30~s berasal dari pesan
+antrean yang baru terkirim setelah papan tersambung kembali. Ketersediaan
+dihitung terhadap seluruh periode $\pm$49~jam, padahal papan hanya dinyalakan
+selama sesi I2 (17 Desember) dan sesi 19 Desember malam; persentase daring yang
+rendah dan episode luring terpanjang $\pm$45~jam mencerminkan jadwal itu, bukan
+kegagalan papan. Dari delapan kampanye OTA, satu berhasil (T-OTA-07), satu
+berakhir dengan rollback yang disengaja (T-OTA-05), dan enam gagal sesuai skenario
+uji atau terhenti (lihat Gambar~\ref{gbr:ota} dan berita acara uji OTA). Sebaran
+label mengikuti urutan pemutaran ulang dataset D1 pada mode replay. Sebaran ini
+bukan ukuran akurasi model, dan pembandingan antarperangkat tidak dapat diuji
+karena hanya ada satu papan nyata.
 
 % =====================================================================
 \section{Keterbatasan dan Butir Belum Selesai}\label{sec:belum}
@@ -570,7 +576,7 @@ I1 & 15 Des, 15:00--16:00 & Kontrak v1.0 dibekukan; muatan \texttt{g07-b01} diur
 I3 & 15 Des, 16:32--16:35 & \texttt{ota-20261215-03}: 0.1.0 (slot A) $\rightarrow$ 1.1.0 (slot B), 595/595, \texttt{CONFIRMED}. \berkas{kontrak/berita_acara_integrasi_I3_20261215.md} \\
 I4 & 15 Des, 16:41--16:44 & \texttt{ota-20261215-04}: \texttt{1.2.0-failtest} $\rightarrow$ \texttt{ROLLED\_BACK} (\texttt{self\_test\_gagal}) $\rightarrow$ 1.1.0 (slot B). \berkas{kontrak/berita_acara_integrasi_I4_20261215.md} \\
 I2 & 17 Des, 15:48--16:19 & Telemetri 31 menit di Railway: inferensi 1\,860 terbit = 1\,860 tersimpan, kesehatan 31 = 31; urutan msg\_id 1165--3055 tanpa celah; 2 kirim ulang QoS~1 terdeduplikasi; selisih $-5$ pada jendela jam dijelaskan per msg\_id. \berkas{kontrak/berita_acara_integrasi_I2_20261217.md} \\
-I5 & 17 Des, 17:00 & Rantai laporan resmi atas 15:00--17:00 UTC: 2 jalan, \texttt{stat.json} identik (T-REP-02); 28/28 angka cocok dengan hitungan manual (T-STA-02); data sintetis 0 baris. \berkas{hasil/laporan_resmi/} \\
+I5 & 17 Des, 17:00; 19 Des, 16:03 & Rantai laporan resmi, terakhir atas 17 Des 15:00 -- 19 Des 16:00 UTC (I2, I6, dan 8 kampanye OTA): 2 jalan, \texttt{stat.json} identik (T-REP-02); 28/28 angka cocok dengan hitungan manual (T-STA-02); data sintetis 0 baris. \berkas{hasil/laporan_resmi/} \\
 I6 & 19 Des, 14:00--14:21 & WiFi diputus 169,5~s (167 pesan hilang = 167 di log papan), daya dicabut 126~s (boot baru), broker di-restart 8,7~s (8 = 8); 0 ditolak; 3 temuan firmware. \berkas{kontrak/berita_acara_integrasi_I6_20261219.md} \\
 OTA & 19 Des, 14:50--15:25 & T-OTA-06, -02, -03, -05, -07 lulus di papan; papan kini 1.2.1; amandemen A2. \berkas{kontrak/berita_acara_uji_ota_20261219.md} \\
 \bottomrule\end{tabularx}

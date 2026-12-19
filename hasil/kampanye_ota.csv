@@ -1,1 +1,9 @@
 campaign_id,dibuat_pada,fw_version,kanal,skenario_uji,timeout_unduh_s,timeout_self_test_s,device_id,fw_sebelum,fw_sesudah,state,hasil,alasan,chunk_diterima,chunk_total,chunk_terkirim,putaran_kirim,selesai_pada
+ota-20261219-01,2026-12-19 14:50:54.505000,0.1.0,rilis,turun_versi,300,90,g07-b01,1.1.1,1.1.1,FAILED,gagal,versi_turun,0,595,0,0,2026-12-19 14:50:56.160000
+ota-20261219-02,2026-12-19 14:53:34.270000,1.2.0-failtest,uji,hash_salah,300,90,g07-b01,1.1.1,1.1.1,FAILED,gagal,hash_tidak_cocok,595,595,771,2,2026-12-19 14:55:53.269000
+ota-20261219-03,2026-12-19 14:57:05.902000,1.2.0-failtest,uji,,60,90,g07-b01,1.1.1,1.1.1,FAILED,gagal,unduh_tidak_lengkap,181,595,351,1,2026-12-19 14:58:11.597000
+ota-20261219-04,2026-12-19 15:00:42.786000,1.2.0-failtest,uji,,300,90,g07-b01,1.1.1,1.1.1,FAILED,gagal,unduh_tidak_lengkap,584,595,794,3,2026-12-19 15:05:48.026000
+ota-20261219-05,2026-12-19 15:09:42.513000,1.2.0-failtest,uji,,600,90,g07-b01,1.1.1,,DOWNLOADING,gagal,dibatalkan_server,420,595,847,2,2026-12-19 15:19:00.687000
+ota-20261219-06,2026-12-19 15:19:10.585000,1.2.2-bootfail,uji,,600,90,g07-b01,1.1.1,1.1.1,CONFIRMED,rollback,boot_gagal_watchdog,209,209,209,1,2026-12-19 15:20:04.643000
+ota-20261219-07,2026-12-19 15:20:40.534000,1.2.1,rilis,potongan_ganda,600,90,g07-b01,1.1.1,1.2.1,CONFIRMED,berhasil,,599,599,1101,1,2026-12-19 15:24:44.209000
+ota-20261219-08,2026-12-19 15:57:15.949000,1.2.2-bootfail,uji,,120,90,g07-b01,1.2.1,1.2.1,FAILED,gagal,dibatalkan_server,100,209,101,1,2026-12-19 15:57:40.089000

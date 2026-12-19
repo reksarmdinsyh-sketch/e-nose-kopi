@@ -1,0 +1,6 @@
+# T-OTA-06 — kampanye ota-20261219-01, firmware 0.1.0 (kanal rilis, sha256 e3cc86b2ee36cdb96b83938231e3f5a3cfa5b9015e3907af68b25b796eb2b1b0), perangkat g07-b01
+# skenario uji server: turun_versi
+# hasil akhir: gagal, alasan: versi_turun, fw 1.1.1 -> 1.1.1, potongan 0/595, terkirim 0, putaran 0, pernah mandek: False
+# riwayat ota/status kampanye ota-20261219-01
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-19T14:50:56.138Z | 2026-12-19T14:50:54Z(true) | g07-b01 | g07-b01-000638-000000020 | IDLE -> FAILED | versi_turun | 0/0 | 1.1.1 -> 0.1.0 | A->B | false

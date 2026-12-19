@@ -1,0 +1,6 @@
+# uji ACL broker — 2026-12-19T13:16:05Z — penerbit: iot5-uji, pengamat: iot5-pencatat
+LULUS  akun uji menerbitkan telemetri di kel-07                iot5/kel-07/t07-b01/telemetry/raw             harapan=sampai   dapat=sampai
+LULUS  akun uji mencoba menerbitkan manifes OTA                iot5/kel-07/t07-b01/ota/offer                 harapan=ditolak  dapat=ditolak
+LULUS  akun uji mencoba menerbitkan potongan OTA               iot5/kel-07/t07-b01/ota/chunk                 harapan=ditolak  dapat=ditolak
+LULUS  akun uji mencoba menerbitkan di tenant lain             iot5/kel-99/x01-b01/telemetry/raw             harapan=ditolak  dapat=ditolak
+# ringkasan: 4/4 LULUS

@@ -1,0 +1,12 @@
+# T-OTA-05 — kampanye ota-20261219-06, firmware 1.2.2-bootfail (kanal uji, sha256 26037fff6463be51910055c8e58d8ecdef6dabff6eee01a7d32514e9c01655f5), perangkat g07-b01
+# skenario uji server: -
+# hasil akhir: rollback, alasan: boot_gagal_watchdog, fw 1.1.1 -> 1.1.1, potongan 209/209, terkirim 209, putaran 1, pernah mandek: False
+# riwayat ota/status kampanye ota-20261219-06
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-19T15:19:11.515Z | 2026-12-19T15:19:10Z(true) | g07-b01 | g07-b01-000645-000000404 | IDLE -> OFFERED | - | 0/209 | 1.1.1 -> 1.2.2-bootfail | A->B | false
+2026-12-19T15:19:12.740Z | 2026-12-19T15:19:12Z(true) | g07-b01 | g07-b01-000645-000000405 | OFFERED -> DOWNLOADING | - | 0/209 | 1.1.1 -> 1.2.2-bootfail | A->B | false
+2026-12-19T15:19:54.886Z | 2026-12-19T15:19:54Z(true) | g07-b01 | g07-b01-000645-000000658 | DOWNLOADING -> VERIFYING | - | 209/209 | 1.1.1 -> 1.2.2-bootfail | A->B | false
+2026-12-19T15:19:54.955Z | 2026-12-19T15:19:54Z(true) | g07-b01 | g07-b01-000645-000000659 | VERIFYING -> READY_TO_BOOT | - | 209/209 | 1.1.1 -> 1.2.2-bootfail | A->B | false
+2026-12-19T15:19:55.136Z | 2026-12-19T15:19:54Z(true) | g07-b01 | g07-b01-000645-000000660 | READY_TO_BOOT -> REBOOTING | - | 209/209 | 1.1.1 -> 1.2.2-bootfail | A->B | false
+2026-12-19T15:20:04.577Z | 2026-12-19T15:20:04Z(false) | g07-b01 | g07-b01-000647-000000009 | SELF_TEST -> ROLLED_BACK | boot_gagal_watchdog | 0/0 | 1.1.1 -> 1.2.2-bootfail | A->B | false
+2026-12-19T15:20:04.711Z | 2026-12-19T15:20:04Z(false) | g07-b01 | g07-b01-000647-000000010 | ROLLED_BACK -> CONFIRMED | rollback_selesai | 0/0 | 1.1.1 -> 1.2.2-bootfail | A->B | false

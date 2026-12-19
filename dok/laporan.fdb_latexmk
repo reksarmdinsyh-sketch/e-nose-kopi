@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex laporan"] 1797694900.32307 "laporan.aux" "laporan.bbl" "laporan" 1797694901.30837 0
+["bibtex laporan"] 1797696355.72311 "laporan.aux" "laporan.bbl" "laporan" 1797696356.70376 0
   "./referensi.bib" 1797580136.47029 2604 4d57c04cd35b272ac1815fda748e6bbe ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "laporan.aux" 1797694901.21888 14472 329a1e1a7db5d78d67ef46c4d784c006 "pdflatex"
+  "laporan.aux" 1797696356.61333 15038 f481eaae1f0a7e800adbfde2a746ea48 "pdflatex"
   (generated)
   "laporan.bbl"
   "laporan.blg"
   (rewritten before read)
-["pdflatex"] 1797694900.33793 "laporan.tex" "laporan.pdf" "laporan" 1797694901.30858 0
+["pdflatex"] 1797696355.73856 "laporan.tex" "laporan.pdf" "laporan" 1797696356.70398 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1796278798 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1796278798 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -197,15 +197,16 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1796278798 124420 19feb0458b8681cc7c600be8c493a0f9 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1796278798 6830973 ec96d20819b162b09b4bb0e04244a196 ""
-  "gbr/latensi_cdf.pdf" 1797580064.17831 15512 eeceb7c069f83b78e4f7667852464420 ""
-  "gbr/penerimaan_jam.pdf" 1797580064.17832 9875 4a845e9f6b5adb9772589b5316d64a7f ""
-  "gbr/sebaran_klasifikasi.pdf" 1797580064.17834 17031 d69d68ded30b40efb8cb2a36045e6b82 ""
-  "laporan.aux" 1797694901.21888 14472 329a1e1a7db5d78d67ef46c4d784c006 "pdflatex"
-  "laporan.bbl" 1797694900.33487 2725 80bb108fde64afc636e49573377e213a "bibtex laporan"
-  "laporan.out" 1797694901.22288 4278 a0184268a79b0cd0207563ea435d198b "pdflatex"
-  "laporan.tex" 1797694899.21397 41928 bbf57b91cc716170a4256c8d1d949ce3 ""
-  "laporan.toc" 1797694901.22288 2409 a7b393d373d24ea2b889404cf6833c34 "pdflatex"
-  "nilai.tex" 1797580064.17599 4755 a22d771bd18a49a0919062ec007526d0 ""
+  "gbr/latensi_cdf.pdf" 1797696304.32326 16675 05c5a3cc467f42078525481f44c592d6 ""
+  "gbr/ota_timeline.pdf" 1797696304.32334 12982 74f67d9152e65ff5a380259c2aee5f8d ""
+  "gbr/penerimaan_jam.pdf" 1797696304.32339 10556 0f10818592ffa7614a0849cd172ccbd7 ""
+  "gbr/sebaran_klasifikasi.pdf" 1797696304.32347 17036 7cdc2bc0151a381fe79b13bb082c85c6 ""
+  "laporan.aux" 1797696356.61333 15038 f481eaae1f0a7e800adbfde2a746ea48 "pdflatex"
+  "laporan.bbl" 1797696355.73522 2725 80bb108fde64afc636e49573377e213a "bibtex laporan"
+  "laporan.out" 1797696356.61333 4278 a0184268a79b0cd0207563ea435d198b "pdflatex"
+  "laporan.tex" 1797696354.663 42884 65b8aa6e737795502245793a783d6234 ""
+  "laporan.toc" 1797696356.61333 2523 ecfdc2b5b888d8ce92b28f61d7eabd94 "pdflatex"
+  "nilai.tex" 1797696304.32165 7470 b5dcc0b7a03fddf9f0e6f95abc1eb8a2 ""
   "tangkapan_dasbor/D1_D2_perangkat.png" 1797525581.15867 165967 704b63932deabeec62028fbef6b2cabf ""
   "tangkapan_dasbor/D1_D2_perangkat_20261219.png" 1797694899.19061 159385 afb53d1478f66c5ed7ad5fccdf51ed86 ""
   "tangkapan_dasbor/D3_inferensi.png" 1797525581.16026 147083 f1acddfda31a4b4f0137601f0f91da12 ""

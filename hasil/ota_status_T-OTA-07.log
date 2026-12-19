@@ -1,0 +1,12 @@
+# T-OTA-07 — kampanye ota-20261219-07, firmware 1.2.1 (kanal rilis, sha256 98a9eccc60bc21514415fd22c5a8f95018610d832e1a7242c33ea210cc4b611a), perangkat g07-b01
+# skenario uji server: potongan_ganda
+# hasil akhir: berhasil, alasan: -, fw 1.1.1 -> 1.2.1, potongan 599/599, terkirim 1101, putaran 1, pernah mandek: False
+# riwayat ota/status kampanye ota-20261219-07
+# ts_terima | ts_perangkat(sync) | device | msg_id | dari -> ke | alasan | potongan | fw berjalan -> sasaran | slot | synthetic
+2026-12-19T15:20:41.656Z | 2026-12-19T15:20:40Z(true) | g07-b01 | g07-b01-000647-000000049 | IDLE -> OFFERED | - | 0/599 | 1.1.1 -> 1.2.1 | A->B | false
+2026-12-19T15:20:46.206Z | 2026-12-19T15:20:45Z(true) | g07-b01 | g07-b01-000647-000000050 | OFFERED -> DOWNLOADING | - | 0/599 | 1.1.1 -> 1.2.1 | A->B | false
+2026-12-19T15:24:34.446Z | 2026-12-19T15:24:34Z(true) | g07-b01 | g07-b01-000647-000001421 | DOWNLOADING -> VERIFYING | - | 599/599 | 1.1.1 -> 1.2.1 | A->B | false
+2026-12-19T15:24:35.889Z | 2026-12-19T15:24:34Z(true) | g07-b01 | g07-b01-000647-000001422 | VERIFYING -> READY_TO_BOOT | - | 599/599 | 1.1.1 -> 1.2.1 | A->B | false
+2026-12-19T15:24:36.086Z | 2026-12-19T15:24:34Z(true) | g07-b01 | g07-b01-000647-000001423 | READY_TO_BOOT -> REBOOTING | - | 599/599 | 1.1.1 -> 1.2.1 | A->B | false
+2026-12-19T15:24:44.133Z | 2026-12-19T15:24:43Z(false) | g07-b01 | g07-b01-000648-000000007 | REBOOTING -> SELF_TEST | - | 0/0 | 1.2.1 -> 1.2.1 | B->B | false
+2026-12-19T15:24:44.186Z | 2026-12-19T15:24:43Z(false) | g07-b01 | g07-b01-000648-000000008 | SELF_TEST -> CONFIRMED | - | 0/0 | 1.2.1 -> 1.2.1 | B->B | false
