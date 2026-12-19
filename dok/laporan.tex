@@ -93,9 +93,11 @@ pesan kesehatan tersimpan seluruhnya, tanpa msg\_id hilang (I2). Semua sesi
 tercatat di berita acara (Lampiran~\ref{lamp:beritaacara}).
 Rantai laporan resmi atas periode 17 Desember 15:00--17:00 UTC (I5)
 reproduktibel: dua jalan menghasilkan \texttt{stat.json} identik, dan 28 dari 28
-angka cocok dengan hitungan manual. Uji ketahanan I6 dan skenario OTA lanjutan
-(T-OTA-02, -03, -05, -06, -07) \textbf{tidak dilaksanakan} sebelum tenggat;
-alasannya dan rencananya ada di Bagian~\ref{sec:belum}.
+angka cocok dengan hitungan manual. Pada 19 Desember, uji ketahanan I6 lulus:
+papan dan platform pulih sendiri dari WiFi diputus, daya dicabut, dan broker
+di-restart, dan jumlah pesan yang hilang cocok persis dengan log papan (167 = 167,
+8 = 8). Pada malam yang sama, skenario OTA T-OTA-02, -03, -05, -06, dan -07 lulus
+di papan, termasuk rollback oleh bootloader saat firmware gagal boot.
 
 % =====================================================================
 \section{Ruang Lingkup dan Pembagian Kerja}
@@ -360,16 +362,50 @@ T-REP-01, T-SEC-02/03 & satu perintah, 0 galat pdflatex, tidak ada perintah tere
 
 \subsection{Uji integrasi bersama 5A}
 \begin{table}[htbp]\centering\small
-\caption{Uji integrasi I1--I6.}
+\caption{Uji integrasi I1--I6 dan skenario OTA di papan. \textsuperscript{a}T-OTA-04 lulus di I4; ulangan 19 Desember tidak selesai karena jaringan papan putus (Bagian~\ref{sec:i6ota}).}
 \begin{tabularx}{\textwidth}{@{}llX@{}}\toprule Kode & Status & Bukti \\ \midrule
 I1 kontrak & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I1_20261215.md} \\
 I2 telemetri 30 menit & LULUS (17 Des) & \berkas{kontrak/berita_acara_integrasi_I2_20261217.md}, \berkas{hasil/sesi_I2_20261217T154807Z/rekaman.jsonl} \\
 I3 OTA berhasil & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I3_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
 I4 OTA gagal + rollback & LULUS (15 Des) & \berkas{kontrak/berita_acara_integrasi_I4_20261215.md}, transkrip \berkas{hasil/server_20261215/transkrip_I3_I4.txt} \\
 I5 laporan PDF data asli & LULUS (17 Des) & \berkas{hasil/laporan_resmi/} (PDF otomatis, \texttt{stat.json}, \texttt{periksa\_manual.md}: 28/28 cocok) \\
-I6 ketahanan & TIDAK DILAKSANAKAN & Bagian~\ref{sec:belum} \\
+I6 ketahanan & LULUS (19 Des) & \berkas{kontrak/berita_acara_integrasi_I6_20261219.md}, \berkas{hasil/sesi_I6_20261219T140051Z/}, \berkas{hasil/5A_20261219/i6/} \\
+T-OTA-02..07 & LULUS (19 Des)\textsuperscript{a} & \berkas{kontrak/berita_acara_uji_ota_20261219.md}, \berkas{hasil/ota_status_T-OTA-0*.log}, \berkas{hasil/5A_20261219/ota/} \\
 \bottomrule\end{tabularx}
 \end{table}
+
+\subsection{Ketahanan (I6) dan skenario OTA, 19 Desember}\label{sec:i6ota}
+\begin{table}[htbp]\centering\small
+\caption{Gangguan I6 (jam WIB server). Pesan hilang dihitung dari celah nomor urut
+msg\_id di basis data, lalu dicocokkan dengan hitungan gagal di log serial 5A.}
+\begin{tabularx}{\textwidth}{@{}lXrX@{}}\toprule
+Gangguan & Platform: pesan terakhir $\rightarrow$ pertama lagi & Lama (s) & Pesan hilang \\ \midrule
+WiFi diputus 2 menit & 21:03:48 $\rightarrow$ 21:06:38 & 169{,}5 & 167 (= 166 gagal + 1 tanpa PUBACK di papan) \\
+Data seluler putus (tak terencana) & 21:09:01 $\rightarrow$ 21:09:21 & 19{,}8 & 8; 7 dikirim ulang dari antrean \\
+Daya dicabut 2 menit & 21:09:48 $\rightarrow$ 21:11:54 (boot baru) & 126{,}0 & tak terhitung (antrean RAM hilang) \\
+Broker di-restart & 21:18:40 $\rightarrow$ 21:18:49 & 8{,}7 & 8 (= 8 gagal di papan) \\
+\bottomrule\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Skenario OTA di papan \texttt{g07-b01}, 19 Desember (rincian di berita acara uji OTA, Lampiran~\ref{lamp:beritaacara}).}
+\begin{tabularx}{\textwidth}{@{}llX@{}}\toprule Uji & Kampanye & Hasil \\ \midrule
+T-OTA-06 turun versi & \texttt{-01} & 0.1.0 ditolak: \texttt{FAILED versi\_turun}, 0 potongan diunduh \\
+T-OTA-02 hash salah & \texttt{-02} & 595/595 diunduh, lalu \texttt{FAILED hash\_tidak\_cocok}; tetap 1.1.1 \\
+T-OTA-03 unduhan tidak lengkap & \texttt{-03} & tenggat unduh 60~s habis pada 181/595: \texttt{FAILED unduh\_tidak\_lengkap} \\
+T-OTA-05 gagal boot & \texttt{-06} & 209/209, boot 1.2.2-bootfail crash, bootloader kembali ke 1.1.1: \texttt{ROLLED\_BACK boot\_gagal\_watchdog} dalam 8~s \\
+T-OTA-07 potongan ganda & \texttt{-07} & 1\,198 kiriman teracak (tiap potongan 2$\times$), 1\,139 ack untuk 599 potongan unik, \texttt{CONFIRMED} di 1.2.1 \\
+\bottomrule\end{tabularx}
+\end{table}
+
+Kampanye \texttt{-04} (ulangan T-OTA-04) macet pada 584/595 setelah 3 putaran,
+karena MQTT papan dua kali putus oleh jaringan seluler 5A; dasbor menandainya
+\emph{mandek} (T-DSH-03 dengan papan sungguhan). Atas permintaan 5A, kontrak OTA
+diamandemen (A2): laju 5 potongan/s, jeda antarputaran 15~s, maksimum 6 putaran,
+dan \texttt{timeout\_unduh\_s} 600 untuk kampanye uji. Temuan I6 untuk firmware 5A:
+papan tidak mengantre pesan selama offline, alasan sambung ulang selalu
+\texttt{boot}, dan msg\_id pesan wasiat dipakai ulang dalam satu boot sehingga
+wasiat berikutnya terbuang sebagai duplikat.
 
 \subsection{Temuan selama integrasi}\label{sec:temuan}
 Lima temuan muncul ketika papan sungguhan tersambung. Semuanya dicatat di
@@ -484,32 +520,25 @@ papan nyata.
 \item Server VM Azure tidak dapat dipakai sejak 17 Desember 2026 (langganan dinonaktifkan, kredit habis). Data basis data 8--15 Desember tertahan di disk VM; bukti I1, I3, dan I4 berupa berita acara dan transkrip terminal (\berkas{hasil/server_20261215/transkrip_I3_I4.txt}), bukan berkas log asli. Platform pengganti berjalan pada masa uji coba Railway (kredit \$5, 30 hari) dan berhenti bila kredit habis; broker dijangkau lewat TCP proxy Railway tanpa TLS, dengan akun per perangkat dan ACL tetap berlaku.
 \item Alarm (D6) baru dibuktikan dengan perangkat tiruan; papan 5A belum menerbitkan \texttt{event/alarm} selama integrasi.
 \item Model yang diuji pada mode replay hanya mencerminkan dataset UCI; akurasinya tidak sama dengan kemampuan mengenali gas nyata (Bagian 8.2 panduan).
-\item \textbf{Uji yang tidak dilaksanakan (Bagian 14.3 panduan).}
-  \emph{Sudah berjalan:} I1--I5, kampanye OTA berhasil (T-OTA-01, I3) dan
-  rollback setelah uji mandiri gagal (T-OTA-04, I4).
-  \emph{Belum:} I6 (jaringan diputus, broker dihentikan lalu dihidupkan, papan
-  dimatikan paksa) dan kampanye OTA untuk T-OTA-02 (hash salah), T-OTA-03
-  (unduhan terputus), T-OTA-05 (gagal boot), T-OTA-06 (penurunan versi), dan
-  T-OTA-07 (potongan ganda). Akibatnya, keadaan \emph{luring
-  terberitahu} dan \emph{hilang kontak} papan nyata belum terekam di dasbor
-  (T-DSH-01 sebagian).
-  \emph{Penyebab:} server Azure tidak dapat dipakai sejak 17 Desember, sehingga
-  platform harus dipindah ke Railway pada hari yang sama. Registri firmware di
-  Railway masih kosong, dan sisa waktu sebelum tenggat 18 Desember dipakai untuk
-  I2 dan I5.
-  \emph{Rencana:} I6 dijalankan dengan \berkas{platform/alat_uji/sesi_integrasi.py
-  --kode I6} (rekaman $\pm$15~menit, lalu broker di-restart dan dihitung celah
-  msg\_id per gangguan). Biner 5A diunggah ulang, lalu T-OTA-02/03 dijalankan
-  dengan \berkas{kampanye_ota.py} (\texttt{--uji hash\_salah},
-  \texttt{--putus-setelah}). T-OTA-05/06/07 menunggu biner gagal-boot, 0.1.0,
-  dan versi di atas 1.1.1 dari 5A (untuk T-OTA-05, -06, dan -07). Usulan tenggat: satu minggu setelah
-  penyerahan, selama kredit Railway masih ada.
+\item \textbf{Dilaksanakan setelah tenggat awal (Bagian 14.3 panduan).} I6 dan
+  skenario OTA T-OTA-02, -03, -05, -06, -07 baru dijalankan pada 19 Desember,
+  setelah tenggat penyerahan awal 18 Desember, karena server Azure tidak dapat
+  dipakai sejak 17 Desember dan platform harus dipindah ke Railway.
+\item Ulangan T-OTA-04 di Railway (kampanye \texttt{-04} dan \texttt{-05}) tidak
+  selesai: yang pertama macet karena jaringan papan, yang kedua terhenti karena
+  kontainer di-deploy ulang saat amandemen A2 diterapkan. Bukti T-OTA-04 tetap
+  dari I4 (15 Desember).
+\item Pada T-OTA-03, pembatalan dari server pada potongan ke-200 tidak terpicu,
+  karena tenggat unduh 60~s habis lebih dulu. Yang teruji adalah tenggat unduh di
+  papan, bukan pemutusan dari server.
+\item Server OTA belum menunda kiriman selama papan offline; putus jaringan
+  singkat diatasi dengan putaran yang lebih banyak (amandemen A2).
 \end{itemize}
 
 \paragraph{Pernyataan bertanda [PERLU VERIFIKASI].}
 \begin{itemize}[leftmargin=*,itemsep=0pt]
-\item Rollback saat firmware baru gagal boot (T-OTA-05) bergantung pada dukungan
-  \emph{app rollback} di bootloader papan 5A --- belum diuji di papan, karena firmware gagal-boot dari 5A belum tersedia (lihat butir di atas).
+\item Tidak ada lagi: rollback saat firmware gagal boot (T-OTA-05) sudah
+  terbukti di papan pada 19 Desember (kampanye \texttt{ota-20261219-06}).
 \end{itemize}
 
 % =====================================================================
@@ -542,7 +571,8 @@ I3 & 15 Des, 16:32--16:35 & \texttt{ota-20261215-03}: 0.1.0 (slot A) $\rightarro
 I4 & 15 Des, 16:41--16:44 & \texttt{ota-20261215-04}: \texttt{1.2.0-failtest} $\rightarrow$ \texttt{ROLLED\_BACK} (\texttt{self\_test\_gagal}) $\rightarrow$ 1.1.0 (slot B). \berkas{kontrak/berita_acara_integrasi_I4_20261215.md} \\
 I2 & 17 Des, 15:48--16:19 & Telemetri 31 menit di Railway: inferensi 1\,860 terbit = 1\,860 tersimpan, kesehatan 31 = 31; urutan msg\_id 1165--3055 tanpa celah; 2 kirim ulang QoS~1 terdeduplikasi; selisih $-5$ pada jendela jam dijelaskan per msg\_id. \berkas{kontrak/berita_acara_integrasi_I2_20261217.md} \\
 I5 & 17 Des, 17:00 & Rantai laporan resmi atas 15:00--17:00 UTC: 2 jalan, \texttt{stat.json} identik (T-REP-02); 28/28 angka cocok dengan hitungan manual (T-STA-02); data sintetis 0 baris. \berkas{hasil/laporan_resmi/} \\
-I6 & -- & Tidak dilaksanakan (Bagian~\ref{sec:belum}). \\
+I6 & 19 Des, 14:00--14:21 & WiFi diputus 169,5~s (167 pesan hilang = 167 di log papan), daya dicabut 126~s (boot baru), broker di-restart 8,7~s (8 = 8); 0 ditolak; 3 temuan firmware. \berkas{kontrak/berita_acara_integrasi_I6_20261219.md} \\
+OTA & 19 Des, 14:50--15:25 & T-OTA-06, -02, -03, -05, -07 lulus di papan; papan kini 1.2.1; amandemen A2. \berkas{kontrak/berita_acara_uji_ota_20261219.md} \\
 \bottomrule\end{tabularx}
 \end{table}
 
