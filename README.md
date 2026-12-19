@@ -95,8 +95,8 @@ Terbuka (tenggat 18 Des 2026):
 - [x] **I6** LULUS 19 Des — `kontrak/berita_acara_integrasi_I6_20261219.md`.
 - [x] **T-OTA-02/03/05/06/07** LULUS 19 Des — `kontrak/berita_acara_uji_ota_20261219.md`; amandemen A2 kontrak OTA.
 - [x] Tangkapan dasbor D1–D6 (`dok/tangkapan_dasbor/`, 17 Des selama I2) — T-DSH-02 LULUS, T-DSH-01/03 sebagian.
-- [ ] Bukti server pengganti dikumpulkan ke repo: `deploy/kumpulkan_bukti.sh` (registri, penghitung, surat mati, log OTA).
-- [ ] Nama anggota, pembagian kerja, tanda tangan (README §1, laporan, berita acara).
+- [x] Bukti server Railway dikumpulkan ke repo (17 dan 19 Des): registri, penghitung, kampanye OTA, log OTA, rekaman I2/I6, laporan resmi, uji ACL.
+- [x] Nama anggota dan pembagian kerja. [ ] Tanda tangan basah/digital di laporan dan berita acara.
 - [x] Sandi MQTT `g07-b01` diganti 17 Des saat pindah ke Railway (sandi lama sempat terlihat di tangkapan layar terminal 15 Des, tidak masuk repo).
 - [ ] Konfirmasi 5A: token ThingsBoard di repo lama mereka sudah dicabut.
 
