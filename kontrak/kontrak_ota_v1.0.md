@@ -243,5 +243,5 @@ Diminta 5A setelah kampanye `ota-20261219-04` macet: MQTT papan putus dua kali (
 
 Permintaan 5A untuk mengirim ulang hanya selama papan online belum diterapkan, karena butuh perubahan kode server. Sebagai gantinya dipakai putaran yang lebih banyak dengan jeda yang lebih panjang. Saran 5C ke 5A: pakai `clean_session=false` dengan client id tetap, supaya broker menyimpan potongan QoS 1 selama putus singkat.
 
-Berlaku untuk kampanye `ota-20261219-06` (T-OTA-05) dan `ota-20261219-07` (T-OTA-07). Persetujuan tertulis 5A: [ISI nama, tanggal].
+Berlaku untuk kampanye `ota-20261219-06` (T-OTA-05) dan `ota-20261219-07` (T-OTA-07). Persetujuan 5A: dinyatakan dalam Laporan Akhir Gabungan 5A–5C (Bagian 4.3), ditandatangani Yusuf Febri Andrian dan Mohammad Eka Jauhar Ismail, 24 Des 2026 (`dok/Laporan_Gabungan_IoT_7A_17C.pdf`).
 

@@ -9,7 +9,7 @@ Kontrak diperiksa silang dan dibekukan; muatan contoh dari papan diurai platform
 | Peserta 5C | Reksa Putra Armediansyah, Faris Ahmad Holili (Kelompok 7, kelas 5C) |
 | Versi kontrak MQTT / OTA yang berlaku | **v1.0 / v1.0**, dibekukan 15 Des 2026 (`kontrak_mqtt_v1.0.md` §11, `kontrak_ota_v1.0.md` §11) |
 | `device_id` yang dipakai | `g07-b01` (tenant `kel-07`), alamat 5A 112.215.243.101 |
-| SHA-256 biner firmware yang berjalan | [ISI dari 5A]; `fw_version` dilaporkan `0.1.0`, slot A, `model_id` `P1-v1`, `model_sha256` `ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f` |
+| SHA-256 biner firmware yang berjalan | `e3cc86b2ee36cdb96b83938231e3f5a3cfa5b9015e3907af68b25b796eb2b1b0` (0.1.0, dari `biner_ota.json` 5A); `fw_version` dilaporkan `0.1.0`, slot A, `model_id` `P1-v1`, `model_sha256` `ad1ffc0936ba2772c8742241a01a2eb41d5af000482888acb10bdaee6dfdff4f` |
 | Versi platform (`/api/health`) | `iot5-platform` 1.0.0, kontrak 1.0 (commit `2a870fb` dipasang 15:49 UTC) |
 | Jumlah pesan terbit menurut 5A (per topik) | — (I1 hanya memeriksa muatan; penghitungan pesan dilakukan pada I2) |
 | Jumlah baris tersimpan menurut 5C (per tabel) | `telemetry/inference` diurai dan tersimpan; 1.372 pesan inferensi yang sebelumnya ditolak (pola `label`) diproses ulang: 1.372 diterima, 0 tetap ditolak |

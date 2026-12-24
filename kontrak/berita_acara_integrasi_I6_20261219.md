@@ -68,7 +68,7 @@ I6 **LULUS**: ketiga gangguan terencana dipulihkan sendiri oleh papan dan platfo
 
 ## Butir belum selesai
 
-- Tangkapan dasbor tab Perangkat saat papan berstatus luring/hilang kontak: [ISI bila ada].
+- Tangkapan dasbor tab Perangkat saat papan berstatus luring/hilang kontak: tidak diambil; keadaan luring tercatat di basis data (`kejadian_online`, 14:04:04 dan 14:11:59 UTC).
 - Persetujuan 5A atas isi berita acara ini.
 
 ## Tanda tangan

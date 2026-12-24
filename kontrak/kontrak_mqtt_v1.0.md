@@ -207,7 +207,7 @@ Seluruh satuan tertulis di nama medan (`_ms`, `_us`, `_byte`, `_dbm`, `_c`,
 | 1.0-draf | 11 Des 2026 | 5A: Yusuf / 5C: Kelompok 7 | Nilai §5 disepakati: alarm `inferensi_lambat`, JSON ≤ 4096 B, tanpa TLS. |
 | 1.0-draf | 15 Des 2026 | 5C: Kelompok 7 | Pola `label` diberi titik (`^[a-z0-9._-]{1,32}$`) atas muatan nyata 5A; 1.372 pesan surat mati diproses ulang. |
 | **1.0** | **15 Des 2026** | 5A: Yusuf / 5C: Kelompok 7 | **Dibekukan (I1)**: ketetapan §11. |
-| 1.0 + A1 | 17 Des 2026 | 5C: Kelompok 7 / 5A: [ISI] | Amandemen operasional: alamat broker (lihat di bawah). |
+| 1.0 + A1 | 17 Des 2026 | 5C: Kelompok 7 / 5A: Yusuf (disetujui lewat Laporan Gabungan, 24 Des 2026) | Amandemen operasional: alamat broker (lihat di bawah). |
 
 ### Amandemen operasional A1 — 17 Desember 2026: alamat broker
 
@@ -218,7 +218,7 @@ Seluruh satuan tertulis di nama medan (`_ms`, `_us`, `_byte`, `_dbm`, `_c`,
 | Alasan | Langganan *Azure for Students* tempat VM berjalan dinonaktifkan 17 Des 2026 (kredit habis), VM tidak dapat dinyalakan. Platform dipindah ke Railway (trial, region Southeast Asia/Singapura): satu kontainer berisi Mosquitto + platform (`deploy/railway/`), MySQL sebagai layanan Railway |
 | Masa transisi | Tidak ada: broker lama tidak dapat dijangkau sama sekali |
 | Akun | Akun `g07-b01` dibuat ulang dengan sandi baru (dikirim lewat DM pribadi, dicocokkan dengan sidik jari SHA-256) |
-| Disetujui | 5C: Kelompok 7 / 5A: [ISI: Yusuf, tanggal] |
+| Disetujui | 5C: Kelompok 7 / 5A: Yusuf Febri Andrian, dinyatakan dalam Laporan Akhir Gabungan 5A–5C (Bagian 4.3), ditandatangani 24 Des 2026 |
 
 
 ## 11. Ketetapan pembekuan (I1, 15 Desember 2026)
