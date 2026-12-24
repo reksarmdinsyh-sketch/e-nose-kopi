@@ -5,11 +5,11 @@ Telemetri papan sungguhan selama ≥ 30 menit. Jumlah pesan yang diterbitkan 5A 
 | Butir | Isi |
 |---|---|
 | Tanggal, waktu (UTC) | 2026-12-17, 15:48:07–16:19:07 UTC (22:48–23:19 WIB), 31,0 menit |
-| Peserta 5A | Yusuf (Kelompok 7, kelas 5A) — log serial papan (`hasil/i2/log_serial_i2.log` di repo 5A) — [ISI anggota lain] |
+| Peserta 5A | Yusuf Febri Andrian dan Mohammad Eka Jauhar Ismail (Kelompok 7, kelas 5A) — log serial papan (`hasil/i2/log_serial_i2.log` di repo 5A) |
 | Peserta 5C | Reksa Putra Armediansyah, Faris Ahmad Holili (Kelompok 7, kelas 5C) |
 | Versi kontrak MQTT / OTA yang berlaku | v1.0 / v1.0, dengan amandemen A1 (alamat broker `caboose.proxy.rlwy.net:13537`) |
 | `device_id` yang dipakai | `g07-b01` (tenant `kel-07`), nomor boot `000567` (papan tidak restart selama sesi) |
-| Firmware papan | 1.1.1, slot A, mode `replay`; SHA-256 biner [ISI dari 5A] |
+| Firmware papan | 1.1.1, slot A, mode `replay`; SHA-256 biner tidak tersedia: 1.1.1 dipasang 5A lewat USB pada 17 Des (saat kredensial broker Railway dimasukkan), di luar server OTA 5C, dan binernya tidak diserahkan ke 5C (Laporan Gabungan Bagian 10) |
 | Platform | Railway (Singapura), commit `f15bfc5`; broker Mosquitto 2.0.21 dan platform dalam satu kontainer, MySQL di layanan terpisah |
 | Rekaman mentah 5C | `hasil/sesi_I2_20261217T154807Z/rekaman.jsonl` (SHA-256 `c6a3a1b2e296d3c17668bb039d57d1f9bf51d85f24eecf26789ae363208ff3f8`) + `ringkasan.md` |
 
@@ -70,4 +70,4 @@ I2 **LULUS** (juga menutup T-MQTT-06: sesi kontinu ≥ 30 menit tanpa putus). Se
 
 | Perwakilan 5A | Perwakilan 5C |
 |---|---|
-| Yusuf | Reksa Putra Armediansyah |
+| Yusuf Febri Andrian | Reksa Putra Armediansyah |

@@ -5,7 +5,7 @@ Ketahanan sistem terhadap tiga gangguan: jaringan papan diputus, broker dihentik
 | Butir | Isi |
 |---|---|
 | Tanggal, waktu (WIB) | 2026-12-19, 21:00:51–21:21:38 (UTC 14:00:51–14:21:38) |
-| Peserta 5A | Yusuf (Kelompok 7, kelas 5A) — [ISI anggota lain] |
+| Peserta 5A | Yusuf Febri Andrian dan Mohammad Eka Jauhar Ismail (Kelompok 7, kelas 5A) |
 | Peserta 5C | Reksa Putra Armediansyah, Faris Ahmad Holili (Kelompok 7, kelas 5C) |
 | Versi kontrak MQTT / OTA | v1.0 / v1.0, amandemen A1 (alamat broker `caboose.proxy.rlwy.net:13537`) |
 | `device_id` | `g07-b01` (tenant `kel-07`), firmware 1.1.1 slot A, mode `replay` |
@@ -75,4 +75,4 @@ I6 **LULUS**: ketiga gangguan terencana dipulihkan sendiri oleh papan dan platfo
 
 | Perwakilan 5A | Perwakilan 5C |
 |---|---|
-| Yusuf | Reksa Putra Armediansyah |
+| Yusuf Febri Andrian | Reksa Putra Armediansyah |

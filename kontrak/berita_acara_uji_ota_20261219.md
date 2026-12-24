@@ -5,7 +5,7 @@ Kampanye OTA dari server 5C (Railway) ke papan `g07-b01` milik 5A. Uji ini melen
 | Butir | Isi |
 |---|---|
 | Tanggal, waktu (WIB) | 2026-12-19, 21:50–22:25 |
-| Peserta 5A | Yusuf (Kelompok 7, kelas 5A) — [ISI anggota lain] |
+| Peserta 5A | Yusuf Febri Andrian dan Mohammad Eka Jauhar Ismail (Kelompok 7, kelas 5A) |
 | Peserta 5C | Reksa Putra Armediansyah, Faris Ahmad Holili (Kelompok 7, kelas 5C) |
 | Kontrak | OTA v1.0, ditambah amandemen A2 (§12) mulai kampanye `-06` |
 | Papan sebelum uji | firmware 1.1.1 (kode 10101), slot A |
@@ -52,4 +52,4 @@ Papan sekarang menjalankan **1.2.1** (slot B).
 
 | Perwakilan 5A | Perwakilan 5C |
 |---|---|
-| Yusuf | Reksa Putra Armediansyah |
+| Yusuf Febri Andrian | Reksa Putra Armediansyah |

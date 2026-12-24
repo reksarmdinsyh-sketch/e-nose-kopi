@@ -5,7 +5,7 @@ Kampanye OTA gagal yang disengaja, diikuti rollback otomatis, pada papan sungguh
 | Butir | Isi |
 |---|---|
 | Tanggal, waktu (UTC) | 2026-12-15, ±16:41–16:44 UTC (23:41–23:44 WIB) |
-| Peserta 5A | Yusuf (Kelompok 7, kelas 5A) — perekaman log serial papan sampai ±16:53 UTC — [ISI anggota lain] |
+| Peserta 5A | Yusuf Febri Andrian dan Mohammad Eka Jauhar Ismail (Kelompok 7, kelas 5A) — perekaman log serial papan sampai ±16:53 UTC |
 | Peserta 5C | Reksa Putra Armediansyah, Faris Ahmad Holili (Kelompok 7, kelas 5C) |
 | Versi kontrak MQTT / OTA yang berlaku | v1.0 / v1.0 |
 | `device_id` yang dipakai | `g07-b01` (tenant `kel-07`) |
@@ -39,4 +39,4 @@ Berkas log asli (`hasil/ota_status_*.log`, `hasil/registri_firmware.csv`) tertah
 
 | Perwakilan 5A | Perwakilan 5C |
 |---|---|
-| Yusuf | Reksa Putra Armediansyah |
+| Yusuf Febri Andrian | Reksa Putra Armediansyah |
