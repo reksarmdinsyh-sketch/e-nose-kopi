@@ -534,9 +534,11 @@ karena hanya ada satu papan nyata.
   selesai: yang pertama macet karena jaringan papan, yang kedua terhenti karena
   kontainer di-deploy ulang saat amandemen A2 diterapkan. Bukti T-OTA-04 tetap
   dari I4 (15 Desember).
-\item Pada T-OTA-03, pembatalan dari server pada potongan ke-200 tidak terpicu,
-  karena tenggat unduh 60~s habis lebih dulu. Yang teruji adalah tenggat unduh di
-  papan, bukan pemutusan dari server.
+\item Pada percobaan pertama T-OTA-03 (kampanye \texttt{-03}), pembatalan dari
+  server pada potongan ke-200 tidak terpicu karena tenggat unduh 60~s habis lebih
+  dulu, sehingga yang teruji adalah tenggat unduh di papan. Pemutusan dari server
+  diuji ulang dengan kampanye \texttt{-08} (T-OTA-03b): server berhenti setelah 100
+  dari 209 potongan, dan papan berakhir FAILED tepat 120~s setelah DOWNLOADING.
 \item Server OTA belum menunda kiriman selama papan offline; putus jaringan
   singkat diatasi dengan putaran yang lebih banyak (amandemen A2).
 \end{itemize}
@@ -560,7 +562,18 @@ Alat bantu AI dipakai dalam penyusunan kode dan dokumen ini; setiap anggota tela
 memeriksa dan dapat menjelaskan bagian yang menjadi tanggung jawabnya.
 
 \medskip
-Tanda tangan seluruh anggota: \rule{0.6\textwidth}{0.4pt}
+Surabaya, 24 Desember 2026
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[height=2.2cm]{ttd/reksa.png}\\[2pt]
+Reksa Putra Armediansyah\\NRP 2042241126
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\includegraphics[height=2.2cm]{ttd/faris.png}\\[2pt]
+Faris Ahmad Holili\\NRP 2042241028
+\end{minipage}
 
 \nocite{*}
 \bibliographystyle{plainnat}

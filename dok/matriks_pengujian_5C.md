@@ -57,7 +57,7 @@ tetapi kampanyenya dijalankan server 5C. Perintah: `dok/panduan_integrasi.md` §
 |---|---|---|---|
 | T-OTA-01 | Pembaruan normal | `hasil/ota_status_I3-T-OTA-01.log` | LULUS (I3, 15 Des) |
 | T-OTA-02 | Hash salah | `hasil/ota_status_T-OTA-02.log` | LULUS (19 Des, `ota-20261219-02`) — 595/595 lalu FAILED `hash_tidak_cocok` |
-| T-OTA-03 | Unduhan terputus | `hasil/ota_status_T-OTA-03.log` | LULUS (19 Des, `ota-20261219-03`) — FAILED `unduh_tidak_lengkap` pada 181/595 oleh tenggat unduh 60 s papan (pembatalan server tidak terpicu) |
+| T-OTA-03 | Unduhan terputus | `hasil/ota_status_T-OTA-03.log` | LULUS (19 Des, `ota-20261219-03`) — FAILED `unduh_tidak_lengkap` pada 181/595 oleh tenggat unduh 60 s papan; pemutusan dari server teruji pada `ota-20261219-08` (T-OTA-03b): berhenti 100/209, FAILED 120 s kemudian |
 | T-OTA-04 | Gagal uji mandiri | `hasil/ota_status_I4-T-OTA-04.log` | LULUS (I4, 15 Des) |
 | T-OTA-05 | Gagal boot | `hasil/ota_status_T-OTA-05.log` | LULUS (19 Des, `ota-20261219-06`) — `ROLLED_BACK boot_gagal_watchdog`, kembali ke 1.1.1 dalam 8 s |
 | T-OTA-06 | Turun versi ditolak | `hasil/ota_status_T-OTA-06.log` | LULUS (19 Des, `ota-20261219-01`) — 0.1.0 ditolak `versi_turun`, 0 potongan |
