@@ -9,6 +9,13 @@ dan laporan PDF otomatis dengan gnuplot + LaTeX.
 > `skema-lama-enose-kopi`. Cabang ini menyesuaikan seluruh sisi 5C dengan panduan
 > baru. Perbedaannya dijelaskan di `dok/catatan_migrasi.md`.
 
+**Laporan akhir**
+
+| Laporan | Berkas |
+|---|---|
+| Laporan gabungan 5A–5C | [`dok/Laporan_Gabungan_IoT_7A_17C.pdf`](dok/Laporan_Gabungan_IoT_7A_17C.pdf) |
+| Laporan platform 5C | [`dok/laporan.pdf`](dok/laporan.pdf) (sumber: `dok/laporan.tex`) |
+
 ---
 
 ## 1. Identitas kelompok
