@@ -1,5 +1,6 @@
 /* Tailwind v4: cukup satu baris import ini (tidak pakai tailwind.config.js) */
 @import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
 
 /* ==================================================================
  * Tema platform 5C (ungu, mengikuti warna Kelas 5C pada Gambar 1.1
@@ -33,9 +34,9 @@
 
 /* Gaya dasar */
 body {
-  background-color: var(--color-stone-100);
+  background-color: #BDB4FB;
   color: var(--color-stone-900);
   font-family:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
 }

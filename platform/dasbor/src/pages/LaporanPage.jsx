@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Download, Loader2 } from "lucide-react";
 import Section from "../components/common/Section";
-import { Galat, Sel, Tabel, Tombol } from "../components/common/Ui";
+import { Galat, kelasInput as input, Pil, Sel, Tabel, Tombol } from "../components/common/Ui";
 import { api, usePoll } from "../data/api";
 import { waktu } from "../lib/format";
 
@@ -72,10 +72,8 @@ export default function LaporanPage() {
     }
   };
 
-  const input = "rounded-lg border border-stone-300 px-2 py-1.5 text-sm";
-  const pil = "rounded-full border border-stone-300 px-3 py-1 text-xs font-medium text-stone-600 hover:bg-stone-50";
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <Section
         title="Unduh laporan otomatis (PDF)"
         subtitle="Dibangkitkan langsung dari basis data dengan rantai laporan resmi: kueri → statistik → gnuplot → LaTeX"
@@ -97,8 +95,8 @@ export default function LaporanPage() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-stone-400">Cepat:</span>
-            <button className={pil} onClick={() => pilih(sekarang - 24 * JAM, sekarang)}>24 jam terakhir</button>
-            <button className={pil} onClick={() => pilih(sekarang - 7 * 24 * JAM, sekarang)}>7 hari terakhir</button>
+            <Pil onClick={() => pilih(sekarang - 24 * JAM, sekarang)}>24 jam terakhir</Pil>
+            <Pil onClick={() => pilih(sekarang - 7 * 24 * JAM, sekarang)}>7 hari terakhir</Pil>
           </div>
           {proses && (
             <p className="text-sm text-stone-500">

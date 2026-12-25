@@ -44,7 +44,7 @@ export default function AlarmPage() {
   };
   const kolom = ["Waktu", "Perangkat", "Tingkat", "Jenis", "Pemicu / ambang", "Pesan (dibersihkan)", ""];
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <Galat error={aktif.error ?? galat} />
       <Section title={`Alarm aktif (D6) — ${aktif.data?.baris?.length ?? 0}`}
         subtitle={`Aktif = belum diakui dan terjadi dalam ${aktif.data?.jendela_aktif_menit ?? "?"} menit terakhir`}>

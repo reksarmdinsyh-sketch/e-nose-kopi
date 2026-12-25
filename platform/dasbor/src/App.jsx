@@ -29,14 +29,18 @@ export default function App() {
   const [page, setPage] = useState("perangkat");
   const Halaman = HALAMAN[page];
   return (
-    <div className="min-h-screen">
-      <Header />
-      <MobileTabs page={page} onNavigate={setPage} />
-      <div className="flex">
-        <Sidebar page={page} onNavigate={setPage} />
-        <main className="mx-auto w-full min-w-0 max-w-7xl p-4 pb-10 md:px-6">
-          <Halaman />
-        </main>
+    <div className="min-h-screen lg:p-5">
+      <div className="mx-auto flex min-h-screen max-w-[1560px] bg-[#FBFAFF] shadow-2xl shadow-[#5141B5]/20 lg:min-h-[calc(100vh-2.5rem)] lg:rounded-[28px]">
+        <div className="hidden shrink-0 rounded-l-[28px] border-r border-[#EDEAF9] bg-[#F5F3FF] lg:block">
+          <Sidebar page={page} onNavigate={setPage} />
+        </div>
+        <div className="min-w-0 flex-1 pb-8">
+          <Header page={page} onNavigate={setPage} />
+          <div className="mt-4"><MobileTabs page={page} onNavigate={setPage} /></div>
+          <main className="px-4 pt-2 md:px-7">
+            <Halaman onNavigate={setPage} />
+          </main>
+        </div>
       </div>
     </div>
   );

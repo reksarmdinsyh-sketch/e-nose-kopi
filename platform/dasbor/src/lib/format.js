@@ -33,3 +33,15 @@ export function persen(a, b) {
 export function angka(x) {
   return x == null ? "—" : Number(x).toLocaleString("id-ID");
 }
+
+/** Jumlahkan penghitung per jam menjadi per hari kalender waktu lokal. */
+export function perHari(perJam) {
+  const m = new Map();
+  for (const r of perJam ?? []) {
+    const hari = new Date(r.jam).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+    const s = m.get(hari) ?? { hari, masuk: 0, diterima: 0, ditolak: 0, duplikat: 0 };
+    for (const k of ["masuk", "diterima", "ditolak", "duplikat"]) s[k] += r[k] ?? 0;
+    m.set(hari, s);
+  }
+  return [...m.values()];
+}

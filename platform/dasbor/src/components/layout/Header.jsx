@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { KeyRound, RadioTower } from "lucide-react";
+import { Bell, KeyRound } from "lucide-react";
 import ConnectionStatus from "./ConnectionStatus";
+import { Logo, NAV_ITEMS } from "./Sidebar";
 import { api, bacaToken, simpanToken, usePoll } from "../../data/api";
 
-// Header — identitas platform, status layanan (/api/health), dan token admin.
-export default function Header() {
+// Header — judul halaman, status layanan (/api/health), alarm aktif, token admin, jam.
+export default function Header({ page, onNavigate }) {
   const [now, setNow] = useState(new Date());
   const [token, setToken] = useState(bacaToken());
   const [ubahToken, setUbahToken] = useState(false);
@@ -13,41 +14,49 @@ export default function Header() {
     return () => clearInterval(t);
   }, []);
   const h = usePoll(api.kesehatan, 5000);
+  const alarm = usePoll(() => api.alarm("aktif"), 10000);
+  const nAlarm = alarm.data?.baris?.length ?? 0;
   const st = (ok) => (!h.data ? (h.error ? "offline" : "idle") : ok ? "online" : "offline");
+  const hal = NAV_ITEMS.find((n) => n.id === page) ?? NAV_ITEMS[0];
 
   return (
-    <header className="sticky top-0 z-10 border-b border-stone-200 bg-stone-50/95 backdrop-blur">
-      <div className="flex min-h-16 flex-wrap items-center justify-between gap-3 px-4 py-2 md:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
-            <RadioTower size={22} />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold leading-tight text-stone-900">Platform IoT5 · Kelas 5C</h1>
-            <p className="text-xs text-stone-500">
-              Kontrak MQTT/OTA v{h.data?.versi_kontrak ?? "?"} · platform {h.data?.versi_platform ?? "?"}
-            </p>
-          </div>
+    <header className="space-y-4 px-4 pt-5 md:px-7">
+      <div className="lg:hidden"><Logo /></div>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-[26px] font-bold leading-tight tracking-tight text-[#16142B]">{hal.judul}</h1>
+          <p className="mt-0.5 text-sm text-[#7D7A96]">{hal.ket}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <ConnectionStatus label="API" state={h.data ? "online" : h.error ? "offline" : "idle"} hint={h.error?.message} />
-          <ConnectionStatus label="Basis data" state={st(h.data?.basis_data)} />
-          <ConnectionStatus label="Ingestion" state={st(h.data?.mqtt_ingestion)} />
-          <ConnectionStatus label="Server OTA" state={st(h.data?.mqtt_ota)} />
+        <div className="flex flex-wrap items-center gap-2">
           {ubahToken ? (
-            <form onSubmit={(e) => { e.preventDefault(); simpanToken(token); setUbahToken(false); }} className="flex gap-1">
-              <input type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder="token admin"
-                className="w-40 rounded border border-stone-300 px-2 py-1 text-xs" />
-              <button className="rounded bg-amber-700 px-2 text-xs text-white">Simpan</button>
+            <form onSubmit={(e) => { e.preventDefault(); simpanToken(token); setUbahToken(false); }}
+              className="flex items-center gap-1 rounded-full border border-[#E7E4F6] bg-white p-1 pl-3">
+              <input type="password" autoComplete="off" autoFocus value={token} onChange={(e) => setToken(e.target.value)} placeholder="token admin"
+                className="w-36 bg-transparent text-sm outline-none" />
+              <button className="rounded-full bg-[#6553D6] px-3 py-1.5 text-xs font-semibold text-white">Simpan</button>
             </form>
           ) : (
-            <button onClick={() => setUbahToken(true)} className="flex items-center gap-1 text-xs text-stone-500 hover:text-stone-800"
-              title="Token admin untuk unggah firmware, kampanye OTA, pendaftaran perangkat, dan pengakuan alarm">
-              <KeyRound size={14} /> {bacaToken() ? "token tersimpan" : "masukkan token admin"}
+            <button onClick={() => setUbahToken(true)}
+              title="Token admin untuk unggah firmware, kampanye OTA, pendaftaran perangkat, dan pengakuan alarm"
+              className="flex h-10 items-center gap-2 rounded-full border border-[#E7E4F6] bg-white px-4 text-xs font-semibold text-[#5B5875] hover:bg-[#F6F4FF]">
+              <KeyRound size={15} /> {bacaToken() ? "Token tersimpan" : "Masuk admin"}
             </button>
           )}
-          <span className="font-mono text-sm text-stone-600">{now.toLocaleTimeString("id-ID")}</span>
+          <button onClick={() => onNavigate("alarm")} aria-label={`Alarm aktif: ${nAlarm}`} title={`Alarm aktif: ${nAlarm}`}
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#E7E4F6] bg-white text-[#16142B] hover:bg-[#F6F4FF]">
+            <Bell size={17} />
+            {nAlarm > 0 && <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-rose-500 px-1 text-center text-[10px] font-bold leading-5 text-white">{nAlarm}</span>}
+          </button>
+          <div className="flex h-10 items-center rounded-full border border-[#E7E4F6] bg-white px-4 text-sm font-semibold tabular-nums text-[#16142B]">
+            {now.toLocaleTimeString("id-ID")}
+          </div>
         </div>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <ConnectionStatus label="API" state={h.data && !h.error ? "online" : h.error ? "offline" : "idle"} hint={h.error?.message} />
+        <ConnectionStatus label="Basis data" state={st(h.data?.basis_data)} />
+        <ConnectionStatus label="Ingestion" state={st(h.data?.mqtt_ingestion)} />
+        <ConnectionStatus label="Server OTA" state={st(h.data?.mqtt_ota)} />
       </div>
     </header>
   );

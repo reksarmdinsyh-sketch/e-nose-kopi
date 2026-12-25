@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { CheckCheck, CloudUpload, RotateCcw, XCircle } from "lucide-react";
 import Section from "../components/common/Section";
-import { Galat, Lencana, Sel, Tabel, Tombol } from "../components/common/Ui";
+import { Galat, Kartu, kelasInput as input, Lencana, Progres, Sel, Tabel, Tombol } from "../components/common/Ui";
 import { api, usePoll } from "../data/api";
 import { durasi, waktu } from "../lib/format";
 
@@ -9,7 +10,6 @@ import { durasi, waktu } from "../lib/format";
 // firmware (versi, SHA-256, kanal) dan pembuatan kampanye.
 
 const HASIL = { berjalan: "biru", berhasil: "hijau", gagal: "merah", rollback: "kuning" };
-const input = "rounded-lg border border-stone-300 px-2 py-1.5 text-sm";
 
 function Pesan({ p }) {
   if (!p) return null;
@@ -40,10 +40,10 @@ function Unggah({ onSelesai }) {
           <option value="rilis">kanal rilis</option>
           <option value="uji">kanal uji (-failtest)</option>
         </select>
-        <input className={`${input} flex-1`} placeholder="catatan perubahan" value={catatan} onChange={(e) => setCatatan(e.target.value)} />
+        <input className={`${input} min-w-0 flex-1`} placeholder="catatan perubahan" value={catatan} onChange={(e) => setCatatan(e.target.value)} />
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <input type="file" accept=".bin" onChange={(e) => setBerkas(e.target.files?.[0] ?? null)} required className="text-sm" />
+        <input type="file" accept=".bin" onChange={(e) => setBerkas(e.target.files?.[0] ?? null)} required className="w-full min-w-0 max-w-xs text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#EEEBFF] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-[#5141B5]" />
         <Tombol type="submit" disabled={!berkas}>Unggah ke registri</Tombol>
       </div>
       <Pesan p={pesan} />
@@ -129,17 +129,13 @@ function Rincian({ id, onBatal }) {
       </div>
       <Tabel kolom={["Perangkat", "Keadaan", "Lama di keadaan", "Potongan", "Terkirim / putaran", "Hasil", "Alasan", "Firmware"]}>
         {data.perangkat.map((d) => {
-          const pct = d.chunk_total ? Math.round((100 * d.chunk_diterima) / d.chunk_total) : 0;
           return (
             <tr key={d.device_id}>
               <Sel mono>{d.device_id}</Sel>
               <Sel><span className="font-mono text-xs">{d.state}</span>{d.mandek && <Lencana warna="merah" title={`sejak ${waktu(d.mandek_sejak)}`}>MANDEK</Lencana>}</Sel>
               <Sel>{durasi(d.detik_di_state)}</Sel>
               <Sel>
-                <div className="flex items-center gap-2">
-                  <div className="h-2 w-28 overflow-hidden rounded bg-stone-200"><div className="h-full bg-amber-600" style={{ width: `${pct}%` }} /></div>
-                  <span className="text-xs">{d.chunk_diterima}/{d.chunk_total}</span>
-                </div>
+                <Progres nilai={d.chunk_diterima} total={d.chunk_total} label={`${d.chunk_diterima}/${d.chunk_total}`} />
               </Sel>
               <Sel>{d.chunk_terkirim} / {d.putaran_kirim}</Sel>
               <Sel><Lencana warna={HASIL[d.hasil]}>{d.hasil}</Lencana></Sel>
@@ -161,6 +157,9 @@ export default function OtaPage() {
   const [pesan, setPesan] = useState(null);
   const aktif = pilih ?? kampanye.data?.[0]?.campaign_id;
 
+  const nyata = (kampanye.data ?? []).filter((k) => !k.sintetis);
+  const jml = (kunci, hitung) => (hitung ? nyata.length : nyata.reduce((a, k) => a + Number(k[kunci] ?? 0), 0));
+
   const batal = async (id) => {
     try {
       await api.batalKampanye(id);
@@ -171,8 +170,14 @@ export default function OtaPage() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <Pesan p={pesan} />
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <Kartu ikon={CloudUpload} label="Kampanye" nilai={jml("target", true)} sub="100 kampanye terakhir" />
+        <Kartu ikon={CheckCheck} label="Berhasil" nilai={jml("berhasil")} sub="perangkat beralih versi" />
+        <Kartu ikon={XCircle} label="Gagal" nilai={jml("gagal")} sub="termasuk uji gagal yang disengaja" />
+        <Kartu ikon={RotateCcw} label="Rollback" nilai={jml("rollback")} sub="kembali ke versi lama" />
+      </div>
       {aktif && (
         <Section title="Kemajuan kampanye (D4)" subtitle="Diperbarui tiap 2 detik dari ota/status dan ota/ack">
           <Rincian id={aktif} onBatal={batal} />
@@ -194,7 +199,7 @@ export default function OtaPage() {
           ))}
         </Tabel>
       </Section>
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Section title="Buat kampanye" subtitle="Butuh token admin">
           <BuatKampanye firmware={fw.data ?? []} perangkat={perangkat.data ?? []} onSelesai={(id) => { setPilih(id); kampanye.muat(); }} />
         </Section>

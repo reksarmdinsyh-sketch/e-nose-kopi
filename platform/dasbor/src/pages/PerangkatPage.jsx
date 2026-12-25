@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { BellRing, CheckCheck, CloudUpload, Cpu } from "lucide-react";
 import Section from "../components/common/Section";
-import { Galat, Lencana, Sel, Tabel, Tombol } from "../components/common/Ui";
+import { Batang, Donat, Legenda } from "../components/common/Grafik";
+import { Galat, Kartu, kelasInput as input, Lencana, Sel, Tabel, Tombol } from "../components/common/Ui";
 import { api, usePoll } from "../data/api";
-import { durasi, sejak, waktu } from "../lib/format";
+import { angka, durasi, perHari, persen, sejak, waktu } from "../lib/format";
 
 // D1: daftar perangkat terdaftar dengan TIGA keadaan (daring / luring
 //     terberitahu / hilang kontak), dari state/online + pesan wasiat.
@@ -14,6 +16,11 @@ const KEADAAN = {
   hilang_kontak: { teks: "Hilang kontak", warna: "merah" },
   belum_diketahui: { teks: "Belum diketahui", warna: "kuning" },
 };
+
+const SERI = [
+  { kunci: "diterima", nama: "Diterima", warna: "#7C6CF0" },
+  { kunci: "duplikat", nama: "Duplikat", warna: "#C3B9FB" },
+];
 
 function FormDaftar({ onSelesai }) {
   const [f, setF] = useState({ device_id: "", tenant: "", jenis: "fisik", keterangan: "" });
@@ -29,7 +36,6 @@ function FormDaftar({ onSelesai }) {
       setPesan({ ok: false, teks: err.message });
     }
   };
-  const input = "rounded-lg border border-stone-300 px-2 py-1.5 text-sm";
   return (
     <form onSubmit={kirim} className="flex flex-wrap items-end gap-2">
       <input className={input} placeholder="device_id (mis. g01-b01)" value={f.device_id} onChange={ubah("device_id")} pattern="[a-z0-9-]{3,32}" required />
@@ -45,13 +51,45 @@ function FormDaftar({ onSelesai }) {
   );
 }
 
-export default function PerangkatPage() {
+export default function PerangkatPage({ onNavigate }) {
   const { data, error, muat } = usePoll(api.perangkat, 5000);
   const daftar = data ?? [];
+  const terima = usePoll(() => api.penerimaan(720), 15000);
+  const kampanye = usePoll(api.kampanye, 15000);
+  const alarm = usePoll(() => api.alarm(), 15000);
+  const t = terima.data?.total ?? {};
+  const nyata = (kampanye.data ?? []).filter((k) => !k.sintetis);
+  const jml = (k) => nyata.reduce((a, x) => a + Number(x[k] ?? 0), 0);
+  const fisik = daftar.filter((d) => d.jenis !== "tiruan");
+  const daring = fisik.filter((d) => d.status_online === "online").length;
   const hitung = (k) => daftar.filter((d) => d.status_online === k).length;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <Kartu ikon={Cpu} label="Papan daring" nilai={data ? daring : "—"} satuan={data ? `/ ${fisik.length}` : ""}
+          lencana={data ? (daring ? "Daring" : "Luring") : undefined} nada={daring ? "hijau" : "merah"} sub="papan fisik" />
+        <Kartu ikon={CheckCheck} label="Pesan diterima" nilai={terima.data ? angka(t.diterima ?? 0) : "—"} lencana={persen(t.diterima ?? 0, t.masuk)} nada="hijau"
+          sub="30 hari terakhir" onClick={() => onNavigate("penerimaan")} />
+        <Kartu ikon={CloudUpload} label="Kampanye OTA" nilai={kampanye.data ? nyata.length : "—"} lencana={`${jml("berhasil")} berhasil`}
+          sub="termasuk uji" onClick={() => onNavigate("ota")} />
+        <Kartu ikon={BellRing} label="Riwayat alarm" nilai={alarm.data ? angka(alarm.data.baris?.length ?? 0) : "—"}
+          sub="maks. 200 terakhir" onClick={() => onNavigate("alarm")} />
+      </div>
+      <div className="grid gap-4 xl:grid-cols-3">
+        <Section className="xl:col-span-2" title="Arus pesan" subtitle="Pesan per hari, 30 hari terakhir" actions={<Legenda isi={SERI} />}>
+          <Galat error={terima.error} />
+          <Batang data={perHari(terima.data?.per_jam)} x="hari" seri={SERI} tinggi={220} />
+        </Section>
+        <Section title="Hasil OTA" subtitle="Per pasangan kampanye dan perangkat">
+          <Donat judul="Total" isi={[
+            { nama: "Berhasil", nilai: jml("berhasil"), warna: "#7C6CF0" },
+            { nama: "Gagal", nilai: jml("gagal"), warna: "#C3B9FB" },
+            { nama: "Rollback", nilai: jml("rollback"), warna: "#2B2840" },
+            { nama: "Berjalan", nilai: jml("berjalan"), warna: "#E08BC4" },
+          ]} />
+        </Section>
+      </div>
       <div className="flex flex-wrap gap-2 text-sm">
         {Object.entries(KEADAAN).map(([k, v]) => (
           <Lencana key={k} warna={v.warna}>{v.teks}: {hitung(k)}</Lencana>

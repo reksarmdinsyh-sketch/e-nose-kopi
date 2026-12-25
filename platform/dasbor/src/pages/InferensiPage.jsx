@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis } from "recharts";
 import Section from "../components/common/Section";
-import { Galat, Lencana, Sel, Tabel } from "../components/common/Ui";
+import { GRID, KotakTip, SUMBU } from "../components/common/Grafik";
+import { Galat, kelasInput as input, Lencana, Pil, Sel, Tabel } from "../components/common/Ui";
 import { api, usePoll } from "../data/api";
 import { jamSaja, waktu } from "../lib/format";
 
@@ -15,7 +16,7 @@ const RENTANG = [
   { id: "24j", teks: "24 jam", menit: 1440 },
   { id: "khusus", teks: "Khusus" },
 ];
-const WARNA_GAS = ["#265C91", "#964B00", "#185636", "#462D6E"];
+const WARNA_GAS = ["#7C6CF0", "#2B2840", "#E08BC4", "#3FA7A0"];
 const kePenyaring = (lokal) => (lokal ? new Date(lokal).toISOString().replace(/\.\d+Z$/, "Z") : undefined);
 
 export default function InferensiPage() {
@@ -46,17 +47,15 @@ export default function InferensiPage() {
   const titikKls = kls.map((b) => ({ t: new Date(b.ts_efektif).getTime(), y: b.label_idx, label: b.label, skor: Math.max(...(b.skor ?? [0])), dev: b.device_id }));
   const titikReg = reg.map((b) => ({ t: new Date(b.ts_efektif).getTime(), ...(b.nilai ?? {}) }));
 
-  const input = "rounded-lg border border-stone-300 px-2 py-1.5 text-sm";
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <select className={input} value={dev} onChange={(e) => setDev(e.target.value)}>
           <option value="">Semua perangkat</option>
           {(perangkat.data ?? []).map((d) => <option key={d.device_id} value={d.device_id}>{d.device_id}</option>)}
         </select>
         {RENTANG.map((r) => (
-          <button key={r.id} onClick={() => setRentang(r.id)}
-            className={`rounded-full px-3 py-1 text-xs font-medium ${rentang === r.id ? "bg-amber-700 text-white" : "border border-stone-300 text-stone-600"}`}>{r.teks}</button>
+          <Pil key={r.id} aktif={rentang === r.id} onClick={() => setRentang(r.id)}>{r.teks}</Pil>
         ))}
         {rentang === "khusus" && (
           <>
@@ -75,13 +74,13 @@ export default function InferensiPage() {
         <Section title="Hasil klasifikasi (D3)" subtitle={`${kls.length} hasil · sumbu y = indeks label`}>
           <ResponsiveContainer width="100%" height={260}>
             <ScatterChart margin={{ left: 10, right: 20 }}>
-              <CartesianGrid stroke="#eee" />
-              <XAxis dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={(t) => jamSaja(new Date(t))} />
-              <YAxis dataKey="y" type="number" allowDecimals={false} width={30} />
+              <CartesianGrid {...GRID} />
+              <XAxis {...SUMBU} dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={(t) => jamSaja(new Date(t))} />
+              <YAxis {...SUMBU} dataKey="y" type="number" allowDecimals={false} width={30} />
               <Tooltip formatter={(v, n, p) => (n === "y" ? p.payload.label : v)} labelFormatter={() => ""}
                 content={({ payload }) => payload?.[0] ? (
-                  <div className="rounded border bg-white px-2 py-1 text-xs shadow">{waktu(new Date(payload[0].payload.t))}<br />{payload[0].payload.dev}: <b>{payload[0].payload.label}</b> (skor {payload[0].payload.skor.toFixed(2)})</div>) : null} />
-              <Scatter data={titikKls} fill="#265C91" />
+                  <KotakTip>{waktu(new Date(payload[0].payload.t))}<br />{payload[0].payload.dev}: <b>{payload[0].payload.label}</b> (skor {payload[0].payload.skor.toFixed(2)})</KotakTip>) : null} />
+              <Scatter data={titikKls} fill="#7C6CF0" fillOpacity={0.75} isAnimationActive={false} />
             </ScatterChart>
           </ResponsiveContainer>
           <div className="mt-2 flex flex-wrap gap-2 text-xs">{label.map((l) => <Lencana key={l}>{kls.find((b) => b.label === l)?.label_idx}: {l}</Lencana>)}</div>
@@ -92,9 +91,9 @@ export default function InferensiPage() {
         <Section title="Hasil regresi (D3)" subtitle={`${reg.length} hasil · konsentrasi (ppm)`}>
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={titikReg} margin={{ left: 10, right: 20 }}>
-              <CartesianGrid stroke="#eee" />
-              <XAxis dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={(t) => jamSaja(new Date(t))} />
-              <YAxis width={40} />
+              <CartesianGrid {...GRID} />
+              <XAxis {...SUMBU} dataKey="t" type="number" domain={["dataMin", "dataMax"]} tickFormatter={(t) => jamSaja(new Date(t))} />
+              <YAxis {...SUMBU} width={40} />
               <Tooltip labelFormatter={(t) => waktu(new Date(t))} />
               <Legend />
               {gas.map((g, i) => <Line key={g} dataKey={g} dot={false} stroke={WARNA_GAS[i % 4]} strokeDasharray={i ? `${4 + 2 * i} 3` : undefined} isAnimationActive={false} />)}
