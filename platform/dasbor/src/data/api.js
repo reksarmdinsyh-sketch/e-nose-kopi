@@ -67,10 +67,9 @@ export const api = {
   buatKampanye: (p) => tulis("/api/ota/kampanye", p),
   batalKampanye: (id) => tulis(`/api/ota/kampanye/${encodeURIComponent(id)}/batal`),
   // Laporan PDF: unduh sebagai blob agar dasbor dapat menampilkan proses dan galat.
-  unduhLaporan: async (awal, akhir) => {
+  unduhLaporan: async (awal, akhir, nama) => {
     const r = await fetch(`/api/laporan.pdf?${q({ awal, akhir })}`);
     if (!r.ok) throw new Error(`HTTP ${r.status}: ${(await r.text().catch(() => "")).slice(0, 300)}`);
-    const nama = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") ?? "")?.[1] ?? "laporan_otomatis.pdf";
     const url = URL.createObjectURL(await r.blob());
     const el = document.createElement("a");
     el.href = url;

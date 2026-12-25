@@ -3,7 +3,6 @@ import { Download, Loader2 } from "lucide-react";
 import Section from "../components/common/Section";
 import { Galat, kelasInput as input, Pil, Sel, Tabel, Tombol } from "../components/common/Ui";
 import { api, usePoll } from "../data/api";
-import { waktu } from "../lib/format";
 
 // Unduh laporan otomatis (PDF) untuk periode pilihan. PDF dibangkitkan server
 // dengan rantai laporan_otomatis/ yang sama dengan laporan resmi (Bagian 12):
@@ -11,59 +10,48 @@ import { waktu } from "../lib/format";
 // penerimaan, ketersediaan perangkat, sebaran inferensi, kelatenan, dan
 // kampanye OTA (ringkasan, lama per keadaan, diagram waktu).
 
-const JAM = 3600000;
-const keUtc = (d) => new Date(d).toISOString().replace(/\.\d+Z$/, "Z");
-const lantaiJam = (t) => Math.floor(t / JAM) * JAM;
-const atapJam = (t) => Math.ceil(t / JAM) * JAM;
-// <input type="datetime-local"> memakai waktu lokal peramban (WIB).
-const keLokal = (t) => {
-  const d = new Date(t);
-  const p = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
-};
+// Periode dipilih per hari kalender WIB: 00.00 WIB hari pertama s.d. 00.00 WIB
+// setelah hari terakhir (jam bulat, sesuai resolusi penghitung penerimaan).
+const HARI = 86400000;
+const tglWib = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+const awalHari = (tgl) => new Date(`${tgl}T00:00:00+07:00`).getTime();
+const keUtc = (t) => new Date(t).toISOString().replace(/\.\d+Z$/, "Z");
+const tampil = (tgl) =>
+  new Date(awalHari(tgl)).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
-// Kelompokkan kampanye OTA nyata (bukan sintetis) per hari; periode = jam bulat
-// yang mencakup kampanye pertama s.d. satu jam setelah kampanye terakhir.
-function sesiOta(kampanye) {
+// Kelompokkan kampanye OTA nyata (bukan sintetis) per hari WIB.
+function hariOta(kampanye) {
   const per = new Map();
   for (const k of kampanye ?? []) {
     if (k.sintetis) continue;
-    const t = new Date(k.dibuat_pada).getTime();
-    const hari = new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-    const s = per.get(hari) ?? { hari, awal: t, akhir: t, n: 0 };
-    s.awal = Math.min(s.awal, t);
-    s.akhir = Math.max(s.akhir, new Date(k.selesai_pada ?? k.dibuat_pada).getTime());
+    const tgl = tglWib(k.dibuat_pada);
+    const s = per.get(tgl) ?? { tgl, n: 0, berhasil: 0, gagal: 0, rollback: 0 };
     s.n += 1;
-    per.set(hari, s);
+    for (const h of ["berhasil", "gagal", "rollback"]) s[h] += Number(k[h] ?? 0);
+    per.set(tgl, s);
   }
-  return [...per.values()]
-    .map((s) => ({ ...s, awal: lantaiJam(s.awal), akhir: atapJam(s.akhir + 1) + JAM }))
-    .sort((a, b) => b.awal - a.awal);
+  return [...per.values()].sort((a, b) => b.tgl.localeCompare(a.tgl));
 }
 
 export default function LaporanPage() {
   const kampanye = usePoll(api.kampanye, 60000);
-  const sesi = useMemo(() => sesiOta(kampanye.data), [kampanye.data]);
-  const [sekarang] = useState(() => atapJam(Date.now()));
-  const [dari, setDari] = useState(keLokal(sekarang - 24 * JAM));
-  const [sampai, setSampai] = useState(keLokal(sekarang));
+  const sesi = useMemo(() => hariOta(kampanye.data), [kampanye.data]);
+  const [hariIni] = useState(() => tglWib(Date.now()));
+  const [dari, setDari] = useState(hariIni);
+  const [sampai, setSampai] = useState(hariIni);
   const [proses, setProses] = useState(false);
   const [galat, setGalat] = useState(null);
   const [selesai, setSelesai] = useState(null);
 
-  const pilih = (a, b) => {
-    setDari(keLokal(a));
-    setSampai(keLokal(b));
-    setSelesai(null);
-    setGalat(null);
-  };
-
-  const unduh = async () => {
+  const unduh = async (a, b) => {
+    setDari(a);
+    setSampai(b);
     setProses(true);
     setGalat(null);
     setSelesai(null);
     try {
-      const nama = await api.unduhLaporan(keUtc(dari), keUtc(sampai));
+      const nama = await api.unduhLaporan(keUtc(awalHari(a)), keUtc(awalHari(b) + HARI),
+        `laporan_otomatis_${a === b ? a : `${a}_sd_${b}`}.pdf`);
       setSelesai(nama);
     } catch (e) {
       setGalat(e);
@@ -81,22 +69,22 @@ export default function LaporanPage() {
         <div className="space-y-4">
           <div className="flex flex-wrap items-end gap-3">
             <label className="text-xs text-stone-500">
-              Dari (WIB)
-              <input type="datetime-local" className={`${input} mt-1 block`} value={dari} onChange={(e) => setDari(e.target.value)} />
+              Dari tanggal
+              <input type="date" max={hariIni} className={`${input} mt-1 block`} value={dari} onChange={(e) => setDari(e.target.value)} />
             </label>
             <label className="text-xs text-stone-500">
-              Sampai (WIB)
-              <input type="datetime-local" className={`${input} mt-1 block`} value={sampai} onChange={(e) => setSampai(e.target.value)} />
+              Sampai tanggal
+              <input type="date" max={hariIni} className={`${input} mt-1 block`} value={sampai} onChange={(e) => setSampai(e.target.value)} />
             </label>
-            <Tombol onClick={unduh} disabled={proses || !dari || !sampai} className="flex items-center gap-2">
+            <Tombol onClick={() => unduh(dari, sampai)} disabled={proses || !dari || !sampai || sampai < dari} className="flex items-center gap-2">
               {proses ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
               {proses ? "Membuat laporan…" : "Buat & unduh PDF"}
             </Tombol>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-stone-400">Cepat:</span>
-            <Pil onClick={() => pilih(sekarang - 24 * JAM, sekarang)}>24 jam terakhir</Pil>
-            <Pil onClick={() => pilih(sekarang - 7 * 24 * JAM, sekarang)}>7 hari terakhir</Pil>
+            <Pil onClick={() => { setDari(hariIni); setSampai(hariIni); }}>Hari ini</Pil>
+            <Pil onClick={() => { setDari(tglWib(awalHari(hariIni) - 6 * HARI)); setSampai(hariIni); }}>7 hari terakhir</Pil>
           </div>
           {proses && (
             <p className="text-sm text-stone-500">
@@ -108,16 +96,15 @@ export default function LaporanPage() {
         </div>
       </Section>
 
-      <Section title="Laporan OTA per sesi uji" subtitle="Periode otomatis dari kampanye OTA nyata yang tercatat, dikelompokkan per hari">
+      <Section title="Laporan OTA per hari" subtitle="Hari yang memiliki kampanye OTA nyata; satu PDF mencakup satu hari penuh (WIB)">
         <Galat error={kampanye.error} />
-        <Tabel kolom={["Hari", "Kampanye", "Periode laporan", ""]} kosong="Belum ada kampanye OTA.">
+        <Tabel kolom={["Hari", "Kampanye", "Berhasil", "Gagal", "Rollback", ""]} kosong="Belum ada kampanye OTA.">
           {sesi.map((s) => (
-            <tr key={s.hari} className="border-t border-stone-100">
-              <Sel>{s.hari}</Sel>
-              <Sel>{s.n}</Sel>
-              <Sel>{waktu(new Date(s.awal).toISOString())} – {waktu(new Date(s.akhir).toISOString())}</Sel>
-              <Sel>
-                <Tombol varian="kedua" onClick={() => pilih(s.awal, s.akhir)}>Pakai periode ini</Tombol>
+            <tr key={s.tgl}>
+              <Sel>{tampil(s.tgl)}</Sel>
+              <Sel>{s.n}</Sel><Sel>{s.berhasil}</Sel><Sel>{s.gagal}</Sel><Sel>{s.rollback}</Sel>
+              <Sel className="text-right">
+                <Tombol varian="kedua" disabled={proses} onClick={() => unduh(s.tgl, s.tgl)}>Unduh PDF</Tombol>
               </Sel>
             </tr>
           ))}
