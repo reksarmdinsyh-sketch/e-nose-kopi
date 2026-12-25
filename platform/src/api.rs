@@ -150,6 +150,7 @@ pub fn router(n: Negara) -> Router {
         .route("/api/ota/kampanye/{id}", get(rinci_kampanye))
         .route("/api/ota/kampanye/{id}/log", get(log_kampanye))
         .route("/api/unduh/{nama}", get(unduh_berkas))
+        .route("/api/laporan.pdf", get(crate::laporan::unduh_laporan))
         .merge(tulis)
         .fallback_service(statis)
         .with_state(n)

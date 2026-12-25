@@ -66,6 +66,21 @@ export const api = {
   rinciKampanye: (id) => minta(`/api/ota/kampanye/${encodeURIComponent(id)}`),
   buatKampanye: (p) => tulis("/api/ota/kampanye", p),
   batalKampanye: (id) => tulis(`/api/ota/kampanye/${encodeURIComponent(id)}/batal`),
+  // Laporan PDF: unduh sebagai blob agar dasbor dapat menampilkan proses dan galat.
+  unduhLaporan: async (awal, akhir) => {
+    const r = await fetch(`/api/laporan.pdf?${q({ awal, akhir })}`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}: ${(await r.text().catch(() => "")).slice(0, 300)}`);
+    const nama = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") ?? "")?.[1] ?? "laporan_otomatis.pdf";
+    const url = URL.createObjectURL(await r.blob());
+    const el = document.createElement("a");
+    el.href = url;
+    el.download = nama;
+    document.body.appendChild(el);
+    el.click();
+    el.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    return nama;
+  },
 };
 
 /** Ambil data berkala. `muat()` memaksa muat ulang (mis. setelah aksi). */

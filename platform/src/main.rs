@@ -15,6 +15,7 @@ mod ota_server;
 
 mod api;
 mod konfigurasi;
+mod laporan;
 mod umum;
 
 use std::time::Duration;

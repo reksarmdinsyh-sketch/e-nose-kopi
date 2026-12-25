@@ -1,4 +1,4 @@
-import { Cpu, Activity, CloudUpload, Inbox, BellRing } from "lucide-react";
+import { Cpu, Activity, CloudUpload, Inbox, BellRing, FileText } from "lucide-react";
 
 // Sidebar — navigasi lima halaman dasbor (butir D1–D6 Bagian 11.4).
 
@@ -9,6 +9,7 @@ export const NAV_ITEMS = [
   { id: "ota", label: "OTA", icon: CloudUpload },
   { id: "penerimaan", label: "Penerimaan", icon: Inbox },
   { id: "alarm", label: "Alarm", icon: BellRing },
+  { id: "laporan", label: "Laporan", icon: FileText },
 ];
 
 // Sidebar desktop (≥ layar md).

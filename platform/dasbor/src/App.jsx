@@ -6,6 +6,7 @@ import InferensiPage from "./pages/InferensiPage";
 import OtaPage from "./pages/OtaPage";
 import PenerimaanPage from "./pages/PenerimaanPage";
 import AlarmPage from "./pages/AlarmPage";
+import LaporanPage from "./pages/LaporanPage";
 
 // Dasbor pemantauan platform IoT5 Kelas 5C (Bagian 11.4 panduan):
 //   Perangkat  → D1 tiga keadaan, D2 versi firmware dari telemetri
@@ -13,6 +14,7 @@ import AlarmPage from "./pages/AlarmPage";
 //   OTA        → D4 kemajuan kampanye per perangkat + registri
 //   Penerimaan → D5 penghitung kesehatan penerimaan + surat mati
 //   Alarm      → D6 alarm aktif dan riwayatnya
+//   Laporan    → unduh laporan otomatis PDF (rantai Bagian 12) untuk periode pilihan
 // Dasbor adalah alat operasional, BUKAN sumber angka laporan.
 const HALAMAN = {
   perangkat: PerangkatPage,
@@ -20,6 +22,7 @@ const HALAMAN = {
   ota: OtaPage,
   penerimaan: PenerimaanPage,
   alarm: AlarmPage,
+  laporan: LaporanPage,
 };
 
 export default function App() {

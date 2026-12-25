@@ -97,6 +97,10 @@ Terbuka (tenggat 18 Des 2026):
       **Railway**: dasbor https://e-nose-kopi-production.up.railway.app, broker `caboose.proxy.rlwy.net:13537`
       (`dok/panduan_railway.md`, `deploy/railway/`). Cadangan tanpa Railway: laptop WSL (`dok/panduan_wsl.md`). Bukti I3/I4 asli tertahan
       di disk VM; transkrip: `hasil/server_20261215/transkrip_I3_I4.txt`. Amandemen alamat broker A1 menunggu persetujuan 5A.
+- [x] **Unduh laporan dari dasbor** (25 Des): tab **Laporan** membangkitkan PDF laporan otomatis untuk periode pilihan
+      lewat `GET /api/laporan.pdf?awal=<UTC>&akhir=<UTC>` (rantai `laporan_otomatis/jalankan.sh` yang sama, di direktori
+      sementara; terbuka tanpa token karena hanya membaca; satu laporan per waktu, maks. 31 hari). Tersedia pintasan
+      periode per sesi uji OTA. Kode: `platform/src/laporan.rs`, `platform/dasbor/src/pages/LaporanPage.jsx`.
 - [x] **I2** LULUS 17 Des (1.860/1.860 inference, 31/31 health, 0 msg_id hilang) — `kontrak/berita_acara_integrasi_I2_20261217.md`.
 - [x] **I5** LULUS 17 Des dan final 19 Des (periode 17 Des 15:00 – 19 Des 16:00 UTC; T-REP-02 identik `e1c15bb7…`, T-STA-02 28/28).
 - [x] **I6** LULUS 19 Des — `kontrak/berita_acara_integrasi_I6_20261219.md`.
