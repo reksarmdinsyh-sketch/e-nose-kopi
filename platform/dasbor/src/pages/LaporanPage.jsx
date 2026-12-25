@@ -107,11 +107,6 @@ export default function LaporanPage() {
           )}
           {selesai && <p className="text-sm text-emerald-700">Selesai: <span className="font-mono">{selesai}</span> sudah diunduh.</p>}
           <Galat error={galat} />
-          <ul className="list-disc space-y-1 pl-5 text-xs text-stone-500">
-            <li>Isi laporan: metadata dan hash kueri, kesehatan penerimaan, ketersediaan perangkat, sebaran inferensi, kelatenan ujung ke ujung, kampanye OTA (ringkasan, lama per keadaan, diagram waktu), pembandingan antarperangkat, dan alarm.</li>
-            <li>Data sintetis dari perangkat tiruan dikecualikan. Periode maksimum 31 hari; hitungan penerimaan per jam paling tepat bila periode dimulai dan diakhiri pada jam bulat.</li>
-            <li>Angka laporan dihitung ulang dari basis data, bukan dari tampilan dasbor ini.</li>
-          </ul>
         </div>
       </Section>
 
