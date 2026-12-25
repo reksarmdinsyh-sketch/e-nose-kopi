@@ -22,7 +22,7 @@ export function Logo() {
       </div>
       <div className="leading-tight">
         <div className="text-[17px] font-bold text-[#16142B]">E-Nose IoT5</div>
-        <div className="text-[11px] font-medium text-[#7D7A96]">Kelas 5C · Kelompok 7</div>
+        <div className="text-[11px] font-medium text-[#7D7A96]">Kelas 5C · Kelompok 17</div>
       </div>
     </div>
   );
@@ -57,7 +57,7 @@ export default function Sidebar({ page, onNavigate }) {
         <div className="rounded-2xl bg-gradient-to-br from-[#6553D6] to-[#5141B5] p-4 text-white">
           <div className="text-xs font-medium text-white/90">Kontrak MQTT/OTA</div>
           <div className="mt-0.5 text-lg font-bold">v1.0</div>
-          <div className="mt-2 text-[11px] leading-snug text-white/90">Platform 5C untuk papan e-nose kopi Kelompok 7 kelas 5A.</div>
+          <div className="mt-2 text-[11px] leading-snug text-white/90">Platform Kelompok 17C untuk papan e-nose kopi Kelompok 7A.</div>
         </div>
       </div>
     </aside>
